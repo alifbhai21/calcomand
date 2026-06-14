@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free Sales Tax Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#0c7521",
+                    "surface-dim": "#d8dbd2",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#00450d",
+                    "surface-bright": "#f7fbf1",
+                    "on-primary-container": "#90d689",
+                    "on-background": "#191d17",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eff2e9",
+                    "tertiary-fixed": "#ffd9e2",
+                    "outline-variant": "#c0c9bb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f5ec",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "surface-tint": "#2a6b2c",
+                    "tertiary-fixed-dim": "#ffb1c8",
+                    "on-primary-fixed": "#002203",
+                    "on-error-container": "#93000a",
+                    "outline": "#717a6d",
+                    "on-secondary-fixed-variant": "#005313",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#1b5e20",
+                    "secondary-container": "#98f994",
+                    "surface-container-high": "#e6e9e0",
+                    "secondary": "#006e1c",
+                    "on-surface": "#191d17",
+                    "surface-container-highest": "#e0e4db",
+                    "surface": "#f7fbf1",
+                    "secondary-fixed": "#98f994",
+                    "on-tertiary-fixed": "#3e001d",
+                    "secondary-fixed-dim": "#7ddc7a",
+                    "primary-fixed-dim": "#91d78a",
+                    "on-tertiary-container": "#ffaec6",
+                    "tertiary": "#6b1d3d",
+                    "background": "#f7fbf1",
+                    "inverse-surface": "#2d322c",
+                    "tertiary-container": "#883454",
+                    "on-tertiary-fixed-variant": "#7a2949",
+                    "on-secondary-fixed": "#002204",
+                    "inverse-primary": "#91d78a",
+                    "surface-variant": "#e0e4db",
+                    "primary-fixed": "#acf4a4",
+                    "on-surface-variant": "#41493e",
+                    "surface-container": "#ecefe6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "48px",
+                    "stack-lg": "32px",
+                    "container-max": "1200px",
+                    "margin-mobile": "16px",
+                    "unit": "8px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "display-result": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-h1-mobile": ["Inter"],
+                    "headline-h2": ["Inter"],
+                    "headline-h1": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .calculator-card {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #1B5E20;
+            cursor: pointer;
+            margin-top: -8px;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #E0E4DB;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container">
+<!-- TopNavBar -->
+<nav class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md docked full-width top-0 sticky flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 z-50">
+<div class="text-headline-h2 font-headline-h2 font-bold text-on-primary dark:text-on-primary-container">FinCalc Pro</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-white/10 transition-colors">dark_mode</button>
+<button class="md:hidden material-symbols-outlined">menu</button>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Header & H1 -->
+<header class="text-center mb-stack-lg">
+<h1 class="font-headline-h1 text-headline-h1 md:text-headline-h1 mb-stack-sm text-primary">Free Sales Tax Calculator</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-2xl mx-auto">Quickly calculate sales tax or reverse tax for any purchase or business transaction with real-time accuracy.</p>
+</header>
+<!-- Top Ad Slot -->
+<div class="w-full bg-surface-container-highest h-24 mb-stack-lg rounded-lg flex items-center justify-center border border-outline-variant/30">
+<span class="text-label-sm text-on-surface-variant/50 uppercase tracking-widest">Advertisement</span>
+</div>
+<!-- Calculator Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Input Section -->
+<div class="lg:col-span-7 space-y-stack-md">
+<div class="calculator-card bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant/20">
+<!-- Mode Toggle -->
+<div class="flex bg-surface-container rounded-lg p-1 mb-stack-md">
+<button class="flex-1 py-2 px-4 rounded-md font-label-sm text-label-sm transition-all bg-primary text-on-primary shadow-sm" id="addTaxBtn" onclick="setMode('add')">Add Tax</button>
+<button class="flex-1 py-2 px-4 rounded-md font-label-sm text-label-sm transition-all text-on-surface-variant hover:bg-surface-variant" id="removeTaxBtn" onclick="setMode('remove')">Remove Tax</button>
+</div>
+<div class="space-y-stack-md">
+<!-- Price Input -->
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="priceInput" id="priceLabel">Price ($)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">$</span>
+<input class="w-full pl-8 pr-4 py-3 bg-white border border-outline rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all font-body-md text-body-md" id="priceInput" placeholder="0.00" type="number" value="100"/>
+</div>
+<input class="w-full h-1 mt-2 accent-primary" id="priceSlider" max="10000" min="0" step="10" type="range" value="100"/>
+</div>
+<!-- Tax Rate Input -->
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="taxRateInput">Tax Rate (%)</label>
+<div class="relative">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">%</span>
+<input class="w-full px-4 py-3 bg-white border border-outline rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all font-body-md text-body-md" id="taxRateInput" placeholder="0.00" step="0.01" type="number" value="8.25"/>
+</div>
+<input class="w-full h-1 mt-2 accent-primary" id="taxRateSlider" max="40" min="0" step="0.25" type="range" value="8.25"/>
+</div>
+</div>
+</div>
+<!-- Middle Ad Slot -->
+<div class="w-full bg-surface-container-highest h-48 rounded-lg flex items-center justify-center border border-outline-variant/30">
+<span class="text-label-sm text-on-surface-variant/50 uppercase tracking-widest">Advertisement</span>
+</div>
+</div>
+<!-- Results Section -->
+<div class="lg:col-span-5 space-y-stack-md">
+<div class="calculator-card bg-primary text-on-primary p-gutter rounded-xl overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">payments</span>
+</div>
+<div class="relative z-10 space-y-stack-md">
+<div>
+<p class="font-label-sm text-label-sm opacity-80 uppercase tracking-wider" id="resultMainLabel">Total Price</p>
+<p class="font-display-result text-display-result" id="totalPrice">$108.25</p>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-stack-md border-t border-white/10">
+<div>
+<p class="font-label-sm text-label-sm opacity-80 uppercase tracking-wider" id="resultSecondaryLabel">Tax Amount</p>
+<p class="font-headline-h2 text-headline-h2" id="taxAmount">$8.25</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm opacity-80 uppercase tracking-wider" id="resultTertiaryLabel">Pre-Tax Price</p>
+<p class="font-headline-h2 text-headline-h2" id="preTaxPrice">$100.00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart Card -->
+<div class="calculator-card bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant/20">
+<h3 class="font-headline-h2 text-headline-h2 mb-stack-md text-on-surface">Breakdown</h3>
+<div class="h-64 flex items-center justify-center">
+<canvas id="taxChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Sections -->
+<div class="mt-stack-lg space-y-stack-lg">
+<!-- How to Use -->
+<section class="bg-surface-container-low p-gutter rounded-xl">
+<h2 class="font-headline-h2 text-headline-h2 mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">help_outline</span>
+                    How to Use the Sales Tax Calculator
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="space-y-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</div>
+<p class="font-body-md text-body-md">Choose your mode: "Add Tax" for finding total cost, or "Remove Tax" for back-calculating pre-tax values.</p>
+</div>
+<div class="space-y-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">2</div>
+<p class="font-body-md text-body-md">Enter the amount. Use the sliders for quick adjustments or type the exact figure into the field.</p>
+</div>
+<div class="space-y-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">3</div>
+<p class="font-body-md text-body-md">Input the local tax rate. The results update instantly, providing a clear visual breakdown.</p>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="prose prose-slate max-w-none">
+<h2 class="font-headline-h2 text-headline-h2 text-primary">Everything You Need to Know About Sales Tax</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">
+                    Sales tax is an indirect tax levied by governments on the sale of goods and services at the point of purchase. In many regions, the advertised price does not include this tax, making a sales tax calculator an essential tool for budgeting and financial planning. Whether you are a business owner calculating quarterly obligations or a consumer trying to understand your final checkout total, precision is key.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">
+                    Our FinCalc Pro Sales Tax Calculator is designed to handle both forward and reverse calculations. "Adding tax" is straightforward: you multiply the net price by the tax rate. However, "removing tax" (or calculating the net price from a gross total) is more complex and often prone to errors when done manually. The formula involves dividing the total price by 1 plus the tax rate as a decimal. For instance, at a 10% rate, you divide by 1.10, not multiply by 0.90—a common mistake that leads to significant discrepancies in accounting.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">
+                    Across the United States, sales tax rates vary significantly by state, county, and city. Some states, like Oregon or Delaware, have zero sales tax, while others can exceed 10% when local surcharges are added. This fragmentation makes digital tools indispensable for cross-border commerce. Internationally, this is often referred to as VAT (Value Added Tax) or GST (Goods and Services Tax), and while the nomenclature differs, the underlying mathematics remain consistent. Use our tool to stay compliant and financially informed.
+                </p>
+</section>
+<!-- FAQ Section -->
+<section class="space-y-stack-md">
+<h2 class="font-headline-h2 text-headline-h2 text-primary">Frequently Asked Questions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="p-stack-md border border-outline-variant rounded-lg">
+<h4 class="font-bold text-on-surface">What is the difference between Sales Tax and VAT?</h4>
+<p class="text-body-md text-on-surface-variant mt-2">Sales tax is generally collected at the final point of sale to the consumer, whereas VAT (Value Added Tax) is collected at every stage of the production and distribution chain.</p>
+</div>
+<div class="p-stack-md border border-outline-variant rounded-lg">
+<h4 class="font-bold text-on-surface">How do I calculate sales tax manually?</h4>
+<p class="text-body-md text-on-surface-variant mt-2">To find the tax amount, multiply the original price by the tax rate (as a decimal). To find the total, multiply by (1 + tax rate).</p>
+</div>
+<div class="p-stack-md border border-outline-variant rounded-lg">
+<h4 class="font-bold text-on-surface">Can I use this for business invoices?</h4>
+<p class="text-body-md text-on-surface-variant mt-2">Yes, the "Remove Tax" feature is particularly useful for business owners who need to extract the base price from a total amount for accounting purposes.</p>
+</div>
+<div class="p-stack-md border border-outline-variant rounded-lg">
+<h4 class="font-bold text-on-surface">Is shipping taxable?</h4>
+<p class="text-body-md text-on-surface-variant mt-2">This depends entirely on your local jurisdiction. Some states tax shipping fees if they are bundled with the goods, while others exempt them if listed separately.</p>
+</div>
+<div class="p-stack-md border border-outline-variant rounded-lg">
+<h4 class="font-bold text-on-surface">Why doesn't 10% tax off a $110 total equal $100?</h4>
+<p class="text-body-md text-on-surface-variant mt-2">Actually, it does! If you take 10% of $100, you get $10 ($100 + $10 = $110). When removing tax, you divide $110 by 1.10 to return to the original $100.</p>
+</div>
+<div class="p-stack-md border border-outline-variant rounded-lg">
+<h4 class="font-bold text-on-surface">Are there tax-free states?</h4>
+<p class="text-body-md text-on-surface-variant mt-2">Yes, five US states—Alaska, Delaware, Montana, New Hampshire, and Oregon—do not impose a general statewide sales tax.</p>
+</div>
+</div>
+</section>
+<!-- Related Tools -->
+<section>
+<h2 class="font-headline-h2 text-headline-h2 mb-stack-md text-on-surface">Related Calculators</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<a class="p-4 bg-surface-container hover:bg-secondary-container transition-colors rounded-xl text-center group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform block mb-2">receipt_long</span>
+<span class="font-label-sm text-label-sm">VAT Calculator</span>
+</a>
+<a class="p-4 bg-surface-container hover:bg-secondary-container transition-colors rounded-xl text-center group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform block mb-2">restaurant</span>
+<span class="font-label-sm text-label-sm">Tip Calculator</span>
+</a>
+<a class="p-4 bg-surface-container hover:bg-secondary-container transition-colors rounded-xl text-center group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform block mb-2">sell</span>
+<span class="font-label-sm text-label-sm">Discount Calculator</span>
+</a>
+<a class="p-4 bg-surface-container hover:bg-secondary-container transition-colors rounded-xl text-center group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform block mb-2">percent</span>
+<span class="font-label-sm text-label-sm">Percentage Calc</span>
+</a>
+</div>
+</section>
+</div>
+<!-- Bottom Ad Slot -->
+<div class="w-full bg-surface-container-highest h-24 mt-stack-lg rounded-lg flex items-center justify-center border border-outline-variant/30">
+<span class="text-label-sm text-on-surface-variant/50 uppercase tracking-widest">Advertisement</span>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center mt-stack-lg">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-sm text-label-sm hover:underline hover:text-white transition-all text-on-primary/90 dark:text-on-primary-container/90" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm hover:underline hover:text-white transition-all text-on-primary/90 dark:text-on-primary-container/90" href="#">About</a>
+<a class="font-label-sm text-label-sm hover:underline hover:text-white transition-all text-on-primary/90 dark:text-on-primary-container/90" href="#">Contact</a>
+<a class="font-label-sm text-label-sm hover:underline hover:text-white transition-all text-on-primary/90 dark:text-on-primary-container/90" href="#">Sitemap</a>
+</div>
+<p class="font-body-md text-body-md opacity-70">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        let currentMode = 'add'; // 'add' or 'remove'
+        let chartInstance = null;
+
+        const priceInput = document.getElementById('priceInput');
+        const priceSlider = document.getElementById('priceSlider');
+        const taxRateInput = document.getElementById('taxRateInput');
+        const taxRateSlider = document.getElementById('taxRateSlider');
+        const addTaxBtn = document.getElementById('addTaxBtn');
+        const removeTaxBtn = document.getElementById('removeTaxBtn');
+
+        const totalPriceEl = document.getElementById('totalPrice');
+        const taxAmountEl = document.getElementById('taxAmount');
+        const preTaxPriceEl = document.getElementById('preTaxPrice');
+        
+        const priceLabel = document.getElementById('priceLabel');
+        const resultMainLabel = document.getElementById('resultMainLabel');
+        const resultSecondaryLabel = document.getElementById('resultSecondaryLabel');
+        const resultTertiaryLabel = document.getElementById('resultTertiaryLabel');
+
+        function setMode(mode) {
+            currentMode = mode;
+            if (mode === 'add') {
+                addTaxBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                addTaxBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant');
+                removeTaxBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                removeTaxBtn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant');
+                priceLabel.innerText = "Net Price ($)";
+                resultMainLabel.innerText = "Total Price";
+                resultTertiaryLabel.innerText = "Pre-Tax Price";
+            } else {
+                removeTaxBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                removeTaxBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant');
+                addTaxBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                addTaxBtn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant');
+                priceLabel.innerText = "Gross Price ($)";
+                resultMainLabel.innerText = "Net Price";
+                resultTertiaryLabel.innerText = "Total Price";
+            }
+            calculate();
+        }
+
+        function calculate() {
+            const val = parseFloat(priceInput.value) || 0;
+            const rate = parseFloat(taxRateInput.value) || 0;
+            
+            let tax, total, preTax;
+
+            if (currentMode === 'add') {
+                preTax = val;
+                tax = preTax * (rate / 100);
+                total = preTax + tax;
+                
+                totalPriceEl.innerText = `$${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                taxAmountEl.innerText = `$${tax.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                preTaxPriceEl.innerText = `$${preTax.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                updateChart(preTax, tax);
+            } else {
+                total = val;
+                preTax = total / (1 + (rate / 100));
+                tax = total - preTax;
+                
+                totalPriceEl.innerText = `$${preTax.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                taxAmountEl.innerText = `$${tax.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                preTaxPriceEl.innerText = `$${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                updateChart(preTax, tax);
+            }
+        }
+
+        function updateChart(preTax, tax) {
+            const ctx = document.getElementById('taxChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Net Price', 'Sales Tax'],
+                    datasets: [{
+                        data: [preTax, tax],
+                        backgroundColor: ['#1B5E20', '#98F994'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: 'Inter',
+                                    size: 14
+                                },
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        // Sync Sliders and Inputs
+        priceInput.addEventListener('input', (e) => {
+            priceSlider.value = e.target.value;
+            calculate();
+        });
+        priceSlider.addEventListener('input', (e) => {
+            priceInput.value = e.target.value;
+            calculate();
+        });
+        taxRateInput.addEventListener('input', (e) => {
+            taxRateSlider.value = e.target.value;
+            calculate();
+        });
+        taxRateSlider.addEventListener('input', (e) => {
+            taxRateInput.value = e.target.value;
+            calculate();
+        });
+
+        // Initialize
+        window.onload = calculate;
+    </script>
+</body></html>

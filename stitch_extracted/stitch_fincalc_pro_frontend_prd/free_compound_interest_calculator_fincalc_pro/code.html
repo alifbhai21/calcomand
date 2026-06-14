@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Compound Interest Calculator | FinCalc Pro</title>
+<meta content="Calculate your investment growth with FinCalc Pro's advanced compound interest calculator. Professional financial tools for investors and savers." name="description"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#41493e",
+                    "tertiary-container": "#883454",
+                    "on-secondary-fixed-variant": "#005313",
+                    "surface-variant": "#e0e4db",
+                    "on-secondary-container": "#0c7521",
+                    "primary": "#00450d",
+                    "on-surface": "#191d17",
+                    "tertiary-fixed": "#ffd9e2",
+                    "secondary-container": "#98f994",
+                    "on-primary-container": "#90d689",
+                    "surface-dim": "#d8dbd2",
+                    "on-error": "#ffffff",
+                    "background": "#f7fbf1",
+                    "tertiary-fixed-dim": "#ffb1c8",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#7a2949",
+                    "inverse-surface": "#2d322c",
+                    "secondary-fixed": "#98f994",
+                    "surface-container-low": "#f2f5ec",
+                    "on-tertiary-container": "#ffaec6",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#91d78a",
+                    "primary-container": "#1b5e20",
+                    "outline": "#717a6d",
+                    "on-background": "#191d17",
+                    "on-primary-fixed": "#002203",
+                    "inverse-on-surface": "#eff2e9",
+                    "surface-container-highest": "#e0e4db",
+                    "surface-container": "#ecefe6",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f7fbf1",
+                    "on-tertiary-fixed": "#3e001d",
+                    "surface-tint": "#2a6b2c",
+                    "surface": "#f7fbf1",
+                    "tertiary": "#6b1d3d",
+                    "secondary-fixed-dim": "#7ddc7a",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "secondary": "#006e1c",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#acf4a4",
+                    "outline-variant": "#c0c9bb",
+                    "inverse-primary": "#91d78a",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002204",
+                    "surface-container-high": "#e6e9e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "margin-desktop": "48px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px",
+                    "container-max": "1200px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-h1-mobile": ["Inter"],
+                    "display-result": ["Inter"],
+                    "headline-h2": ["Inter"],
+                    "headline-h1": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-card {
+            background: rgba(30, 30, 30, 0.8);
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(67, 160, 71, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container docked full-width top-0 sticky flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 z-50 shadow-md">
+<div class="text-headline-h2 font-headline-h2 font-bold text-on-primary dark:text-on-primary-container">FinCalc Pro</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Contact</a>
+<button class="p-2 rounded-full hover:bg-white/10 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Hero & Context -->
+<header class="mb-stack-lg">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 mb-stack-sm">Compound Interest Calculator</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-3xl">Professional-grade wealth projection. Model your savings growth with precision using our high-utility compounding engine.</p>
+</header>
+<!-- Bento Grid Calculator Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Input Card -->
+<section class="lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-md p-stack-lg border border-outline-variant/30">
+<div class="flex flex-col gap-stack-lg">
+<h2 class="font-headline-h2 text-headline-h2">Parameters</h2>
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Principal Amount ($)</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md focus:border-primary transition-all" id="principal" placeholder="e.g. 10000" type="number" value="10000"/>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Annual Interest Rate (%)</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md focus:border-primary transition-all" id="rate" placeholder="e.g. 7" step="0.1" type="number" value="7"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Time (Years)</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md focus:border-primary transition-all" id="years" placeholder="e.g. 10" type="number" value="10"/>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Compounding Frequency</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md focus:border-primary transition-all" id="frequency">
+<option value="1">Annually</option>
+<option value="4">Quarterly</option>
+<option selected="" value="12">Monthly</option>
+<option value="365">Daily</option>
+</select>
+</div>
+</div>
+<button class="mt-stack-md w-full bg-primary hover:bg-primary-container text-white font-bold py-4 rounded-lg transition-all active:scale-[0.98] shadow-lg flex items-center justify-center gap-2" onclick="calculate()">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+                        Calculate Growth
+                    </button>
+</div>
+</section>
+<!-- Results & Visualization -->
+<div class="lg:col-span-7 flex flex-col gap-gutter">
+<!-- Result Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="bg-secondary-container p-stack-md rounded-xl shadow-sm border border-on-secondary-container/10">
+<p class="font-label-sm text-label-sm text-on-secondary-container mb-2 uppercase tracking-wider">Final Amount</p>
+<p class="font-display-result text-display-result text-on-secondary-fixed-variant" id="res-final">$20,096.61</p>
+</div>
+<div class="bg-surface-container-high p-stack-md rounded-xl shadow-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Total Interest</p>
+<p class="font-headline-h2 text-headline-h2 text-primary font-bold" id="res-interest">$10,096.61</p>
+</div>
+<div class="bg-surface-container-high p-stack-md rounded-xl shadow-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Effective APR</p>
+<p class="font-headline-h2 text-headline-h2 text-primary font-bold" id="res-ear">7.23%</p>
+</div>
+</div>
+<!-- Growth Visualization -->
+<div class="bg-white rounded-xl shadow-md p-stack-lg border border-outline-variant/30 flex-grow min-h-[400px] flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5">
+<span class="material-symbols-outlined text-[120px]" data-icon="show_chart">show_chart</span>
+</div>
+<h3 class="font-headline-h2 text-headline-h2 mb-stack-md">Growth Trajectory</h3>
+<div class="flex-grow flex items-end justify-between gap-1 mt-stack-lg" id="chart-container">
+<!-- Chart generated via JS -->
+</div>
+<div class="flex justify-between mt-4 text-label-sm font-label-sm text-on-surface-variant px-1 border-t border-outline-variant pt-2">
+<span>Year 0</span>
+<span id="label-mid-year">Year 5</span>
+<span id="label-max-year">Year 10</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SEO Content Section -->
+<article class="mt-stack-lg py-stack-lg border-t border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8">
+<section class="prose prose-slate max-w-none">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Understanding Compound Interest: The Eighth Wonder of the World</h2>
+<p class="font-body-md text-body-md mb-stack-md text-on-surface-variant">
+                            Compound interest is the engine of modern wealth creation. Unlike simple interest, which is calculated only on the principal amount of a loan or deposit, compound interest is calculated on the principal amount and also on the accumulated interest of previous periods. As Albert Einstein famously remarked, "Compound interest is the eighth wonder of the world. He who understands it, earns it; he who doesn't, pays it."
+                        </p>
+<p class="font-body-md text-body-md mb-stack-md text-on-surface-variant">
+                            FinCalc Pro's Compound Interest Calculator is designed to provide you with a high-fidelity projection of how your money behaves over time. By adjusting the compounding frequency—whether it's daily, monthly, or annually—you can see exactly how the "interest on interest" effect accelerates your net worth. In professional financial planning, even a 1% difference in annual yield or a switch from annual to monthly compounding can result in thousands of dollars of difference over a 30-year horizon.
+                        </p>
+<h3 class="font-headline-h2 text-headline-h2 text-primary mb-stack-sm">Why Precision Matters in Financial Modeling</h3>
+<p class="font-body-md text-body-md mb-stack-md text-on-surface-variant">
+                            Most basic calculators ignore the Effective Annual Rate (EAR). The EAR represents the actual interest rate that an investment or a loan will pay, once compounding is taken into account. If you have a nominal rate of 10% compounded monthly, your EAR is actually 10.47%. Our tool automatically calculates this for you, ensuring you have the corporate-grade data needed to make informed investment decisions or compare banking products accurately.
+                        </p>
+<p class="font-body-md text-body-md mb-stack-md text-on-surface-variant">
+                            Whether you are a first-time homebuyer looking at mortgage implications, an investor projecting a retirement portfolio, or a business professional calculating capital growth, the structural integrity of your data is paramount. We use an 8px base unit system for our UI and a 12-column fluid grid to ensure that this critical data is legible across all devices, from ultra-wide professional monitors to mobile phones in the field.
+                        </p>
+</section>
+<!-- FAQs -->
+<section class="mt-stack-lg">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<details class="group bg-surface-container-low rounded-lg p-4 border border-outline-variant/30">
+<summary class="font-label-sm text-label-sm flex justify-between items-center cursor-pointer list-none">
+                                    What is the difference between simple and compound interest?
+                                    <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md font-body-md text-on-surface-variant">Simple interest is calculated only on the initial amount you invest. Compound interest is calculated on that initial amount plus all the interest that has accumulated in previous periods.</p>
+</details>
+<details class="group bg-surface-container-low rounded-lg p-4 border border-outline-variant/30">
+<summary class="font-label-sm text-label-sm flex justify-between items-center cursor-pointer list-none">
+                                    How does compounding frequency affect my returns?
+                                    <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md font-body-md text-on-surface-variant">The more frequently interest is compounded (e.g., daily vs. annually), the faster your wealth grows. This is because interest is added to your balance more often, becoming principal that earns its own interest sooner.</p>
+</details>
+<details class="group bg-surface-container-low rounded-lg p-4 border border-outline-variant/30">
+<summary class="font-label-sm text-label-sm flex justify-between items-center cursor-pointer list-none">
+                                    What is Effective Annual Rate (EAR)?
+                                    <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md font-body-md text-on-surface-variant">The EAR is the "true" interest rate. It accounts for the effects of compounding during the year, allowing you to compare financial products with different compounding periods on an apples-to-apples basis.</p>
+</details>
+<details class="group bg-surface-container-low rounded-lg p-4 border border-outline-variant/30">
+<summary class="font-label-sm text-label-sm flex justify-between items-center cursor-pointer list-none">
+                                    Can I use this for debt calculations?
+                                    <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md font-body-md text-on-surface-variant">Yes. Compounding works the same way for debt (like credit cards) as it does for investments. Seeing how high interest rates compound over time is a powerful way to understand the cost of carrying debt.</p>
+</details>
+</div>
+</section>
+</div>
+<!-- Sidebar Content -->
+<aside class="md:col-span-4 flex flex-col gap-gutter">
+<div class="bg-primary-container p-stack-md rounded-xl text-on-primary-container shadow-md">
+<h4 class="font-label-sm text-label-sm uppercase mb-4 opacity-80 tracking-widest">Wealth Tips</h4>
+<ul class="space-y-4 font-body-md text-body-md">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="verified">verified</span>
+                                Start early: Time is the most powerful variable in compounding.
+                            </li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="verified">verified</span>
+                                Reinvest dividends: Keeping interest in the account maximizes growth.
+                            </li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="verified">verified</span>
+                                Look at EAR, not just nominal rates, when choosing savings accounts.
+                            </li>
+</ul>
+</div>
+<div class="rounded-xl overflow-hidden shadow-lg border border-outline-variant/30">
+<img alt="Financial growth concept" class="w-full h-48 object-cover" data-alt="A clean, professional overhead shot of a modern workspace with a sleek laptop, a high-end leather notebook, and a glass of water. The scene is bathed in soft, natural morning light, creating a bright and trustworthy financial atmosphere. The color palette is dominated by soft greens, whites, and deep wood tones to evoke stability and growth. The overall aesthetic is corporate yet approachable, focusing on clarity and professional planning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTAYe5TykZI0F92ClYP3VIqDzOctzmPjUVfwJ0d_sIjCecSvJxnlSmePYRKBJ26kCa5nUvLpjR4-cIeTO48o9r9NMYHrXmSqeV1Jcn4mExYBCLoIGnrgvQ0WAXWYaFdqO6TONCYlChRVhth5laELyA7wq0Ie8MvGDCz0z2szSj_y54YQPbO_JS4THWcEhFwAFSkZqq5Vreq2vaJkQo7wgOErtkjrfmzNyOjd-djh-gtsp_Q2-yNKDjqupK5pfBOyNW4RCXrt6tXGM"/>
+<div class="p-stack-md bg-white">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">PRO TOOL TIP</p>
+<p class="font-body-md text-body-md font-bold">Try the Rule of 72</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Divide 72 by your interest rate to estimate how many years it takes to double your money.</p>
+</div>
+</div>
+</aside>
+</div>
+</article>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center shadow-inner mt-stack-lg">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<nav class="flex flex-wrap justify-center gap-gutter">
+<a class="font-label-sm text-label-sm text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Contact</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Sitemap</a>
+</nav>
+<p class="font-body-md text-body-md text-on-primary/60 mt-4">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        function calculate() {
+            const P = parseFloat(document.getElementById('principal').value);
+            const r = parseFloat(document.getElementById('rate').value) / 100;
+            const t = parseFloat(document.getElementById('years').value);
+            const n = parseFloat(document.getElementById('frequency').value);
+
+            if (isNaN(P) || isNaN(r) || isNaN(t)) return;
+
+            // A = P(1 + r/n)^(nt)
+            const A = P * Math.pow((1 + r/n), (n * t));
+            const totalInterest = A - P;
+            
+            // EAR = (1 + r/n)^n - 1
+            const EAR = Math.pow((1 + r/n), n) - 1;
+
+            // Update UI
+            document.getElementById('res-final').innerText = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(A);
+            document.getElementById('res-interest').innerText = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(totalInterest);
+            document.getElementById('res-ear').innerText = (EAR * 100).toFixed(2) + '%';
+            
+            updateChart(P, r, t, n);
+            
+            document.getElementById('label-max-year').innerText = `Year ${t}`;
+            document.getElementById('label-mid-year').innerText = `Year ${Math.round(t/2)}`;
+        }
+
+        function updateChart(P, r, t, n) {
+            const container = document.getElementById('chart-container');
+            container.innerHTML = '';
+            
+            const steps = 10;
+            const stepSize = t / steps;
+            
+            const points = [];
+            for (let i = 0; i <= steps; i++) {
+                const year = i * stepSize;
+                const val = P * Math.pow((1 + r/n), (n * year));
+                points.push(val);
+            }
+            
+            const maxVal = points[points.length - 1];
+            
+            points.forEach((val, i) => {
+                const height = (val / maxVal) * 100;
+                const bar = document.createElement('div');
+                bar.className = 'flex-grow bg-primary/20 hover:bg-primary transition-all group relative cursor-pointer rounded-t-sm';
+                bar.style.height = `${height}%`;
+                
+                const tooltip = document.createElement('div');
+                tooltip.className = 'absolute -top-12 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap z-10 pointer-events-none';
+                tooltip.innerText = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(val);
+                
+                bar.appendChild(tooltip);
+                container.appendChild(bar);
+            });
+        }
+
+        // Initial Calc
+        window.onload = calculate;
+    </script>
+</body></html>

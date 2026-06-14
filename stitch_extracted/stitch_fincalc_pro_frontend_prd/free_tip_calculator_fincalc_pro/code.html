@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free Tip Calculator | FinCalc Pro</title>
+<meta content="Calculate tips instantly with FinCalc Pro. Split bills between friends, adjust percentages, and view detailed tipping etiquette guides." name="description"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#0c7521",
+                        "surface-dim": "#d8dbd2",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#00450d",
+                        "surface-bright": "#f7fbf1",
+                        "on-primary-container": "#90d689",
+                        "on-background": "#191d17",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eff2e9",
+                        "tertiary-fixed": "#ffd9e2",
+                        "outline-variant": "#c0c9bb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f5ec",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "surface-tint": "#2a6b2c",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "on-primary-fixed": "#002203",
+                        "on-error-container": "#93000a",
+                        "outline": "#717a6d",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#1b5e20",
+                        "secondary-container": "#98f994",
+                        "surface-container-high": "#e6e9e0",
+                        "secondary": "#006e1c",
+                        "on-surface": "#191d17",
+                        "surface-container-highest": "#e0e4db",
+                        "surface": "#f7fbf1",
+                        "secondary-fixed": "#98f994",
+                        "on-tertiary-fixed": "#3e001d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-tertiary-container": "#ffaec6",
+                        "tertiary": "#6b1d3d",
+                        "background": "#f7fbf1",
+                        "inverse-surface": "#2d322c",
+                        "tertiary-container": "#883454",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "on-secondary-fixed": "#002204",
+                        "inverse-primary": "#91d78a",
+                        "surface-variant": "#e0e4db",
+                        "primary-fixed": "#acf4a4",
+                        "on-surface-variant": "#41493e",
+                        "surface-container": "#ecefe6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-result": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "headline-h2": ["Inter"],
+                        "headline-h1": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e0e4db;
+            border-radius: 5px;
+            outline: none;
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #1b5e20;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        input:focus { border-color: #43A047 !important; outline: none; ring: 2px; ring-color: rgba(67, 160, 71, 0.2); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Header -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="text-headline-h2 font-headline-h2 font-bold text-on-primary dark:text-on-primary-container">FinCalc Pro</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-on-primary/10 transition-colors" id="themeToggle">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+</div>
+</header>
+<main class="flex-grow max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg w-full">
+<!-- Hero Section -->
+<div class="text-center mb-stack-lg">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 text-primary mb-2">Free Tip Calculator</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Quickly calculate the perfect tip amount and split the bill fairly with friends or colleagues.</p>
+</div>
+<!-- Ad Slot Top -->
+<div class="w-full h-24 bg-surface-container-highest border border-outline-variant rounded-lg mb-stack-lg flex items-center justify-center overflow-hidden">
+<span class="text-label-sm text-outline font-label-sm">Advertisement</span>
+</div>
+<!-- Calculator Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg">
+<!-- Inputs Column -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<section class="bg-surface-container-lowest p-gutter rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.08)] border border-outline-variant">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined">payments</span> Calculator
+                    </h2>
+<div class="space-y-stack-md">
+<!-- Bill Amount -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-stack-sm">Bill Amount ($)</label>
+<input class="w-full p-4 rounded-lg bg-surface border border-outline-variant text-body-lg font-body-lg" id="billAmount" min="0" step="0.01" type="number" value="100.00"/>
+</div>
+<!-- Tip Percentage -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label-sm text-label-sm text-on-surface-variant">Tip Percentage (%)</label>
+<span class="font-bold text-primary" id="tipPctValue">15%</span>
+</div>
+<input class="custom-slider" id="tipPercentage" max="50" min="0" type="range" value="15"/>
+<div class="flex justify-between text-xs text-outline pt-1">
+<button class="px-3 py-1 bg-surface-container rounded hover:bg-secondary-container transition-colors" onclick="setTip(10)">10%</button>
+<button class="px-3 py-1 bg-surface-container rounded hover:bg-secondary-container transition-colors" onclick="setTip(15)">15%</button>
+<button class="px-3 py-1 bg-surface-container rounded hover:bg-secondary-container transition-colors" onclick="setTip(18)">18%</button>
+<button class="px-3 py-1 bg-surface-container rounded hover:bg-secondary-container transition-colors" onclick="setTip(20)">20%</button>
+<button class="px-3 py-1 bg-surface-container rounded hover:bg-secondary-container transition-colors" onclick="setTip(25)">25%</button>
+</div>
+</div>
+<!-- People -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label-sm text-label-sm text-on-surface-variant">Number of People</label>
+<span class="font-bold text-primary" id="peopleValue">1</span>
+</div>
+<input class="custom-slider" id="numPeople" max="20" min="1" type="range" value="1"/>
+<input class="w-full p-3 rounded-lg bg-surface border border-outline-variant text-body-md font-body-md mt-2" id="numPeopleInput" min="1" type="number" value="1"/>
+</div>
+</div>
+</section>
+</div>
+<!-- Results Column -->
+<div class="lg:col-span-7 flex flex-col gap-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter h-full">
+<!-- Main Result Card -->
+<div class="bg-secondary-container p-gutter rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.08)] flex flex-col justify-center border border-on-secondary-container/20">
+<span class="text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider mb-2">Total Per Person</span>
+<div class="font-display-result text-display-result text-on-secondary-container" id="perPersonResult">$115.00</div>
+<div class="mt-4 pt-4 border-t border-on-secondary-container/10">
+<div class="flex justify-between mb-2">
+<span class="text-on-secondary-container/80 text-sm">Total Tip:</span>
+<span class="font-bold text-on-secondary-container" id="totalTipResult">$15.00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-secondary-container/80 text-sm">Total Bill:</span>
+<span class="font-bold text-on-secondary-container" id="totalBillResult">$115.00</span>
+</div>
+</div>
+</div>
+<!-- Chart Card -->
+<div class="bg-surface-container-lowest p-gutter rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.08)] border border-outline-variant flex flex-col items-center">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant self-start mb-4">Cost Breakdown</h3>
+<div class="relative w-full aspect-square max-w-[200px]">
+<canvas id="tipChart"></canvas>
+</div>
+</div>
+</div>
+<!-- Interaction Tips -->
+<div class="bg-surface-container-low p-stack-md rounded-xl border border-outline-variant flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<p class="text-body-md font-body-md text-on-surface-variant">The standard tipping rate in most sit-down restaurants is 15-20% of the total bill before tax.</p>
+</div>
+</div>
+</div>
+<!-- Ad Slot Middle -->
+<div class="w-full h-32 bg-surface-container-highest border border-outline-variant rounded-lg mb-stack-lg flex items-center justify-center overflow-hidden">
+<span class="text-label-sm text-outline font-label-sm">Advertisement</span>
+</div>
+<!-- How to Use Section -->
+<section class="mb-stack-lg">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">How to Use the Tip Calculator</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="flex flex-col gap-2">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</span>
+<h4 class="font-bold">Enter Bill</h4>
+<p class="text-sm text-on-surface-variant">Type in the total amount of your bill from the receipt.</p>
+</div>
+<div class="flex flex-col gap-2">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">2</span>
+<h4 class="font-bold">Select Tip %</h4>
+<p class="text-sm text-on-surface-variant">Adjust the slider or use quick-select buttons for common rates.</p>
+</div>
+<div class="flex flex-col gap-2">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">3</span>
+<h4 class="font-bold">Split Check</h4>
+<p class="text-sm text-on-surface-variant">If dining in a group, enter the number of people sharing the cost.</p>
+</div>
+<div class="flex flex-col gap-2">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">4</span>
+<h4 class="font-bold">Get Result</h4>
+<p class="text-sm text-on-surface-variant">View individual and total amounts updated in real-time.</p>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="mb-stack-lg p-gutter bg-surface-container-lowest rounded-xl border border-outline-variant">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">About Tipping Etiquette &amp; Calculations</h2>
+<div class="prose max-w-none text-on-surface-variant space-y-4">
+<p>Tipping is a standard practice in many parts of the world, particularly in North America, as a way to show appreciation for quality service. While it can often feel like a math test at the end of a great meal, understanding the nuances of tipping can help you navigate social situations with confidence. This calculator is designed to remove the stress and ensure that everyone—both customers and service staff—is treated fairly.</p>
+<h3 class="font-bold text-on-surface pt-4">Why Tipping Matters</h3>
+<p>In many service industries, workers rely on tips to make up a significant portion of their income. In the United States, for example, the "tipped minimum wage" is often much lower than the federal standard. Your tip directly impacts the livelihood of servers, bartenders, delivery drivers, and housekeeping staff. A standard tip usually ranges from 15% to 20% in restaurants, but may vary based on the level of service and the specific industry.</p>
+<h3 class="font-bold text-on-surface pt-4">The Math Behind the Tip</h3>
+<p>Calculating a tip is straightforward but easy to fumble when in a rush. The formula is: <strong>Tip = Bill Amount × (Tip Percentage / 100)</strong>. Once you have the tip amount, you add it back to the original bill to get the total. If you are splitting the bill, you take that final total and divide it by the number of people. Our tool automates this entire flow, handling decimals and rounding so you don't have to.</p>
+<div class="bg-surface p-4 rounded-lg my-6 flex items-center gap-6">
+<img alt="Financial Professional" class="w-24 h-24 rounded-full object-cover shadow-sm" data-alt="A high-quality professional photograph of a financial advisor holding a digital tablet in a bright modern office. The lighting is clean and corporate, utilizing a soft light mode aesthetic with deep green accents. The overall mood is trustworthy and sophisticated, reflecting a precise financial environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqZq828f982xXNCJVaNB8lZgxt4CKMHHD0HiscYO7huxOaisD3SgxOIrtdlVIgiRftWZHFtFGxuDid4FGi1KFv2hAt0CrFNVcTp9E2KAmrHgees_S73rAztefMdv6AHenbFQlhqQwH9z0ScE8nFgXpD80PHvua6S9j2L1Wwmmw2DOl9_t7CXFG6jL84Qu5VOQspjuQDbtbImYzRzmDpI9tIcc495EcFRLI5QZU2iGkJtGNyWnojVxndOFC_D-gVBtGROUMS7nCPRY"/>
+<div>
+<p class="italic">"Precision in financial calculations, even for something as small as a meal tip, builds the habit of financial awareness that leads to long-term wealth management."</p>
+<p class="font-bold mt-2">— FinCalc Editorial Team</p>
+</div>
+</div>
+<p>When dining with a large group (typically 6 or more), many restaurants will automatically add a "gratuity" to the bill. Always check your receipt before calculating an additional tip, as you might already be paying a service charge. If the service was exceptional, you can always choose to add a bit more on top of the auto-gratuity.</p>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="mb-stack-lg">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<details class="group bg-surface-container-lowest rounded-lg border border-outline-variant p-4">
+<summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+                        Should I tip on the total bill before or after tax?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Traditionally, you should tip on the pre-tax amount. However, many people find it easier to tip on the total amount shown on the bill. Both are acceptable, but tipping on the pre-tax amount is the standard calculation method.</p>
+</details>
+<details class="group bg-surface-container-lowest rounded-lg border border-outline-variant p-4">
+<summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+                        What is a standard tip for poor service?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Even for poor service, a 10% tip is often considered the minimum social courtesy. If the service was truly unacceptable, it is better to speak with a manager than to leave no tip at all, as the tip also goes toward support staff like busboys and runners.</p>
+</details>
+<details class="group bg-surface-container-lowest rounded-lg border border-outline-variant p-4">
+<summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+                        How much should I tip for takeout?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">For takeout orders, a tip of 10% is generally appreciated, though not as strictly required as it is for sit-down service. It covers the effort of the staff who packaged and prepared your order.</p>
+</details>
+<details class="group bg-surface-container-lowest rounded-lg border border-outline-variant p-4">
+<summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+                        Do I need to tip if a service charge is included?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">If a service charge or "auto-gratuity" is already added to the bill, you are not obligated to tip more. However, you can add an extra amount if you feel the service was worth it.</p>
+</details>
+<details class="group bg-surface-container-lowest rounded-lg border border-outline-variant p-4">
+<summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+                        Is this calculator free to use?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Yes, the FinCalc Pro Tip Calculator is 100% free to use on any device, anywhere in the world.</p>
+</details>
+<details class="group bg-surface-container-lowest rounded-lg border border-outline-variant p-4">
+<summary class="font-bold cursor-pointer list-none flex justify-between items-center">
+                        Can I use this for delivery drivers?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Absolutely. For delivery drivers, a standard tip of $3-$5 or 15% of the bill is customary, whichever is higher.</p>
+</details>
+</div>
+</section>
+<!-- Related Tools -->
+<section class="mb-stack-lg">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Related Financial Tools</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<a class="p-stack-md bg-surface-container hover:bg-secondary-container transition-colors rounded-xl border border-outline-variant flex flex-col items-center text-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary">percent</span>
+<span class="font-bold">Sales Tax</span>
+</a>
+<a class="p-stack-md bg-surface-container hover:bg-secondary-container transition-colors rounded-xl border border-outline-variant flex flex-col items-center text-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary">sell</span>
+<span class="font-bold">Discount</span>
+</a>
+<a class="p-stack-md bg-surface-container hover:bg-secondary-container transition-colors rounded-xl border border-outline-variant flex flex-col items-center text-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary">calculate</span>
+<span class="font-bold">Percentage</span>
+</a>
+<a class="p-stack-md bg-surface-container hover:bg-secondary-container transition-colors rounded-xl border border-outline-variant flex flex-col items-center text-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+<span class="font-bold">Simple Interest</span>
+</a>
+</div>
+</section>
+<!-- Ad Slot Bottom -->
+<div class="w-full h-48 bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center overflow-hidden">
+<span class="text-label-sm text-outline font-label-sm">Advertisement</span>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-gutter text-label-sm font-label-sm">
+<a class="text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white" href="#">Privacy Policy</a>
+<a class="text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white" href="#">About</a>
+<a class="text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white" href="#">Contact</a>
+<a class="text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white" href="#">Sitemap</a>
+</div>
+<p class="font-body-md text-body-md opacity-80">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        // Chart Initialization
+        let tipChart;
+        const ctx = document.getElementById('tipChart').getContext('2d');
+        
+        function initChart() {
+            tipChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Bill', 'Tip'],
+                    datasets: [{
+                        data: [100, 15],
+                        backgroundColor: ['#e0e4db', '#1b5e20'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateResults() {
+            const bill = parseFloat(document.getElementById('billAmount').value) || 0;
+            const tipPct = parseFloat(document.getElementById('tipPercentage').value);
+            const people = parseInt(document.getElementById('numPeople').value);
+
+            const tipAmount = bill * (tipPct / 100);
+            const totalBill = bill + tipAmount;
+            const perPerson = totalBill / people;
+
+            // Update UI
+            document.getElementById('perPersonResult').textContent = `$${perPerson.toFixed(2)}`;
+            document.getElementById('totalTipResult').textContent = `$${tipAmount.toFixed(2)}`;
+            document.getElementById('totalBillResult').textContent = `$${totalBill.toFixed(2)}`;
+            document.getElementById('tipPctValue').textContent = `${tipPct}%`;
+            document.getElementById('peopleValue').textContent = people;
+            document.getElementById('numPeopleInput').value = people;
+
+            // Update Chart
+            if (tipChart) {
+                tipChart.data.datasets[0].data = [bill, tipAmount];
+                tipChart.update();
+            }
+        }
+
+        function setTip(val) {
+            document.getElementById('tipPercentage').value = val;
+            updateResults();
+        }
+
+        // Event Listeners
+        document.getElementById('billAmount').addEventListener('input', updateResults);
+        document.getElementById('tipPercentage').addEventListener('input', updateResults);
+        document.getElementById('numPeople').addEventListener('input', (e) => {
+            updateResults();
+        });
+        document.getElementById('numPeopleInput').addEventListener('input', (e) => {
+            document.getElementById('numPeople').value = e.target.value;
+            updateResults();
+        });
+
+        // Theme Toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.querySelector('#themeToggle span');
+            icon.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+        });
+
+        // Init
+        window.addEventListener('load', () => {
+            initChart();
+            updateResults();
+        });
+    </script>
+</body></html>

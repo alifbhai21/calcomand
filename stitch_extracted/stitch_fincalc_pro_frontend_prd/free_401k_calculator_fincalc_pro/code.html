@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>401k Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#41493e",
+                        "tertiary-container": "#883454",
+                        "on-secondary-fixed-variant": "#005313",
+                        "surface-variant": "#e0e4db",
+                        "on-secondary-container": "#0c7521",
+                        "primary": "#00450d",
+                        "on-surface": "#191d17",
+                        "tertiary-fixed": "#ffd9e2",
+                        "secondary-container": "#98f994",
+                        "on-primary-container": "#90d689",
+                        "surface-dim": "#d8dbd2",
+                        "on-error": "#ffffff",
+                        "background": "#f7fbf1",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "inverse-surface": "#2d322c",
+                        "secondary-fixed": "#98f994",
+                        "surface-container-low": "#f2f5ec",
+                        "on-tertiary-container": "#ffaec6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#91d78a",
+                        "primary-container": "#1b5e20",
+                        "outline": "#717a6d",
+                        "on-background": "#191d17",
+                        "on-primary-fixed": "#002203",
+                        "inverse-on-surface": "#eff2e9",
+                        "surface-container-highest": "#e0e4db",
+                        "surface-container": "#ecefe6",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7fbf1",
+                        "on-tertiary-fixed": "#3e001d",
+                        "surface-tint": "#2a6b2c",
+                        "surface": "#f7fbf1",
+                        "tertiary": "#6b1d3d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "secondary": "#006e1c",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#acf4a4",
+                        "outline-variant": "#c0c9bb",
+                        "inverse-primary": "#91d78a",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002204",
+                        "surface-container-high": "#e6e9e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "display-result": ["Inter"],
+                        "headline-h2": ["Inter"],
+                        "headline-h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar-y { transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation Bar -->
+<nav class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md docked full-width top-0 sticky flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 z-50">
+<div class="flex items-center gap-stack-sm">
+<span class="text-headline-h2 font-headline-h2 font-bold text-on-primary dark:text-on-primary-container">FinCalc Pro</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Contact</a>
+</div>
+<div class="flex items-center">
+<button class="material-symbols-outlined hover:bg-white/10 p-2 rounded-full transition-colors">dark_mode</button>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Hero Header -->
+<header class="mb-stack-lg">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 text-primary mb-2">401k Retirement Calculator</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-2xl">Estimate your future wealth and optimize your employer match to secure your financial freedom.</p>
+</header>
+<!-- Tool Section: Bento Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Inputs Card -->
+<section class="lg:col-span-5 bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.08)] border border-outline-variant">
+<div class="space-y-stack-md">
+<h2 class="font-headline-h2 text-headline-h2 text-on-surface mb-4">Calculator Inputs</h2>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Annual Salary ($)</label>
+<input class="w-full p-3 rounded border border-outline focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" id="salary" type="number" value="75000"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Your Contribution (%)</label>
+<input class="w-full p-3 rounded border border-outline focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" id="contribution" type="number" value="10"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Expected Return (%)</label>
+<input class="w-full p-3 rounded border border-outline focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" id="return" type="number" value="7"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Employer Match (%)</label>
+<input class="w-full p-3 rounded border border-outline focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" id="match_pct" type="number" value="50"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Match Limit (%)</label>
+<input class="w-full p-3 rounded border border-outline focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" id="match_limit" type="number" value="6"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Years to Retirement</label>
+<input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" id="years" max="50" min="1" type="range" value="30"/>
+<div class="flex justify-between text-xs text-on-surface-variant font-label-sm">
+<span>1 Year</span>
+<span class="font-bold text-secondary" id="years-val">30 Years</span>
+<span>50 Years</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-bold text-lg hover:bg-primary-container transition-all active:scale-95 duration-150 mt-4 flex items-center justify-center gap-2" id="calculate">
+<span class="material-symbols-outlined">calculate</span>
+                        Calculate Future Value
+                    </button>
+</div>
+</section>
+<!-- Results & Visualization -->
+<div class="lg:col-span-7 flex flex-col gap-gutter">
+<!-- Highlights Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-secondary-container p-5 rounded-xl border border-secondary/20 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-secondary-container opacity-80 uppercase tracking-wider">Your Annual</span>
+<span class="font-headline-h2 text-headline-h2 text-on-secondary-container font-bold" id="res-your-annual">$7,500</span>
+</div>
+<div class="bg-primary-container p-5 rounded-xl border border-primary/20 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-primary-container opacity-80 uppercase tracking-wider">Employer Match</span>
+<span class="font-headline-h2 text-headline-h2 text-on-primary-container font-bold" id="res-match-annual">$2,250</span>
+</div>
+<div class="bg-surface-container-high p-5 rounded-xl border border-outline-variant flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Combined</span>
+<span class="font-headline-h2 text-headline-h2 text-on-surface font-bold" id="res-total-annual">$9,750</span>
+</div>
+</div>
+<!-- Main Result Display -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-outline-variant relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none transition-transform group-hover:scale-110 duration-700">
+<span class="material-symbols-outlined !text-[120px]">account_balance_wallet</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Projected 401k Balance</h3>
+<div class="font-display-result text-display-result text-primary mb-6" id="res-projected-balance">$1,023,124</div>
+<!-- Mini Chart Visualization -->
+<div class="w-full h-48 flex items-end justify-between gap-1 pt-4 border-b border-outline-variant">
+<!-- JS will inject bars here -->
+<div class="flex items-end justify-between w-full h-full gap-2" id="chart-container"></div>
+</div>
+<div class="flex justify-between mt-2 text-on-surface-variant font-label-sm">
+<span>Today</span>
+<span>Mid-Career</span>
+<span>Retirement</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- SEO Content & Comparison Section -->
+<section class="mt-stack-lg grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<div class="rounded-2xl overflow-hidden shadow-xl aspect-video relative">
+<img alt="Financial planning desk" class="w-full h-full object-cover" data-alt="A professional, top-down photograph of a modern financial advisor's workspace. The scene features a clean wooden desk with a minimalist digital tablet showing growth charts, a premium pen, and a cup of specialty coffee. The lighting is bright and natural, reflecting a trustworthy corporate aesthetic with soft shadows. The color palette is dominated by neutral tones and deep forest greens, evoking a sense of growth and stability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgVkYcDMFGhIqLayDDVMJw0EBuGPUKjdaXhZfb_uNrWR4Lk06SjFu-bP7HT5lKZ6XRmkyOcz_LygY5n3pWuFOxenqZaTDq6sXzAbT8nN8lqdi5r01UK6RIGM74o6upxrDoRNCAy_GFVKDCG-dQZ3fRHOikPaOsPGRAEI1cb9rfQ_szRNnob_A1022dHj3GCjHtzEXahx_OyofiOGPsos4rKHochmP5EdnFdpr38Qq6ervaJ8XMScbTcNhQnmTkwXCDAzO9SiE35Go"/>
+</div>
+<div class="space-y-stack-md">
+<h2 class="font-headline-h1 text-headline-h1 text-on-surface">Maximize Your Future</h2>
+<p class="text-on-surface-variant font-body-md text-body-md leading-relaxed">
+                    A 401k is more than just a savings account; it's a powerful wealth-building tool designed for long-term compounding. By automating your contributions and securing your employer's match, you're effectively taking advantage of "free money" and tax-deferred growth.
+                </p>
+<div class="bg-surface-container p-6 rounded-lg border-l-4 border-secondary">
+<p class="italic text-on-secondary-container font-body-md">
+                        "The power of compounding is the eighth wonder of the world. He who understands it, earns it... he who doesn't... pays it."
+                    </p>
+</div>
+</div>
+</section>
+<!-- FAQs Section -->
+<section class="mt-stack-lg">
+<h2 class="font-headline-h2 text-headline-h2 text-on-surface mb-stack-md">Common 401k Questions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="font-bold text-on-surface mb-2">What is an Employer Match?</h3>
+<p class="text-on-surface-variant text-label-sm">It's a contribution your employer makes to your 401k based on your own contributions. For example, a 50% match on the first 6% means if you save 6% of your salary, your employer adds another 3%.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="font-bold text-on-surface mb-2">How much should I contribute?</h3>
+<p class="text-on-surface-variant text-label-sm">At a minimum, contribute enough to get the full employer match. Most financial experts recommend a total savings rate (your contribution + employer match) of at least 15%.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="font-bold text-on-surface mb-2">What are the 2024 contribution limits?</h3>
+<p class="text-on-surface-variant text-label-sm">The individual contribution limit for 2024 is $23,000. If you're age 50 or older, you can make an additional "catch-up" contribution of $7,500.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="font-bold text-on-surface mb-2">Are 401k returns guaranteed?</h3>
+<p class="text-on-surface-variant text-label-sm">No, returns depend on your investment choices. Historical market averages for a diversified stock portfolio are around 7-10% annually before inflation.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-stack-md font-label-sm text-label-sm">
+<a class="text-on-primary/90 hover:underline hover:text-white transition-all" href="#">Privacy Policy</a>
+<a class="text-on-primary/90 hover:underline hover:text-white transition-all" href="#">About</a>
+<a class="text-on-primary/90 hover:underline hover:text-white transition-all" href="#">Contact</a>
+<a class="text-on-primary/90 hover:underline hover:text-white transition-all" href="#">Sitemap</a>
+</div>
+<p class="text-label-sm opacity-60">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        const formatCurrency = (val) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(val);
+
+        function calculate401k() {
+            const salary = parseFloat(document.getElementById('salary').value) || 0;
+            const contributionPct = parseFloat(document.getElementById('contribution').value) / 100 || 0;
+            const matchPct = parseFloat(document.getElementById('match_pct').value) / 100 || 0;
+            const matchLimit = parseFloat(document.getElementById('match_limit').value) / 100 || 0;
+            const expectedReturn = parseFloat(document.getElementById('return').value) / 100 || 0;
+            const years = parseInt(document.getElementById('years').value) || 0;
+
+            const yourAnnual = salary * contributionPct;
+            const effectiveMatchLimit = Math.min(contributionPct, matchLimit);
+            const matchAnnual = salary * effectiveMatchLimit * matchPct;
+            const totalAnnual = yourAnnual + matchAnnual;
+
+            document.getElementById('res-your-annual').textContent = formatCurrency(yourAnnual);
+            document.getElementById('res-match-annual').textContent = formatCurrency(matchAnnual);
+            document.getElementById('res-total-annual').textContent = formatCurrency(totalAnnual);
+
+            // Compound growth calculation
+            let balance = 0;
+            const chartData = [];
+            const r = expectedReturn;
+            
+            for (let i = 0; i <= years; i++) {
+                if (i > 0) {
+                    balance = (balance + totalAnnual) * (1 + r);
+                }
+                if (i % Math.max(1, Math.floor(years/10)) === 0 || i === years) {
+                    chartData.push(balance);
+                }
+            }
+
+            document.getElementById('res-projected-balance').textContent = formatCurrency(balance);
+            renderChart(chartData);
+        }
+
+        function renderChart(data) {
+            const container = document.getElementById('chart-container');
+            container.innerHTML = '';
+            const max = Math.max(...data);
+
+            data.forEach((val, index) => {
+                const height = max === 0 ? 0 : (val / max) * 100;
+                const bar = document.createElement('div');
+                bar.className = 'flex-1 bg-secondary rounded-t-sm hover:bg-secondary-fixed-dim transition-all cursor-help relative group/bar';
+                bar.style.height = '0%';
+                
+                const tooltip = document.createElement('div');
+                tooltip.className = 'absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-[10px] p-1 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20';
+                tooltip.textContent = formatCurrency(val);
+                
+                bar.appendChild(tooltip);
+                container.appendChild(bar);
+
+                setTimeout(() => {
+                    bar.style.height = `${Math.max(4, height)}%`;
+                }, 50 + (index * 20));
+            });
+        }
+
+        // Event Listeners
+        document.getElementById('calculate').addEventListener('click', calculate401k);
+        document.getElementById('years').addEventListener('input', (e) => {
+            document.getElementById('years-val').textContent = `${e.target.value} Years`;
+        });
+
+        // Initialize
+        calculate401k();
+    </script>
+</body></html>

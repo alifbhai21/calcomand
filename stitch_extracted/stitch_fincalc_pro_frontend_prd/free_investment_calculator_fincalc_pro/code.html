@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Investment Calculator | FinCalc Pro - Professional Financial Planning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#41493e",
+                        "tertiary-container": "#883454",
+                        "on-secondary-fixed-variant": "#005313",
+                        "surface-variant": "#e0e4db",
+                        "on-secondary-container": "#0c7521",
+                        "primary": "#00450d",
+                        "on-surface": "#191d17",
+                        "tertiary-fixed": "#ffd9e2",
+                        "secondary-container": "#98f994",
+                        "on-primary-container": "#90d689",
+                        "surface-dim": "#d8dbd2",
+                        "on-error": "#ffffff",
+                        "background": "#f7fbf1",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "inverse-surface": "#2d322c",
+                        "secondary-fixed": "#98f994",
+                        "surface-container-low": "#f2f5ec",
+                        "on-tertiary-container": "#ffaec6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#91d78a",
+                        "primary-container": "#1b5e20",
+                        "outline": "#717a6d",
+                        "on-background": "#191d17",
+                        "on-primary-fixed": "#002203",
+                        "inverse-on-surface": "#eff2e9",
+                        "surface-container-highest": "#e0e4db",
+                        "surface-container": "#ecefe6",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7fbf1",
+                        "on-tertiary-fixed": "#3e001d",
+                        "surface-tint": "#2a6b2c",
+                        "surface": "#f7fbf1",
+                        "tertiary": "#6b1d3d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "secondary": "#006e1c",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#acf4a4",
+                        "outline-variant": "#c0c9bb",
+                        "inverse-primary": "#91d78a",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002204",
+                        "surface-container-high": "#e6e9e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "display-result": ["Inter"],
+                        "headline-h2": ["Inter"],
+                        "headline-h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(67, 160, 71, 0.2);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md transition-colors duration-300">
+<!-- Top Navigation Bar -->
+<nav class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="text-headline-h2 font-headline-h2 font-bold">FinCalc Pro</div>
+<div class="hidden md:flex gap-stack-lg items-center">
+<a class="text-on-primary dark:text-on-primary-container border-b-2 border-on-primary font-label-sm text-label-sm" href="#">Home</a>
+<a class="text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity font-label-sm text-label-sm" href="#">About</a>
+<a class="text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity font-label-sm text-label-sm" href="#">Contact</a>
+<button class="material-symbols-outlined p-2 hover:bg-white/10 rounded-full transition-colors" data-icon="dark_mode">dark_mode</button>
+</div>
+<button class="md:hidden material-symbols-outlined" data-icon="menu">menu</button>
+</nav>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Header Section -->
+<header class="mb-stack-lg">
+<h1 class="font-headline-h1 text-headline-h1 mb-2">Investment Calculator</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Project your future wealth with precision. Calculate compound interest, contributions, and inflation adjustments.</p>
+</header>
+<!-- Bento Layout for Calculator -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Inputs Panel (Left) -->
+<section class="lg:col-span-4 bg-surface-container-lowest p-stack-lg rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.08)]">
+<h2 class="font-headline-h2 text-headline-h2 mb-stack-md text-primary">Parameters</h2>
+<div class="flex flex-col gap-stack-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-stack-sm">Initial Investment ($)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:border-secondary transition-all font-body-md text-body-md" id="initial_investment" type="number" value="10000"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-stack-sm">Monthly Contribution ($)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:border-secondary transition-all font-body-md text-body-md" id="monthly_contribution" type="number" value="500"/>
+</div>
+<div class="grid grid-cols-2 gap-stack-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-stack-sm">Annual Return (%)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:border-secondary transition-all font-body-md text-body-md" id="annual_return" step="0.1" type="number" value="7"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-stack-sm">Time (Years)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:border-secondary transition-all font-body-md text-body-md" id="time_years" type="number" value="20"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-stack-sm">Inflation Rate (%)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:border-secondary transition-all font-body-md text-body-md" id="inflation_rate" step="0.1" type="number" value="2.5"/>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-container transition-all active:scale-95 duration-150 mt-stack-sm" onclick="calculateInvestment()">
+                        Calculate Returns
+                    </button>
+</div>
+</section>
+<!-- Results Panel (Right) -->
+<section class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Main KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="bg-secondary-container p-stack-lg rounded-xl flex flex-col justify-center border border-on-secondary-container/10">
+<span class="text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider">Estimated Future Value</span>
+<div class="font-display-result text-display-result text-on-secondary-container" id="res_future_value">$325,490</div>
+</div>
+<div class="bg-surface-container p-stack-lg rounded-xl border border-outline-variant">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Inflation Adjusted Value</span>
+<div class="font-headline-h1 text-headline-h1 text-on-surface" id="res_inflation_adj">$198,340</div>
+</div>
+</div>
+<!-- Secondary Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="bg-surface-container-low p-stack-md rounded-xl border border-outline-variant flex justify-between items-center">
+<span class="font-body-md text-on-surface-variant">Total Contributions</span>
+<span class="font-headline-h2 text-headline-h2 text-on-surface" id="res_total_contributions">$130,000</span>
+</div>
+<div class="bg-surface-container-low p-stack-md rounded-xl border border-outline-variant flex justify-between items-center">
+<span class="font-body-md text-on-surface-variant">Total Returns</span>
+<span class="font-headline-h2 text-headline-h2 text-secondary" id="res_total_returns">$195,490</span>
+</div>
+</div>
+<!-- Visualization Placeholder -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant flex-grow relative overflow-hidden min-h-[300px]">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-headline-h2 text-headline-h2">Growth Projection</h3>
+<div class="flex gap-stack-sm items-center">
+<div class="flex items-center gap-1"><div class="w-3 h-3 bg-secondary rounded-sm"></div><span class="text-xs">Returns</span></div>
+<div class="flex items-center gap-1"><div class="w-3 h-3 bg-primary rounded-sm"></div><span class="text-xs">Contributions</span></div>
+</div>
+</div>
+<!-- Simplified Visual Representation -->
+<div class="flex items-end justify-between h-48 gap-2 px-2" id="chart_container">
+<!-- Bars injected by JS -->
+</div>
+<div class="absolute bottom-4 left-0 w-full flex justify-between px-margin-mobile text-[10px] text-outline">
+<span>Year 0</span>
+<span>Year 5</span>
+<span>Year 10</span>
+<span>Year 15</span>
+<span>Year 20</span>
+</div>
+</div>
+</section>
+</div>
+<!-- About Section -->
+<section class="mt-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="font-headline-h1 text-headline-h1 mb-stack-md">Understanding Your Investment Growth</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-md">
+                    Building wealth is a marathon, not a sprint. Our Investment Calculator uses the power of compound interest to show you how small, consistent contributions can grow over time. 
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    By accounting for inflation, we provide a realistic view of your "purchasing power" in the future, helping you set more accurate financial goals for retirement, home buying, or education funds.
+                </p>
+</div>
+<div class="rounded-2xl overflow-hidden shadow-xl aspect-video relative">
+<img class="w-full h-full object-cover" data-alt="A professional financial workspace featuring a high-end laptop displaying complex growth charts and investment data. The environment is a clean, modern corporate office with soft natural sunlight streaming through large windows. The aesthetic is professional and trustworthy, utilizing a palette of deep greens and clean whites to evoke financial stability and growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcJ6JmdBTyh-gCmTpbeFGhr40-jGJe0OG4lgJyiQOXbAZoF1-fM5ukmHN7NKQQ-aRvhl4HEBGP9ab9or-rN8V9HRjXOyrDzWBEsd4HDJJ1w8Xmwfz5BI10aiGs5dUr-GuZLjcaFEwv3lB48ZkgIqzx1VLlr-7ieCHyvCj9PMlETdqeefzKsqyoY1F2dlKComqOYGIQwkzNZWI3cxOB_DhXpJZ9MNX7D3fy9jDF0MAHQPtuG46UMp_p7mcPqWSKyHCmPvJY3HuZQ5w"/>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="mt-20">
+<h2 class="font-headline-h1 text-headline-h1 mb-10 text-center">Frequently Asked Questions</h2>
+<div class="max-w-3xl mx-auto space-y-4">
+<details class="group bg-surface-container-low rounded-xl border border-outline-variant p-4">
+<summary class="list-none flex justify-between items-center cursor-pointer font-headline-h2 text-headline-h2 text-primary">
+                        How is compound interest calculated?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant font-body-md text-body-md">Compound interest is calculated on the principal amount and the accumulated interest of previous periods. It essentially means "interest on interest," which allows your investment to grow exponentially over long periods.</p>
+</details>
+<details class="group bg-surface-container-low rounded-xl border border-outline-variant p-4">
+<summary class="list-none flex justify-between items-center cursor-pointer font-headline-h2 text-headline-h2 text-primary">
+                        What is a realistic annual return rate?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant font-body-md text-body-md">While the S&amp;P 500 has historically returned about 10% annually before inflation, many investors use a more conservative estimate of 6-8% for long-term planning to account for market volatility.</p>
+</details>
+<details class="group bg-surface-container-low rounded-xl border border-outline-variant p-4">
+<summary class="list-none flex justify-between items-center cursor-pointer font-headline-h2 text-headline-h2 text-primary">
+                        Why does inflation matter for my investment?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant font-body-md text-body-md">Inflation reduces the purchasing power of your money over time. $1,000,000 today will buy much less in 30 years. The "Inflation-Adjusted Value" shows you what your future balance would be worth in today's dollars.</p>
+</details>
+<details class="group bg-surface-container-low rounded-xl border border-outline-variant p-4">
+<summary class="list-none flex justify-between items-center cursor-pointer font-headline-h2 text-headline-h2 text-primary">
+                        What frequency should I use for contributions?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant font-body-md text-body-md">Monthly contributions are standard for most salaried employees. The more frequent the contribution, the more time your money has to benefit from compounding, although the difference between monthly and bi-weekly is usually marginal.</p>
+</details>
+<details class="group bg-surface-container-low rounded-xl border border-outline-variant p-4">
+<summary class="list-none flex justify-between items-center cursor-pointer font-headline-h2 text-headline-h2 text-primary">
+                        Are taxes included in these calculations?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant font-body-md text-body-md">No, this calculator provides pre-tax projections. Depending on your investment vehicle (401k, IRA, Brokerage), you may owe capital gains or income tax on your returns.</p>
+</details>
+<details class="group bg-surface-container-low rounded-xl border border-outline-variant p-4">
+<summary class="list-none flex justify-between items-center cursor-pointer font-headline-h2 text-headline-h2 text-primary">
+                        How does time affect the outcome?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant font-body-md text-body-md">Time is the most critical factor in investing. Doubling your investment period often results in much more than double the return due to the "hockey stick" effect of exponential growth in the later years.</p>
+</details>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-stack-md font-label-sm text-label-sm">
+<a class="text-on-primary/90 hover:underline" href="#">Privacy Policy</a>
+<a class="text-on-primary/90 hover:underline" href="#">About</a>
+<a class="text-on-primary/90 hover:underline" href="#">Contact</a>
+<a class="text-on-primary/90 hover:underline" href="#">Sitemap</a>
+</div>
+<p class="font-body-md text-body-md text-on-primary/70">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        function calculateInvestment() {
+            const initial = parseFloat(document.getElementById('initial_investment').value) || 0;
+            const monthly = parseFloat(document.getElementById('monthly_contribution').value) || 0;
+            const rate = (parseFloat(document.getElementById('annual_return').value) || 0) / 100;
+            const years = parseInt(document.getElementById('time_years').value) || 0;
+            const inflation = (parseFloat(document.getElementById('inflation_rate').value) || 0) / 100;
+
+            let totalValue = initial;
+            let totalContributions = initial;
+            const chartData = [];
+
+            for (let i = 1; i <= years; i++) {
+                // Compound initial + contributions for the year
+                // Simplified yearly compounding for visualization
+                for(let m = 0; m < 12; m++) {
+                    totalValue = (totalValue + monthly) * (1 + rate/12);
+                    totalContributions += monthly;
+                }
+                if (i % Math.max(1, Math.floor(years/15)) === 0 || i === years) {
+                    chartData.push({
+                        year: i,
+                        value: totalValue,
+                        contributions: totalContributions
+                    });
+                }
+            }
+
+            const inflationAdjusted = totalValue / Math.pow(1 + inflation, years);
+            const totalReturns = totalValue - totalContributions;
+
+            // Update DOM
+            document.getElementById('res_future_value').innerText = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(totalValue);
+            document.getElementById('res_inflation_adj').innerText = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(inflationAdjusted);
+            document.getElementById('res_total_contributions').innerText = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(totalContributions);
+            document.getElementById('res_total_returns').innerText = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(totalReturns);
+
+            renderChart(chartData, totalValue);
+        }
+
+        function renderChart(data, maxValue) {
+            const container = document.getElementById('chart_container');
+            container.innerHTML = '';
+            
+            data.forEach(point => {
+                const barWrapper = document.createElement('div');
+                barWrapper.className = 'flex-1 flex flex-col justify-end gap-[2px] group relative';
+                
+                const returnHeight = ((point.value - point.contributions) / maxValue) * 100;
+                const contribHeight = (point.contributions / maxValue) * 100;
+
+                barWrapper.innerHTML = `
+                    <div class="w-full bg-secondary opacity-80 group-hover:opacity-100 transition-all rounded-t-sm" style="height: ${returnHeight}%"></div>
+                    <div class="w-full bg-primary opacity-80 group-hover:opacity-100 transition-all" style="height: ${contribHeight}%"></div>
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                        Yr ${point.year}: ${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', compactDisplay: 'short', notation: 'compact' }).format(point.value)}
+                    </div>
+                `;
+                container.appendChild(barWrapper);
+            });
+        }
+
+        // Initial Calculation
+        calculateInvestment();
+
+        // Dark mode toggle
+        const toggleBtn = document.querySelector('[data-icon="dark_mode"]');
+        toggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            toggleBtn.innerText = isDark ? 'light_mode' : 'dark_mode';
+        });
+    </script>
+</body></html>

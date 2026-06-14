@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free VAT Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-container": "#0c7521",
+                "surface-dim": "#d8dbd2",
+                "on-tertiary": "#ffffff",
+                "primary": "#00450d",
+                "surface-bright": "#f7fbf1",
+                "on-primary-container": "#90d689",
+                "on-background": "#191d17",
+                "error": "#ba1a1a",
+                "inverse-on-surface": "#eff2e9",
+                "tertiary-fixed": "#ffd9e2",
+                "outline-variant": "#c0c9bb",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary": "#ffffff",
+                "surface-container-low": "#f2f5ec",
+                "on-primary-fixed-variant": "#0c5216",
+                "surface-tint": "#2a6b2c",
+                "tertiary-fixed-dim": "#ffb1c8",
+                "on-primary-fixed": "#002203",
+                "on-error-container": "#93000a",
+                "outline": "#717a6d",
+                "on-secondary-fixed-variant": "#005313",
+                "on-primary": "#ffffff",
+                "on-error": "#ffffff",
+                "error-container": "#ffdad6",
+                "primary-container": "#1b5e20",
+                "secondary-container": "#98f994",
+                "surface-container-high": "#e6e9e0",
+                "secondary": "#006e1c",
+                "on-surface": "#191d17",
+                "surface-container-highest": "#e0e4db",
+                "surface": "#f7fbf1",
+                "secondary-fixed": "#98f994",
+                "on-tertiary-fixed": "#3e001d",
+                "secondary-fixed-dim": "#7ddc7a",
+                "primary-fixed-dim": "#91d78a",
+                "on-tertiary-container": "#ffaec6",
+                "tertiary": "#6b1d3d",
+                "background": "#f7fbf1",
+                "inverse-surface": "#2d322c",
+                "tertiary-container": "#883454",
+                "on-tertiary-fixed-variant": "#7a2949",
+                "on-secondary-fixed": "#002204",
+                "inverse-primary": "#91d78a",
+                "surface-variant": "#e0e4db",
+                "primary-fixed": "#acf4a4",
+                "on-surface-variant": "#41493e",
+                "surface-container": "#ecefe6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "margin-desktop": "48px",
+                "stack-lg": "32px",
+                "container-max": "1200px",
+                "margin-mobile": "16px",
+                "unit": "8px",
+                "stack-sm": "8px",
+                "stack-md": "16px"
+            },
+            "fontFamily": {
+                "display-result": ["Inter"],
+                "body-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "headline-h1-mobile": ["Inter"],
+                "headline-h2": ["Inter"],
+                "headline-h1": ["Inter"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 2px solid #ffffff;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e0e4db;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #1b5e20;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- Header / TopNavBar -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="text-headline-h2 font-headline-h2 font-bold">FinCalc Pro</div>
+<nav class="hidden md:flex gap-stack-lg items-center">
+<a class="font-label-sm text-label-sm text-on-primary border-b-2 border-on-primary" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 hover:text-on-primary transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 hover:text-on-primary transition-opacity" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined">dark_mode</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- H1 & Subtitle -->
+<section class="mb-stack-lg text-center md:text-left">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 text-primary mb-2">Free VAT Calculator</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Quickly add or remove Value Added Tax (VAT) from any amount with professional precision.</p>
+</section>
+<!-- Top Ad Slot -->
+<div class="w-full h-24 bg-surface-container-high rounded-lg mb-stack-lg flex items-center justify-center border border-outline-variant border-dashed">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Advertisement</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Calculator Input Side -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-stack-lg rounded-xl shadow-md border border-outline-variant">
+<div class="flex flex-col gap-stack-md">
+<!-- Toggle -->
+<div class="flex p-1 bg-surface-container-low rounded-lg w-fit mb-4">
+<button class="px-6 py-2 rounded-md font-label-sm text-label-sm transition-all bg-primary-container text-on-primary" id="addVatBtn" onclick="setMode('add')">Add VAT</button>
+<button class="px-6 py-2 rounded-md font-label-sm text-label-sm transition-all text-on-surface-variant hover:bg-surface-container-high" id="removeVatBtn" onclick="setMode('remove')">Remove VAT</button>
+</div>
+<!-- Amount Input -->
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant" id="amountLabel">Base Amount ($)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">$</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all font-body-md text-body-md" id="baseAmount" step="0.01" type="number" value="1000"/>
+</div>
+<input class="mt-2" id="amountSlider" max="10000" min="0" step="10" type="range" value="1000"/>
+</div>
+<!-- VAT Rate Input -->
+<div class="space-y-2 mt-4">
+<label class="font-label-sm text-label-sm text-on-surface-variant">VAT Rate (%)</label>
+<div class="relative">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">%</span>
+<input class="w-full pr-12 pl-4 py-3 rounded-lg border border-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all font-body-md text-body-md" id="vatRate" step="0.1" type="number" value="20"/>
+</div>
+<input class="mt-2" id="rateSlider" max="50" min="0" step="0.5" type="range" value="20"/>
+</div>
+<!-- Presets -->
+<div class="flex flex-wrap gap-2 mt-2">
+<button class="px-3 py-1 rounded bg-surface-container-high text-label-sm hover:bg-primary-container hover:text-white transition-colors" onclick="setRate(5)">5%</button>
+<button class="px-3 py-1 rounded bg-surface-container-high text-label-sm hover:bg-primary-container hover:text-white transition-colors" onclick="setRate(15)">15%</button>
+<button class="px-3 py-1 rounded bg-surface-container-high text-label-sm hover:bg-primary-container hover:text-white transition-colors" onclick="setRate(20)">20%</button>
+<button class="px-3 py-1 rounded bg-surface-container-high text-label-sm hover:bg-primary-container hover:text-white transition-colors" onclick="setRate(25)">25%</button>
+</div>
+</div>
+</div>
+<!-- Results & Chart Side -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<div class="bg-secondary-container text-on-secondary-container p-stack-lg rounded-xl shadow-md border border-on-secondary-container/20">
+<h3 class="font-label-sm text-label-sm uppercase tracking-wider mb-stack-sm opacity-80">Calculation Results</h3>
+<div class="grid grid-cols-1 gap-stack-md">
+<div>
+<p class="font-label-sm text-label-sm mb-1 opacity-80" id="netLabel">Net Amount</p>
+<p class="font-display-result text-display-result" id="resNet">$0.00</p>
+</div>
+<div class="h-[1px] bg-on-secondary-container/10"></div>
+<div>
+<p class="font-label-sm text-label-sm mb-1 opacity-80">VAT Amount</p>
+<p class="font-headline-h1 text-headline-h1" id="resVat">$0.00</p>
+</div>
+<div class="h-[1px] bg-on-secondary-container/10"></div>
+<div class="bg-on-secondary-container/5 -mx-stack-lg -mb-stack-lg p-stack-lg mt-4 rounded-b-xl">
+<p class="font-label-sm text-label-sm mb-1 opacity-80" id="totalLabel">Gross Total</p>
+<p class="font-display-result text-display-result" id="resTotal">$0.00</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl shadow-md border border-outline-variant flex items-center justify-center">
+<div class="w-full max-w-[240px]">
+<canvas id="vatChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Ad Slot -->
+<div class="w-full h-32 bg-surface-container-high rounded-lg my-stack-lg flex items-center justify-center border border-outline-variant border-dashed">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sponsored Content</span>
+</div>
+<!-- How to Use & About Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mt-stack-lg">
+<div class="md:col-span-8 space-y-stack-lg">
+<section>
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined">info</span> How to Use the VAT Calculator
+                    </h2>
+<div class="bg-surface-container p-6 rounded-lg space-y-4">
+<p class="font-body-md text-body-md">1. <strong>Select Mode:</strong> Choose between 'Add VAT' (to find the total price including tax) or 'Remove VAT' (to find the net price before tax).</p>
+<p class="font-body-md text-body-md">2. <strong>Enter Amount:</strong> Type your base figure into the amount field or use the interactive slider for quick adjustments.</p>
+<p class="font-body-md text-body-md">3. <strong>Set Rate:</strong> Input the percentage rate for your specific region or click one of the preset common rates.</p>
+<p class="font-body-md text-body-md">4. <strong>Analyze Results:</strong> View the real-time breakdown and pie chart to visualize the tax impact on your transaction.</p>
+</div>
+</section>
+<section class="prose prose-sm max-w-none text-on-surface-variant">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Understanding Value Added Tax (VAT)</h2>
+<p class="font-body-md text-body-md leading-relaxed">
+                        Value Added Tax, or VAT, is a consumption tax placed on a product whenever value is added at each stage of the supply chain, from production to the point of sale. For businesses and consumers alike, understanding how to calculate VAT is crucial for accurate financial planning, pricing strategies, and tax compliance.
+                    </p>
+<p class="font-body-md text-body-md leading-relaxed mt-4">
+                        Our Free VAT Calculator is designed to simplify this process. Whether you are a business owner setting prices or a shopper checking a receipt, the logic remains the same but the math can get tricky, especially when working backwards to "remove" tax from a total price. 
+                    </p>
+<p class="font-body-md text-body-md leading-relaxed mt-4">
+                        In most jurisdictions, VAT is expressed as a percentage of the net price. When you add VAT, you simply multiply the base price by the rate. However, when a price is "VAT inclusive," calculating the original net amount requires dividing by 1 plus the VAT decimal (e.g., dividing by 1.20 for a 20% rate). This distinction is vital for accurate accounting and ensuring you aren't overpaying or under-reporting taxes.
+                    </p>
+<div class="my-stack-md overflow-hidden rounded-xl">
+<img alt="Financial Planning" class="w-full h-64 object-cover" data-alt="A high-angle, professional photography shot of a clean, modern workstation featuring a sleek financial calculator, a black fountain pen, and neatly organized ledger papers. The scene is bathed in soft, natural morning light, creating a crisp and trustworthy financial environment. The color palette is dominated by corporate whites, subtle greys, and deep green accents, reflecting a precise and reliable brand identity for professional accounting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyhv6ev5QH8Cf0yWg9OKLGYoxruB1gf3Pbu9c0WDTXY263OgXeAa5J1UvqVd1BZJfCpnsOkUV6cDyNcWkm9HEiOk4X54T6Kv1tv9YKmEniVbWuBMmLPSF_rCJkQey7l060VhwBxh9KQ4IuwDra9mjnLzrda6MiYtoFERQKZhh1osamj4B6RbVDyWAsDH5fXJXIAmvFHnvYhalJzuXlKtv_33N-9wcP9BpmxeiWf-R0IZ9yPKbbD0ma9LNOc6DqKcP7WWjXerM57Mw"/>
+</div>
+<p class="font-body-md text-body-md leading-relaxed mt-4">
+                        FinCalc Pro provides this tool to help you navigate global markets where VAT rates can vary wildly—from 5% in some territories to over 25% in others. Our tool supports decimals and provides a visual breakdown, making it the perfect companion for cross-border e-commerce, freelance invoicing, and personal budget management.
+                    </p>
+</section>
+<!-- FAQ Section -->
+<section>
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Frequently Asked Questions</h2>
+<div class="space-y-2">
+<details class="group bg-surface-container-low p-4 rounded-lg cursor-pointer">
+<summary class="font-label-sm text-label-sm text-on-surface flex justify-between items-center list-none">
+                                What is the difference between VAT inclusive and exclusive?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md text-on-surface-variant">VAT exclusive (Net) is the price before tax is added. VAT inclusive (Gross) is the final price that includes the tax amount.</p>
+</details>
+<details class="group bg-surface-container-low p-4 rounded-lg cursor-pointer">
+<summary class="font-label-sm text-label-sm text-on-surface flex justify-between items-center list-none">
+                                How is VAT calculated when removing it?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md text-on-surface-variant">To remove VAT, use the formula: Net = Total / (1 + (Rate / 100)). If the total is $120 and VAT is 20%, you do 120 / 1.20 = $100.</p>
+</details>
+<details class="group bg-surface-container-low p-4 rounded-lg cursor-pointer">
+<summary class="font-label-sm text-label-sm text-on-surface flex justify-between items-center list-none">
+                                Is VAT the same as Sales Tax?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md text-on-surface-variant">While both are consumption taxes, VAT is collected at every stage of production, whereas Sales Tax is typically only collected at the final point of sale to the consumer.</p>
+</details>
+<details class="group bg-surface-container-low p-4 rounded-lg cursor-pointer">
+<summary class="font-label-sm text-label-sm text-on-surface flex justify-between items-center list-none">
+                                Which countries use VAT?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md text-on-surface-variant">Over 160 countries use VAT, including almost all of Europe, many Asian nations, and parts of South America and Africa.</p>
+</details>
+<details class="group bg-surface-container-low p-4 rounded-lg cursor-pointer">
+<summary class="font-label-sm text-label-sm text-on-surface flex justify-between items-center list-none">
+                                Can I use this for GST?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md text-on-surface-variant">Yes, GST (Goods and Services Tax) used in countries like Australia, Canada, and India works mathematically the same as VAT.</p>
+</details>
+<details class="group bg-surface-container-low p-4 rounded-lg cursor-pointer">
+<summary class="font-label-sm text-label-sm text-on-surface flex justify-between items-center list-none">
+                                Is this calculator free for business use?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-2 text-body-md text-on-surface-variant">Absolutely. FinCalc Pro tools are free for both personal and professional commercial use.</p>
+</details>
+</div>
+</section>
+</div>
+<!-- Sidebar / Related Tools -->
+<aside class="md:col-span-4 space-y-stack-lg">
+<div class="bg-surface-container-highest p-stack-md rounded-xl border border-outline-variant">
+<h3 class="font-headline-h2 text-headline-h2 text-primary mb-4">Related Tools</h3>
+<ul class="space-y-3">
+<li>
+<a class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg hover:bg-primary-fixed transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="font-label-sm text-label-sm text-on-surface group-hover:text-primary-fixed-variant">Sales Tax Calculator</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg hover:bg-primary-fixed transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary">sell</span>
+<span class="font-label-sm text-label-sm text-on-surface group-hover:text-primary-fixed-variant">Discount Calculator</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg hover:bg-primary-fixed transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary">percent</span>
+<span class="font-label-sm text-label-sm text-on-surface group-hover:text-primary-fixed-variant">Percentage Calculator</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg hover:bg-primary-fixed transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary">currency_exchange</span>
+<span class="font-label-sm text-label-sm text-on-surface group-hover:text-primary-fixed-variant">Currency Converter</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="bg-primary/5 p-stack-md rounded-xl border border-primary/10">
+<h4 class="font-label-sm text-label-sm text-primary mb-2">Pro Tip</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Always verify the current VAT rate with your local tax authority as rates can change annually or for specific product categories like food or luxury goods.</p>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Ad Slot -->
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-stack-lg">
+<div class="w-full h-24 bg-surface-container-high rounded-lg flex items-center justify-center border border-outline-variant border-dashed">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Advertisement</span>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<nav class="flex flex-wrap justify-center gap-gutter">
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-opacity" href="#">Contact</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-opacity" href="#">Sitemap</a>
+</nav>
+<p class="font-body-md text-body-md mt-4 opacity-80">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        // State Management
+        let mode = 'add'; // 'add' or 'remove'
+        const baseInput = document.getElementById('baseAmount');
+        const amountSlider = document.getElementById('amountSlider');
+        const rateInput = document.getElementById('vatRate');
+        const rateSlider = document.getElementById('rateSlider');
+        const amountLabel = document.getElementById('amountLabel');
+        const netLabel = document.getElementById('netLabel');
+        const totalLabel = document.getElementById('totalLabel');
+        
+        const resNet = document.getElementById('resNet');
+        const resVat = document.getElementById('resVat');
+        const resTotal = document.getElementById('resTotal');
+
+        let chart;
+
+        function setMode(newMode) {
+            mode = newMode;
+            const addBtn = document.getElementById('addVatBtn');
+            const remBtn = document.getElementById('removeVatBtn');
+
+            if (mode === 'add') {
+                addBtn.classList.add('bg-primary-container', 'text-on-primary');
+                addBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+                remBtn.classList.remove('bg-primary-container', 'text-on-primary');
+                remBtn.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                amountLabel.innerText = "Base Amount ($)";
+                netLabel.innerText = "Net Amount (Pre-Tax)";
+                totalLabel.innerText = "Gross Total (Incl. VAT)";
+            } else {
+                remBtn.classList.add('bg-primary-container', 'text-on-primary');
+                remBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+                addBtn.classList.remove('bg-primary-container', 'text-on-primary');
+                addBtn.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                amountLabel.innerText = "Total Amount Incl. VAT ($)";
+                netLabel.innerText = "Net Amount (Calculated)";
+                totalLabel.innerText = "Gross Total (Entered)";
+            }
+            calculate();
+        }
+
+        function setRate(val) {
+            rateInput.value = val;
+            rateSlider.value = val;
+            calculate();
+        }
+
+        function calculate() {
+            const amount = parseFloat(baseInput.value) || 0;
+            const rate = parseFloat(rateInput.value) || 0;
+            
+            let vatAmount, netAmount, totalAmount;
+
+            if (mode === 'add') {
+                vatAmount = (amount * rate) / 100;
+                netAmount = amount;
+                totalAmount = amount + vatAmount;
+            } else {
+                totalAmount = amount;
+                netAmount = totalAmount / (1 + (rate / 100));
+                vatAmount = totalAmount - netAmount;
+            }
+
+            resNet.innerText = '$' + netAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            resVat.innerText = '$' + vatAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            resTotal.innerText = '$' + totalAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+            updateChart(netAmount, vatAmount);
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('vatChart').getContext('2d');
+            chart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Net', 'VAT'],
+                    datasets: [{
+                        data: [1000, 200],
+                        backgroundColor: ['#1b5e20', '#98f994'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: 'Inter',
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChart(net, vat) {
+            if (chart) {
+                chart.data.datasets[0].data = [net, vat];
+                chart.update();
+            }
+        }
+
+        // Event Listeners
+        baseInput.addEventListener('input', (e) => {
+            amountSlider.value = e.target.value;
+            calculate();
+        });
+        amountSlider.addEventListener('input', (e) => {
+            baseInput.value = e.target.value;
+            calculate();
+        });
+        rateInput.addEventListener('input', (e) => {
+            rateSlider.value = e.target.value;
+            calculate();
+        });
+        rateSlider.addEventListener('input', (e) => {
+            rateInput.value = e.target.value;
+            calculate();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            calculate();
+        });
+    </script>
+</body></html>

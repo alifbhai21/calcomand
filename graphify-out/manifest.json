@@ -1,0 +1,514 @@
+{
+  "D:\\CalcCommand\\backend\\server.js": {
+    "mtime": 1781436904.7631965,
+    "hash": "5e8c2c912f6f688037fce5e9b907c41d"
+  },
+  "D:\\CalcCommand\\backend\\config\\cors.js": {
+    "mtime": 1780805700.0,
+    "hash": "bd660a02b1c17cf412c5d6758dd1fd24"
+  },
+  "D:\\CalcCommand\\backend\\config\\db.js": {
+    "mtime": 1781455291.917101,
+    "hash": "8b0be1e7705206cddc1c138f037cdde6"
+  },
+  "D:\\CalcCommand\\backend\\config\\mockStore.js": {
+    "mtime": 1781455479.4072118,
+    "hash": "b695ff2b3e0e01776ec4b70d409b8331"
+  },
+  "D:\\CalcCommand\\backend\\config\\redis.js": {
+    "mtime": 1781436493.9308407,
+    "hash": "56dbdb803c58eb24b3ce60fb6578405c"
+  },
+  "D:\\CalcCommand\\backend\\cron\\scheduler.js": {
+    "mtime": 1780910125.983672,
+    "hash": "4f8293a2f689e696f2643b80c9b2899f"
+  },
+  "D:\\CalcCommand\\backend\\middleware\\auth.js": {
+    "mtime": 1780909986.1173394,
+    "hash": "bd2a745d318cd112cb3b44b8bcd53a49"
+  },
+  "D:\\CalcCommand\\backend\\middleware\\rateLimit.js": {
+    "mtime": 1781078980.3934114,
+    "hash": "29d06172a303eaa67706c089aa63b6fe"
+  },
+  "D:\\CalcCommand\\backend\\middleware\\validate.js": {
+    "mtime": 1780805700.0,
+    "hash": "b939d12f0c4ab6718f68dd0ca4122836"
+  },
+  "D:\\CalcCommand\\backend\\models\\Admin.js": {
+    "mtime": 1780909930.586523,
+    "hash": "690b5c6acf405b3ff1c2a46645eca151"
+  },
+  "D:\\CalcCommand\\backend\\models\\Analytics.js": {
+    "mtime": 1780805700.0,
+    "hash": "e14ceafc7b469535d0d5132ed4956ec4"
+  },
+  "D:\\CalcCommand\\backend\\models\\Calculation.js": {
+    "mtime": 1780805700.0,
+    "hash": "73812125d64744f2ed2e2568a6ccbbf2"
+  },
+  "D:\\CalcCommand\\backend\\models\\CalculationHistory.js": {
+    "mtime": 1780909947.2766142,
+    "hash": "547d1ab9c77cce883a8508b22c51ad0c"
+  },
+  "D:\\CalcCommand\\backend\\models\\Contact.js": {
+    "mtime": 1780805700.0,
+    "hash": "f4d517a68a4420de08af71f32aa788ad"
+  },
+  "D:\\CalcCommand\\backend\\models\\Favorite.js": {
+    "mtime": 1780909935.6076202,
+    "hash": "1d66031c92c19e54c56fa31466c30c82"
+  },
+  "D:\\CalcCommand\\backend\\models\\Lead.js": {
+    "mtime": 1780805700.0,
+    "hash": "b546c2b4197e5ab80214141481fd1049"
+  },
+  "D:\\CalcCommand\\backend\\models\\Notification.js": {
+    "mtime": 1780909969.2832558,
+    "hash": "d42abb4c6af97ad2650d6e989779bc05"
+  },
+  "D:\\CalcCommand\\backend\\models\\Payment.js": {
+    "mtime": 1780909975.3230753,
+    "hash": "1d24fc65b76f53ff25a2e9c78d18cffb"
+  },
+  "D:\\CalcCommand\\backend\\models\\SavedCalculation.js": {
+    "mtime": 1780909964.0031533,
+    "hash": "3bd7d1e81e7306e3bdf8bc263f3aa377"
+  },
+  "D:\\CalcCommand\\backend\\models\\Subscription.js": {
+    "mtime": 1780909942.0839193,
+    "hash": "649c8cabb08e993a565c693c4ebed9e3"
+  },
+  "D:\\CalcCommand\\backend\\models\\Tool.js": {
+    "mtime": 1780805700.0,
+    "hash": "f9ae9770705cddcca939fe33708fc5f1"
+  },
+  "D:\\CalcCommand\\backend\\models\\ToolStats.js": {
+    "mtime": 1780805700.0,
+    "hash": "d029b32a6fe78f64b4063e49778b0ba5"
+  },
+  "D:\\CalcCommand\\backend\\models\\User.js": {
+    "mtime": 1780909925.2080288,
+    "hash": "2441bca8146f1c84c1a5c4521e176049"
+  },
+  "D:\\CalcCommand\\backend\\routes\\admin.js": {
+    "mtime": 1781082143.1290991,
+    "hash": "9532ac0c96b060da6cae7352d43239d2"
+  },
+  "D:\\CalcCommand\\backend\\routes\\analytics.js": {
+    "mtime": 1781079294.0149696,
+    "hash": "ede80fd86e283a68bc1a29a85067fa09"
+  },
+  "D:\\CalcCommand\\backend\\routes\\auth.js": {
+    "mtime": 1781080099.7943065,
+    "hash": "2792a064ef9609668808d8756eaec39d"
+  },
+  "D:\\CalcCommand\\backend\\routes\\calculations.js": {
+    "mtime": 1781080105.9438918,
+    "hash": "275e792a467e4e9947b0298a42605a8f"
+  },
+  "D:\\CalcCommand\\backend\\routes\\contact.js": {
+    "mtime": 1780805700.0,
+    "hash": "b9b8570b640a0315bd0254629db16d78"
+  },
+  "D:\\CalcCommand\\backend\\routes\\email.js": {
+    "mtime": 1781082221.9978733,
+    "hash": "24429ff98bb1ee01cd1ab8c6b98df8b4"
+  },
+  "D:\\CalcCommand\\backend\\routes\\export.js": {
+    "mtime": 1781082143.1303225,
+    "hash": "02ff7eda43b7355c4e13e5d204e9f4e8"
+  },
+  "D:\\CalcCommand\\backend\\routes\\favorites.js": {
+    "mtime": 1781080118.386024,
+    "hash": "55c5e0bf1162c06c8742065ca5710116"
+  },
+  "D:\\CalcCommand\\backend\\routes\\history.js": {
+    "mtime": 1780910031.161125,
+    "hash": "8420561f521df987a9e0617a9314d9eb"
+  },
+  "D:\\CalcCommand\\backend\\routes\\leads.js": {
+    "mtime": 1780805700.0,
+    "hash": "8746044799acf7d1a948f060c6d15d43"
+  },
+  "D:\\CalcCommand\\backend\\routes\\payment.js": {
+    "mtime": 1781082143.1206734,
+    "hash": "e889e1fec1b15e603c0a39f9b9d23e5b"
+  },
+  "D:\\CalcCommand\\backend\\routes\\proxy.js": {
+    "mtime": 1781082221.9968092,
+    "hash": "26a1a4a35e4d51789d2bfcab63c01de0"
+  },
+  "D:\\CalcCommand\\backend\\routes\\search.js": {
+    "mtime": 1781082351.875527,
+    "hash": "2b8d7e61295c76dfe5d9d3b415858b09"
+  },
+  "D:\\CalcCommand\\backend\\routes\\sitemap.js": {
+    "mtime": 1780805700.0,
+    "hash": "9e38868e1f4ce25f9a8148c6bdc8b891"
+  },
+  "D:\\CalcCommand\\backend\\routes\\subscription.js": {
+    "mtime": 1780910068.0886955,
+    "hash": "dc4bf15afad41ad3118f326082488bdd"
+  },
+  "D:\\CalcCommand\\backend\\routes\\tools.js": {
+    "mtime": 1781082361.7031848,
+    "hash": "dc55d693354a1ee8149d2f9ce679a03a"
+  },
+  "D:\\CalcCommand\\backend\\routes\\user.js": {
+    "mtime": 1780910025.1620183,
+    "hash": "c7d807b03ec80e625f9a08dc613c6986"
+  },
+  "D:\\CalcCommand\\backend\\scratch\\postmanRunner.js": {
+    "mtime": 1781079375.7519126,
+    "hash": "f3a3d8c5a75338021cf14f06d7ae4e04"
+  },
+  "D:\\CalcCommand\\backend\\scratch\\test-db.js": {
+    "mtime": 1781435964.1548176,
+    "hash": "992040df3a293e9155c977451fc7de1c"
+  },
+  "D:\\CalcCommand\\backend\\scripts\\freeDevPort.js": {
+    "mtime": 1781081893.2516382,
+    "hash": "552c602f5944843995d3efeaac9be3d7"
+  },
+  "D:\\CalcCommand\\backend\\scripts\\generateSitemap.js": {
+    "mtime": 1780805700.0,
+    "hash": "8956c5ae70a71d3bd7513b7cea1829c3"
+  },
+  "D:\\CalcCommand\\backend\\scripts\\runTests.js": {
+    "mtime": 1781005247.3123164,
+    "hash": "9359d9e015273efda6f003e3d80356df"
+  },
+  "D:\\CalcCommand\\backend\\scripts\\seedTools.js": {
+    "mtime": 1780805700.0,
+    "hash": "c5fc46953e61110cd89fa968c7f345e1"
+  },
+  "D:\\CalcCommand\\backend\\utils\\helpers.js": {
+    "mtime": 1780805700.0,
+    "hash": "948de9c6f620cdc716a5b0be6edd41c8"
+  },
+  "D:\\CalcCommand\\backend\\utils\\logger.js": {
+    "mtime": 1780909992.7962015,
+    "hash": "99cda1cdc8d0e0335dbe9699c0fa38e2"
+  },
+  "D:\\CalcCommand\\frontend\\server.ts": {
+    "mtime": 1781454113.2820306,
+    "hash": "e211beb3fdd4336363a9bcd96087afdd"
+  },
+  "D:\\CalcCommand\\frontend\\vite.config.ts": {
+    "mtime": 1781407110.0,
+    "hash": "9c319043c25764dfe83b687f74637c6c"
+  },
+  "D:\\CalcCommand\\frontend\\src\\App.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "e859de813e800b596dc309dbcf07a241"
+  },
+  "D:\\CalcCommand\\frontend\\src\\main.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "2b36426d5ad7e08ef79746aa524f4fb7"
+  },
+  "D:\\CalcCommand\\frontend\\src\\types.ts": {
+    "mtime": 1781407110.0,
+    "hash": "723e905ac10ab4da4c43bcfb281f1b1a"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\AboutView.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "4a72ce2535976066c8f6ad613ddbfa2b"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\AdminDashboardView.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "18bf59d198521dabca851e6185ec7546"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\AdminLoginView.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "f51f8a2048972c7b321bdcaf30276284"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\CalculatorView.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "046c05829c7271ba896c8a7ec96a5817"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\ContactView.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "9d471fcc14c5fa391601ca1b1bd5acd0"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\DashboardView.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "a142fe51e65dd7528f5329e9622fc8d5"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\DynamicChart.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "6821e77570b16a6a19736f7bc3ac3863"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\Header.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "3fe6a7cdcdc3817877cb71d2e0497e4a"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\KineticTypography.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "7d4a00fa0d8f90d01d985636c0b56faa"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\OnboardingView.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "3e47cd582df2238c1f91cda193907806"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\PrivacyView.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "5bcbe18bd38b5cc6a7fda7e5cfe6bbde"
+  },
+  "D:\\CalcCommand\\frontend\\src\\components\\SEOSidebar.tsx": {
+    "mtime": 1781407110.0,
+    "hash": "6dd58af07324b2d97bf169c9e2f24010"
+  },
+  "D:\\CalcCommand\\frontend\\src\\data\\calculators.ts": {
+    "mtime": 1781407110.0,
+    "hash": "ff9d5f2e555484f80d2e0fd0450a7580"
+  },
+  "D:\\CalcCommand\\frontend\\src\\data\\seoData.ts": {
+    "mtime": 1781407110.0,
+    "hash": "2fc83582edf9ff001f735b11af84758a"
+  },
+  "D:\\CalcCommand\\CalcCommand.md": {
+    "mtime": 1780909878.9580686,
+    "hash": "765785c6c3ef038898b155555e03bdd8"
+  },
+  "D:\\CalcCommand\\frontend-prd.md": {
+    "mtime": 1781154364.586174,
+    "hash": "708a930276a584f4f2ea7ed6911f545e"
+  },
+  "D:\\CalcCommand\\GEMINI.md": {
+    "mtime": 1781077286.575891,
+    "hash": "2ed67c68f28bc1ef95ac24167431d7e8"
+  },
+  "D:\\CalcCommand\\backend\\API_DOCUMENTATION.md": {
+    "mtime": 1781005405.1780345,
+    "hash": "787528f4602080455407ed8e29455a35"
+  },
+  "D:\\CalcCommand\\backend\\README.md": {
+    "mtime": 1780805700.0,
+    "hash": "2d8a754871e021a2d86ab3b13bcf32a6"
+  },
+  "D:\\CalcCommand\\frontend\\index.html": {
+    "mtime": 1781407110.0,
+    "hash": "28ec46bf329a6530849401a1654cfb32"
+  },
+  "D:\\CalcCommand\\frontend\\README.md": {
+    "mtime": 1781407110.0,
+    "hash": "4fc905fc77299d06fe618c1cf8835550"
+  },
+  "D:\\CalcCommand\\frontend\\public\\auth\\login.html": {
+    "mtime": 1781407110.0,
+    "hash": "cf1889c1fc1e68bb8c826dd17de1aaf7"
+  },
+  "D:\\CalcCommand\\frontend\\public\\auth\\signup.html": {
+    "mtime": 1781407110.0,
+    "hash": "80583752b20476cec87ac5f2a75b754a"
+  },
+  "D:\\CalcCommand\\nothing-design-skill\\README.md": {
+    "mtime": 1781346012.5883508,
+    "hash": "6535e7ee20dee1e8bf3d742625a421b6"
+  },
+  "D:\\CalcCommand\\nothing-design-skill\\nothing-design\\SKILL.md": {
+    "mtime": 1781346012.5883508,
+    "hash": "425709b15440c58010a47319c8d7a48b"
+  },
+  "D:\\CalcCommand\\nothing-design-skill\\nothing-design\\references\\components.md": {
+    "mtime": 1781346012.5883508,
+    "hash": "ac6271fcfb48ed687407fc1e9fc61e1e"
+  },
+  "D:\\CalcCommand\\nothing-design-skill\\nothing-design\\references\\platform-mapping.md": {
+    "mtime": 1781346012.592353,
+    "hash": "045c243518da399a376a4d70afa61809"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\fincalc_pro_design_system\\DESIGN.md": {
+    "mtime": 1781133960.0,
+    "hash": "5aa74cd69de3091197717ad396d70e47"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_401k_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "97e261d529c8e01da8a772ad8b4d312c"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_amortization_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "f8cac6c6f6fae5e609de2e4e10523e30"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_auto_loan_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "e207e955481dd1bced656244600b74cc"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_compound_interest_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "ea8bddbe41586f8d5aa2c6b973368f4a"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_credit_card_payoff_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "67b599c9b566c1d1e9020bc788613d04"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_discount_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "4f287c5e93b36c26d5587fb0ad9c713c"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_income_tax_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "8784297db4f1fef5e6e5874c1b81a1b6"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_investment_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "ee793457b2d23f51161da3c67374c2a5"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_loan_emi_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "a2445bd7a1b3b821e3d1c801a6d09408"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_mortgage_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "9ba2d2c8d01f0c4388a1a5b13e18d94e"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_mortgage_payoff_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "96c8e5b6244e8f491f34a8852050f320"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_percentage_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "649df4866806d2d8c3323cac2ad04dae"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_personal_loan_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "fba7b3bbb0364af05669d08e519486ad"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_retirement_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "7c99199d4831dc986bb42808658dfe68"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_roi_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "0600e58b5e629b42f4762acc6b397eae"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_salary_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "24623828441a6f40c550f98c62f65a07"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_sales_tax_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "cf47bf5197d6b92425aae94380885500"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_savings_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "be80dad4d48a5089593e1aac5f507c26"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_simple_interest_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "2798122f431175c1cf12e0d0e3266356"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_student_loan_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "045b2a534f99ee6db3691981f4010377"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_take_home_pay_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "1a69f0d0f5fe16d4e561ff23b4893983"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_tip_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "351cfc54ab8bb4135649df23d2a6502c"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_vat_calculator_fincalc_pro\\code.html": {
+    "mtime": 1781133960.0,
+    "hash": "8a2b1ec14d9896039c601b77f050c513"
+  },
+  "D:\\CalcCommand\\nothing-design-skill\\preview.gif": {
+    "mtime": 1781346012.6041384,
+    "hash": "c89022f1252d5843724cb0e2d3352509"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_401k_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "0aaa17c2ffaafd01d027d93076484e1b"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_amortization_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "345474cfd87e350f0e0374a04f094c23"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_auto_loan_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "3e5dc74a623113d2843c63213232bf73"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_compound_interest_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "1d65a3064d04423b9db341b0dd0fbcf8"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_credit_card_payoff_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "97064d728f3591a7917fbcac86662733"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_discount_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "032e99d86cb2bd9c1ddc46ed4a31c722"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_income_tax_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "5f4f71045e61a7ab908cdf8442d382ba"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_investment_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "4d3255c0b9db4ca26750162b37c617d2"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_loan_emi_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "ab069e5591ae03d6f4b1d60e2933a6d0"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_mortgage_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "5ca4abd6a52d35596762f9f974d0d1bc"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_mortgage_payoff_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "c3111d191f77b9dcc3276934e9ad086e"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_percentage_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "f3b06738c1b0cc7d32bf3e030651a5ff"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_personal_loan_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "c2a4dd66e469cef77188e04209fa138b"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_retirement_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "61d51b09c6690e05bae57a7b9a40b43e"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_roi_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "fe2ac24a2daa6ff0b7df19a00c01f06b"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_salary_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "0e40ec046c152313fa1aa4bd9d82e1bb"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_sales_tax_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "52ed21120ff0c7949c216306239ed4d0"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_savings_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "5b9e992df3f1aeff0f8769511f660f2e"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_simple_interest_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "ec8f817b99d6dc53162d143192276665"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_student_loan_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "cde2c99f4a3f93a9bddc0eb0134440fc"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_take_home_pay_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "5f9e5744ec319103834d935764e7af6b"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_tip_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "642c7e5cd0eddb05964cd3ae884ec93e"
+  },
+  "D:\\CalcCommand\\stitch_extracted\\stitch_fincalc_pro_frontend_prd\\free_vat_calculator_fincalc_pro\\screen.png": {
+    "mtime": 1781133960.0,
+    "hash": "c21a999018e06476076e04f1f7f77592"
+  }
+}

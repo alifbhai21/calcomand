@@ -1,0 +1,1364 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "server.js",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L1",
+      "id": "server_js",
+      "community": 3,
+      "norm_label": "server.js"
+    },
+    {
+      "label": "startServer()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L253",
+      "id": "backend_server_startserver",
+      "community": 3,
+      "norm_label": "startserver()"
+    },
+    {
+      "label": "shutdown()",
+      "file_type": "code",
+      "source_file": "server.js",
+      "source_location": "L299",
+      "id": "backend_server_shutdown",
+      "community": 3,
+      "norm_label": "shutdown()"
+    },
+    {
+      "label": "cors.js",
+      "file_type": "code",
+      "source_file": "config/cors.js",
+      "source_location": "L1",
+      "id": "config_cors_js",
+      "community": 9,
+      "norm_label": "cors.js"
+    },
+    {
+      "label": "buildCorsOptions()",
+      "file_type": "code",
+      "source_file": "config/cors.js",
+      "source_location": "L9",
+      "id": "config_cors_buildcorsoptions",
+      "community": 9,
+      "norm_label": "buildcorsoptions()"
+    },
+    {
+      "label": "db.js",
+      "file_type": "code",
+      "source_file": "config/db.js",
+      "source_location": "L1",
+      "id": "config_db_js",
+      "community": 0,
+      "norm_label": "db.js"
+    },
+    {
+      "label": "connectDB()",
+      "file_type": "code",
+      "source_file": "config/db.js",
+      "source_location": "L12",
+      "id": "config_db_connectdb",
+      "community": 0,
+      "norm_label": "connectdb()"
+    },
+    {
+      "label": "disconnectDB()",
+      "file_type": "code",
+      "source_file": "config/db.js",
+      "source_location": "L34",
+      "id": "config_db_disconnectdb",
+      "community": 0,
+      "norm_label": "disconnectdb()"
+    },
+    {
+      "label": "redis.js",
+      "file_type": "code",
+      "source_file": "config/redis.js",
+      "source_location": "L1",
+      "id": "config_redis_js",
+      "community": 12,
+      "norm_label": "redis.js"
+    },
+    {
+      "label": "scheduler.js",
+      "file_type": "code",
+      "source_file": "cron/scheduler.js",
+      "source_location": "L1",
+      "id": "cron_scheduler_js",
+      "community": 3,
+      "norm_label": "scheduler.js"
+    },
+    {
+      "label": "initScheduler()",
+      "file_type": "code",
+      "source_file": "cron/scheduler.js",
+      "source_location": "L8",
+      "id": "cron_scheduler_initscheduler",
+      "community": 3,
+      "norm_label": "initscheduler()"
+    },
+    {
+      "label": "auth.js",
+      "file_type": "code",
+      "source_file": "middleware/auth.js",
+      "source_location": "L1",
+      "id": "middleware_auth_js",
+      "community": 4,
+      "norm_label": "auth.js"
+    },
+    {
+      "label": "requireAdminHeader()",
+      "file_type": "code",
+      "source_file": "middleware/auth.js",
+      "source_location": "L8",
+      "id": "middleware_auth_requireadminheader",
+      "community": 4,
+      "norm_label": "requireadminheader()"
+    },
+    {
+      "label": "requireUser()",
+      "file_type": "code",
+      "source_file": "middleware/auth.js",
+      "source_location": "L58",
+      "id": "middleware_auth_requireuser",
+      "community": 4,
+      "norm_label": "requireuser()"
+    },
+    {
+      "label": "requireRole()",
+      "file_type": "code",
+      "source_file": "middleware/auth.js",
+      "source_location": "L94",
+      "id": "middleware_auth_requirerole",
+      "community": 4,
+      "norm_label": "requirerole()"
+    },
+    {
+      "label": "requireAdmin()",
+      "file_type": "code",
+      "source_file": "middleware/auth.js",
+      "source_location": "L115",
+      "id": "middleware_auth_requireadmin",
+      "community": 4,
+      "norm_label": "requireadmin()"
+    },
+    {
+      "label": "rateLimit.js",
+      "file_type": "code",
+      "source_file": "middleware/rateLimit.js",
+      "source_location": "L1",
+      "id": "middleware_ratelimit_js",
+      "community": 13,
+      "norm_label": "ratelimit.js"
+    },
+    {
+      "label": "validate.js",
+      "file_type": "code",
+      "source_file": "middleware/validate.js",
+      "source_location": "L1",
+      "id": "middleware_validate_js",
+      "community": 2,
+      "norm_label": "validate.js"
+    },
+    {
+      "label": "sanitizeString()",
+      "file_type": "code",
+      "source_file": "middleware/validate.js",
+      "source_location": "L32",
+      "id": "middleware_validate_sanitizestring",
+      "community": 2,
+      "norm_label": "sanitizestring()"
+    },
+    {
+      "label": "validateAnalyticsEvent()",
+      "file_type": "code",
+      "source_file": "middleware/validate.js",
+      "source_location": "L40",
+      "id": "middleware_validate_validateanalyticsevent",
+      "community": 2,
+      "norm_label": "validateanalyticsevent()"
+    },
+    {
+      "label": "validateLeadSubscription()",
+      "file_type": "code",
+      "source_file": "middleware/validate.js",
+      "source_location": "L61",
+      "id": "middleware_validate_validateleadsubscription",
+      "community": 2,
+      "norm_label": "validateleadsubscription()"
+    },
+    {
+      "label": "validateContact()",
+      "file_type": "code",
+      "source_file": "middleware/validate.js",
+      "source_location": "L86",
+      "id": "middleware_validate_validatecontact",
+      "community": 2,
+      "norm_label": "validatecontact()"
+    },
+    {
+      "label": "parseIntParam()",
+      "file_type": "code",
+      "source_file": "middleware/validate.js",
+      "source_location": "L117",
+      "id": "middleware_validate_parseintparam",
+      "community": 2,
+      "norm_label": "parseintparam()"
+    },
+    {
+      "label": "Admin.js",
+      "file_type": "code",
+      "source_file": "models/Admin.js",
+      "source_location": "L1",
+      "id": "models_admin_js",
+      "community": 14,
+      "norm_label": "admin.js"
+    },
+    {
+      "label": "Analytics.js",
+      "file_type": "code",
+      "source_file": "models/Analytics.js",
+      "source_location": "L1",
+      "id": "models_analytics_js",
+      "community": 15,
+      "norm_label": "analytics.js"
+    },
+    {
+      "label": "Calculation.js",
+      "file_type": "code",
+      "source_file": "models/Calculation.js",
+      "source_location": "L1",
+      "id": "models_calculation_js",
+      "community": 16,
+      "norm_label": "calculation.js"
+    },
+    {
+      "label": "CalculationHistory.js",
+      "file_type": "code",
+      "source_file": "models/CalculationHistory.js",
+      "source_location": "L1",
+      "id": "models_calculationhistory_js",
+      "community": 17,
+      "norm_label": "calculationhistory.js"
+    },
+    {
+      "label": "Contact.js",
+      "file_type": "code",
+      "source_file": "models/Contact.js",
+      "source_location": "L1",
+      "id": "models_contact_js",
+      "community": 18,
+      "norm_label": "contact.js"
+    },
+    {
+      "label": "Favorite.js",
+      "file_type": "code",
+      "source_file": "models/Favorite.js",
+      "source_location": "L1",
+      "id": "models_favorite_js",
+      "community": 19,
+      "norm_label": "favorite.js"
+    },
+    {
+      "label": "Lead.js",
+      "file_type": "code",
+      "source_file": "models/Lead.js",
+      "source_location": "L1",
+      "id": "models_lead_js",
+      "community": 20,
+      "norm_label": "lead.js"
+    },
+    {
+      "label": "Notification.js",
+      "file_type": "code",
+      "source_file": "models/Notification.js",
+      "source_location": "L1",
+      "id": "models_notification_js",
+      "community": 21,
+      "norm_label": "notification.js"
+    },
+    {
+      "label": "Payment.js",
+      "file_type": "code",
+      "source_file": "models/Payment.js",
+      "source_location": "L1",
+      "id": "models_payment_js",
+      "community": 22,
+      "norm_label": "payment.js"
+    },
+    {
+      "label": "SavedCalculation.js",
+      "file_type": "code",
+      "source_file": "models/SavedCalculation.js",
+      "source_location": "L1",
+      "id": "models_savedcalculation_js",
+      "community": 23,
+      "norm_label": "savedcalculation.js"
+    },
+    {
+      "label": "Subscription.js",
+      "file_type": "code",
+      "source_file": "models/Subscription.js",
+      "source_location": "L1",
+      "id": "models_subscription_js",
+      "community": 24,
+      "norm_label": "subscription.js"
+    },
+    {
+      "label": "Tool.js",
+      "file_type": "code",
+      "source_file": "models/Tool.js",
+      "source_location": "L1",
+      "id": "models_tool_js",
+      "community": 25,
+      "norm_label": "tool.js"
+    },
+    {
+      "label": "ToolStats.js",
+      "file_type": "code",
+      "source_file": "models/ToolStats.js",
+      "source_location": "L1",
+      "id": "models_toolstats_js",
+      "community": 26,
+      "norm_label": "toolstats.js"
+    },
+    {
+      "label": "User.js",
+      "file_type": "code",
+      "source_file": "models/User.js",
+      "source_location": "L1",
+      "id": "models_user_js",
+      "community": 27,
+      "norm_label": "user.js"
+    },
+    {
+      "label": "admin.js",
+      "file_type": "code",
+      "source_file": "routes/admin.js",
+      "source_location": "L1",
+      "id": "routes_admin_js",
+      "community": 28,
+      "norm_label": "admin.js"
+    },
+    {
+      "label": "analytics.js",
+      "file_type": "code",
+      "source_file": "routes/analytics.js",
+      "source_location": "L1",
+      "id": "routes_analytics_js",
+      "community": 29,
+      "norm_label": "analytics.js"
+    },
+    {
+      "label": "auth.js",
+      "file_type": "code",
+      "source_file": "routes/auth.js",
+      "source_location": "L1",
+      "id": "routes_auth_js",
+      "community": 30,
+      "norm_label": "auth.js"
+    },
+    {
+      "label": "calculations.js",
+      "file_type": "code",
+      "source_file": "routes/calculations.js",
+      "source_location": "L1",
+      "id": "routes_calculations_js",
+      "community": 31,
+      "norm_label": "calculations.js"
+    },
+    {
+      "label": "contact.js",
+      "file_type": "code",
+      "source_file": "routes/contact.js",
+      "source_location": "L1",
+      "id": "routes_contact_js",
+      "community": 32,
+      "norm_label": "contact.js"
+    },
+    {
+      "label": "email.js",
+      "file_type": "code",
+      "source_file": "routes/email.js",
+      "source_location": "L1",
+      "id": "routes_email_js",
+      "community": 33,
+      "norm_label": "email.js"
+    },
+    {
+      "label": "export.js",
+      "file_type": "code",
+      "source_file": "routes/export.js",
+      "source_location": "L1",
+      "id": "routes_export_js",
+      "community": 34,
+      "norm_label": "export.js"
+    },
+    {
+      "label": "favorites.js",
+      "file_type": "code",
+      "source_file": "routes/favorites.js",
+      "source_location": "L1",
+      "id": "routes_favorites_js",
+      "community": 35,
+      "norm_label": "favorites.js"
+    },
+    {
+      "label": "history.js",
+      "file_type": "code",
+      "source_file": "routes/history.js",
+      "source_location": "L1",
+      "id": "routes_history_js",
+      "community": 36,
+      "norm_label": "history.js"
+    },
+    {
+      "label": "leads.js",
+      "file_type": "code",
+      "source_file": "routes/leads.js",
+      "source_location": "L1",
+      "id": "routes_leads_js",
+      "community": 37,
+      "norm_label": "leads.js"
+    },
+    {
+      "label": "payment.js",
+      "file_type": "code",
+      "source_file": "routes/payment.js",
+      "source_location": "L1",
+      "id": "routes_payment_js",
+      "community": 38,
+      "norm_label": "payment.js"
+    },
+    {
+      "label": "proxy.js",
+      "file_type": "code",
+      "source_file": "routes/proxy.js",
+      "source_location": "L1",
+      "id": "routes_proxy_js",
+      "community": 8,
+      "norm_label": "proxy.js"
+    },
+    {
+      "label": "getCache()",
+      "file_type": "code",
+      "source_file": "routes/proxy.js",
+      "source_location": "L10",
+      "id": "routes_proxy_getcache",
+      "community": 8,
+      "norm_label": "getcache()"
+    },
+    {
+      "label": "setCache()",
+      "file_type": "code",
+      "source_file": "routes/proxy.js",
+      "source_location": "L26",
+      "id": "routes_proxy_setcache",
+      "community": 8,
+      "norm_label": "setcache()"
+    },
+    {
+      "label": "search.js",
+      "file_type": "code",
+      "source_file": "routes/search.js",
+      "source_location": "L1",
+      "id": "routes_search_js",
+      "community": 39,
+      "norm_label": "search.js"
+    },
+    {
+      "label": "sitemap.js",
+      "file_type": "code",
+      "source_file": "routes/sitemap.js",
+      "source_location": "L1",
+      "id": "routes_sitemap_js",
+      "community": 10,
+      "norm_label": "sitemap.js"
+    },
+    {
+      "label": "escapeXML()",
+      "file_type": "code",
+      "source_file": "routes/sitemap.js",
+      "source_location": "L77",
+      "id": "routes_sitemap_escapexml",
+      "community": 10,
+      "norm_label": "escapexml()"
+    },
+    {
+      "label": "subscription.js",
+      "file_type": "code",
+      "source_file": "routes/subscription.js",
+      "source_location": "L1",
+      "id": "routes_subscription_js",
+      "community": 40,
+      "norm_label": "subscription.js"
+    },
+    {
+      "label": "tools.js",
+      "file_type": "code",
+      "source_file": "routes/tools.js",
+      "source_location": "L1",
+      "id": "routes_tools_js",
+      "community": 41,
+      "norm_label": "tools.js"
+    },
+    {
+      "label": "user.js",
+      "file_type": "code",
+      "source_file": "routes/user.js",
+      "source_location": "L1",
+      "id": "routes_user_js",
+      "community": 42,
+      "norm_label": "user.js"
+    },
+    {
+      "label": "postmanRunner.js",
+      "file_type": "code",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L1",
+      "id": "scratch_postmanrunner_js",
+      "community": 6,
+      "norm_label": "postmanrunner.js"
+    },
+    {
+      "label": "logTerminal()",
+      "file_type": "code",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L47",
+      "id": "scratch_postmanrunner_logterminal",
+      "community": 6,
+      "norm_label": "logterminal()"
+    },
+    {
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L52",
+      "id": "scratch_postmanrunner_request",
+      "community": 6,
+      "norm_label": "request()"
+    },
+    {
+      "label": "runTests()",
+      "file_type": "code",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L107",
+      "id": "scratch_postmanrunner_runtests",
+      "community": 6,
+      "norm_label": "runtests()"
+    },
+    {
+      "label": "testEdgeCases.js",
+      "file_type": "code",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L1",
+      "id": "scratch_testedgecases_js",
+      "community": 7,
+      "norm_label": "testedgecases.js"
+    },
+    {
+      "label": "logTest()",
+      "file_type": "code",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L12",
+      "id": "scratch_testedgecases_logtest",
+      "community": 7,
+      "norm_label": "logtest()"
+    },
+    {
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L17",
+      "id": "scratch_testedgecases_request",
+      "community": 7,
+      "norm_label": "request()"
+    },
+    {
+      "label": "run()",
+      "file_type": "code",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L53",
+      "id": "scratch_testedgecases_run",
+      "community": 7,
+      "norm_label": "run()"
+    },
+    {
+      "label": "generateSitemap.js",
+      "file_type": "code",
+      "source_file": "scripts/generateSitemap.js",
+      "source_location": "L1",
+      "id": "scripts_generatesitemap_js",
+      "community": 0,
+      "norm_label": "generatesitemap.js"
+    },
+    {
+      "label": "generateSitemap()",
+      "file_type": "code",
+      "source_file": "scripts/generateSitemap.js",
+      "source_location": "L24",
+      "id": "scripts_generatesitemap_generatesitemap",
+      "community": 0,
+      "norm_label": "generatesitemap()"
+    },
+    {
+      "label": "escapeXML()",
+      "file_type": "code",
+      "source_file": "scripts/generateSitemap.js",
+      "source_location": "L105",
+      "id": "scripts_generatesitemap_escapexml",
+      "community": 0,
+      "norm_label": "escapexml()"
+    },
+    {
+      "label": "runTests.js",
+      "file_type": "code",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L1",
+      "id": "scripts_runtests_js",
+      "community": 5,
+      "norm_label": "runtests.js"
+    },
+    {
+      "label": "logTestResult()",
+      "file_type": "code",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L40",
+      "id": "scripts_runtests_logtestresult",
+      "community": 5,
+      "norm_label": "logtestresult()"
+    },
+    {
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L46",
+      "id": "scripts_runtests_request",
+      "community": 5,
+      "norm_label": "request()"
+    },
+    {
+      "label": "extractCookies()",
+      "file_type": "code",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L81",
+      "id": "scripts_runtests_extractcookies",
+      "community": 5,
+      "norm_label": "extractcookies()"
+    },
+    {
+      "label": "runAllTests()",
+      "file_type": "code",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L93",
+      "id": "scripts_runtests_runalltests",
+      "community": 5,
+      "norm_label": "runalltests()"
+    },
+    {
+      "label": "seedTools.js",
+      "file_type": "code",
+      "source_file": "scripts/seedTools.js",
+      "source_location": "L1",
+      "id": "scripts_seedtools_js",
+      "community": 0,
+      "norm_label": "seedtools.js"
+    },
+    {
+      "label": "seedTools()",
+      "file_type": "code",
+      "source_file": "scripts/seedTools.js",
+      "source_location": "L1025",
+      "id": "scripts_seedtools_seedtools",
+      "community": 0,
+      "norm_label": "seedtools()"
+    },
+    {
+      "label": "helpers.js",
+      "file_type": "code",
+      "source_file": "utils/helpers.js",
+      "source_location": "L1",
+      "id": "utils_helpers_js",
+      "community": 1,
+      "norm_label": "helpers.js"
+    },
+    {
+      "label": "hashIP()",
+      "file_type": "code",
+      "source_file": "utils/helpers.js",
+      "source_location": "L12",
+      "id": "utils_helpers_haship",
+      "community": 1,
+      "norm_label": "haship()"
+    },
+    {
+      "label": "getTodayDateString()",
+      "file_type": "code",
+      "source_file": "utils/helpers.js",
+      "source_location": "L23",
+      "id": "utils_helpers_gettodaydatestring",
+      "community": 1,
+      "norm_label": "gettodaydatestring()"
+    },
+    {
+      "label": "detectDeviceType()",
+      "file_type": "code",
+      "source_file": "utils/helpers.js",
+      "source_location": "L34",
+      "id": "utils_helpers_detectdevicetype",
+      "community": 1,
+      "norm_label": "detectdevicetype()"
+    },
+    {
+      "label": "detectTrafficSource()",
+      "file_type": "code",
+      "source_file": "utils/helpers.js",
+      "source_location": "L69",
+      "id": "utils_helpers_detecttrafficsource",
+      "community": 1,
+      "norm_label": "detecttrafficsource()"
+    },
+    {
+      "label": "getClientIP()",
+      "file_type": "code",
+      "source_file": "utils/helpers.js",
+      "source_location": "L107",
+      "id": "utils_helpers_getclientip",
+      "community": 1,
+      "norm_label": "getclientip()"
+    },
+    {
+      "label": "buildErrorResponse()",
+      "file_type": "code",
+      "source_file": "utils/helpers.js",
+      "source_location": "L130",
+      "id": "utils_helpers_builderrorresponse",
+      "community": 1,
+      "norm_label": "builderrorresponse()"
+    },
+    {
+      "label": "logger.js",
+      "file_type": "code",
+      "source_file": "utils/logger.js",
+      "source_location": "L1",
+      "id": "utils_logger_js",
+      "community": 43,
+      "norm_label": "logger.js"
+    },
+    {
+      "label": "debugRequest.js",
+      "file_type": "code",
+      "source_file": "scratch/debugRequest.js",
+      "source_location": "L1",
+      "community": 11,
+      "norm_label": "debugrequest.js",
+      "id": "scratch_debugrequest_js"
+    },
+    {
+      "label": "test()",
+      "file_type": "code",
+      "source_file": "scratch/debugRequest.js",
+      "source_location": "L3",
+      "community": 11,
+      "norm_label": "test()",
+      "id": "scratch_debugrequest_test"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L253",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "server_js",
+      "target": "backend_server_startserver"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.js",
+      "source_location": "L299",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "server_js",
+      "target": "backend_server_shutdown"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "server.js",
+      "source_location": "L255",
+      "weight": 1.0,
+      "source": "backend_server_startserver",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "server.js",
+      "source_location": "L256",
+      "weight": 1.0,
+      "source": "backend_server_startserver",
+      "target": "cron_scheduler_initscheduler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "config/cors.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "config_cors_js",
+      "target": "config_cors_buildcorsoptions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "config/db.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "config_db_js",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "config/db.js",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "config_db_js",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "scratch_postmanrunner_runtests",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scripts/generateSitemap.js",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "scripts_generatesitemap_generatesitemap",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scripts/runTests.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scripts/seedTools.js",
+      "source_location": "L1029",
+      "weight": 1.0,
+      "source": "scripts_seedtools_seedtools",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L130",
+      "weight": 1.0,
+      "source": "scratch_postmanrunner_runtests",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scripts/generateSitemap.js",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "scripts_generatesitemap_generatesitemap",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scripts/runTests.js",
+      "source_location": "L1163",
+      "weight": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scripts/seedTools.js",
+      "source_location": "L1075",
+      "weight": 1.0,
+      "source": "scripts_seedtools_seedtools",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "cron/scheduler.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "cron_scheduler_js",
+      "target": "cron_scheduler_initscheduler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/auth.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_auth_js",
+      "target": "middleware_auth_requireadminheader"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/auth.js",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_auth_js",
+      "target": "middleware_auth_requireuser"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/auth.js",
+      "source_location": "L94",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_auth_js",
+      "target": "middleware_auth_requirerole"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/auth.js",
+      "source_location": "L115",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_auth_js",
+      "target": "middleware_auth_requireadmin"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/auth.js",
+      "source_location": "L117",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_auth_requireadmin",
+      "target": "middleware_auth_requireadminheader"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/validate.js",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_validate_js",
+      "target": "middleware_validate_sanitizestring"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/validate.js",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_validate_js",
+      "target": "middleware_validate_validateanalyticsevent"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/validate.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_validate_js",
+      "target": "middleware_validate_validateleadsubscription"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/validate.js",
+      "source_location": "L86",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_validate_js",
+      "target": "middleware_validate_validatecontact"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/validate.js",
+      "source_location": "L117",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_validate_js",
+      "target": "middleware_validate_parseintparam"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "middleware/validate.js",
+      "source_location": "L89",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_validate_validatecontact",
+      "target": "middleware_validate_sanitizestring"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/proxy.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "routes_proxy_js",
+      "target": "routes_proxy_getcache"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/proxy.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "routes_proxy_js",
+      "target": "routes_proxy_setcache"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/sitemap.js",
+      "source_location": "L77",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "routes_sitemap_js",
+      "target": "routes_sitemap_escapexml"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_postmanrunner_js",
+      "target": "scratch_postmanrunner_logterminal"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_postmanrunner_js",
+      "target": "scratch_postmanrunner_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_postmanrunner_js",
+      "target": "scratch_postmanrunner_runtests"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L155",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_postmanrunner_runtests",
+      "target": "scratch_postmanrunner_logterminal"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/postmanRunner.js",
+      "source_location": "L123",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_postmanrunner_runtests",
+      "target": "scratch_postmanrunner_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "scratch_testedgecases_js",
+      "target": "scratch_testedgecases_logtest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "scratch_testedgecases_js",
+      "target": "scratch_testedgecases_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "scratch_testedgecases_js",
+      "target": "scratch_testedgecases_run",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "scratch_testedgecases_run",
+      "target": "scratch_testedgecases_logtest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/testEdgeCases.js",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "scratch_testedgecases_run",
+      "target": "scratch_testedgecases_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generateSitemap.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_generatesitemap_js",
+      "target": "scripts_generatesitemap_generatesitemap"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generateSitemap.js",
+      "source_location": "L105",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_generatesitemap_js",
+      "target": "scripts_generatesitemap_escapexml"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_js",
+      "target": "scripts_runtests_logtestresult"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L46",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_js",
+      "target": "scripts_runtests_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L81",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_js",
+      "target": "scripts_runtests_extractcookies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_js",
+      "target": "scripts_runtests_runalltests"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L134",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "scripts_runtests_logtestresult"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L98",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "scripts_runtests_request"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/runTests.js",
+      "source_location": "L344",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "scripts_runtests_extractcookies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/seedTools.js",
+      "source_location": "L1025",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_seedtools_js",
+      "target": "scripts_seedtools_seedtools"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "utils/helpers.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_helpers_js",
+      "target": "utils_helpers_haship"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "utils/helpers.js",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_helpers_js",
+      "target": "utils_helpers_gettodaydatestring"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "utils/helpers.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_helpers_js",
+      "target": "utils_helpers_detectdevicetype"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "utils/helpers.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_helpers_js",
+      "target": "utils_helpers_detecttrafficsource"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "utils/helpers.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_helpers_js",
+      "target": "utils_helpers_getclientip"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "utils/helpers.js",
+      "source_location": "L130",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_helpers_js",
+      "target": "utils_helpers_builderrorresponse"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scratch/debugRequest.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_debugrequest_js",
+      "target": "scratch_debugrequest_test"
+    }
+  ],
+  "hyperedges": []
+}

@@ -1,0 +1,45 @@
+{
+  "name": "fincalc-backend",
+  "version": "1.0.0",
+  "description": "FinCalc Pro — Backend API Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "predev": "node scripts/freeDevPort.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seedTools.js",
+    "generate-sitemap": "node scripts/generateSitemap.js",
+    "test": "node scripts/runTests.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "csv-writer": "^1.6.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.14.1",
+    "morgan": "^1.11.0",
+    "node-cron": "^4.2.1",
+    "pdfkit": "^0.19.0",
+    "redis": "^6.0.0",
+    "resend": "^6.12.4",
+    "stripe": "^22.2.0",
+    "ua-parser-js": "^2.0.10",
+    "winston": "^3.19.0",
+    "xss-clean": "^0.1.4"
+  },
+  "keywords": [
+    "finance",
+    "calculator",
+    "api"
+  ],
+  "author": "Alif",
+  "license": "MIT"
+}

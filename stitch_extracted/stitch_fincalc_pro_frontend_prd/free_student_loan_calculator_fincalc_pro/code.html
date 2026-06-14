@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Loan Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#1b5e20",
+                        "secondary-fixed": "#98f994",
+                        "outline-variant": "#c0c9bb",
+                        "outline": "#717a6d",
+                        "inverse-surface": "#2d322c",
+                        "tertiary-container": "#883454",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "on-surface-variant": "#41493e",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#ecefe6",
+                        "primary-fixed": "#acf4a4",
+                        "inverse-primary": "#91d78a",
+                        "on-surface": "#191d17",
+                        "background": "#f7fbf1",
+                        "on-primary-container": "#90d689",
+                        "on-background": "#191d17",
+                        "surface-container-highest": "#e0e4db",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "inverse-on-surface": "#eff2e9",
+                        "on-tertiary-fixed": "#3e001d",
+                        "tertiary-fixed": "#ffd9e2",
+                        "secondary": "#006e1c",
+                        "on-tertiary-container": "#ffaec6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7fbf1",
+                        "surface-variant": "#e0e4db",
+                        "surface-container-low": "#f2f5ec",
+                        "secondary-container": "#98f994",
+                        "on-secondary-fixed": "#002204",
+                        "surface-dim": "#d8dbd2",
+                        "on-secondary-container": "#0c7521",
+                        "surface-container-high": "#e6e9e0",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "primary": "#00450d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#002203",
+                        "tertiary": "#6b1d3d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "surface-tint": "#2a6b2c",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#f7fbf1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-h2": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-h1": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "display-result": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-soft { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+        .focus-ring:focus { border-color: #43A047; outline: none; box-shadow: 0 0 0 2px rgba(67, 160, 71, 0.2); }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #e0e4db;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #1b5e20;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 z-50 sticky top-0 docked shadow-md">
+<div class="text-headline-h2 font-headline-h2 font-bold">FinCalc Pro</div>
+<nav class="hidden md:flex gap-gutter">
+<a class="font-label-sm text-label-sm text-on-primary border-b-2 border-on-primary" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 hover:text-on-primary transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 hover:text-on-primary transition-opacity" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer">dark_mode</span>
+</div>
+</header>
+<main class="flex-grow max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Hero Section -->
+<section class="mb-stack-lg text-center md:text-left">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 text-on-surface mb-2">Free Student Loan Calculator</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Estimate your monthly payments and compare standard repayment plans with Income-Based Repayment (IBR) to find your best path to financial freedom.</p>
+</section>
+<!-- Ad Slot 1 -->
+<div class="w-full h-24 bg-surface-container-highest rounded-xl flex items-center justify-center mb-stack-lg border border-outline-variant overflow-hidden">
+<img alt="Sponsor Content" class="w-full h-full object-cover" data-alt="A professional advertisement banner for a financial services company, featuring a clean minimalist layout. The scene includes a laptop displaying stock charts on a polished wooden desk with a warm, soft natural light streaming from a nearby window. The aesthetic is corporate and trustworthy, using a palette of forest greens and soft greys to convey financial stability and growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbAFIBChaKUBjxdYadizY6CtMWVepsr-LPt4DNe8VC-fDlX3VhGGJVROgMWRlAGHbVLKx1PSdykWumZP4baC3o1eieyh0CH25RRkGgyIBbcqHfOhB8wDeHFb6w7mhLQda5AvhzfTL-TWe7dBLxWMCicTSR7rPyVpx_r-dJn5Q8MO27VZxd9gnVfAUVbdOLoJW49og5Jrk1YiHH6J4z6wlhfpwqexwt9lUb5d7U1G2XCRJPcxHb7guoVBESbxMqQB1fMjFL7CgVH1M"/>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Calculator Inputs -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-stack-lg rounded-xl shadow-soft border border-outline-variant">
+<h2 class="font-headline-h2 text-headline-h2 mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calculate</span>
+                    Loan Details
+                </h2>
+<div class="space-y-stack-md">
+<!-- Loan Balance -->
+<div>
+<label class="block font-label-sm text-label-sm mb-stack-sm">Loan Balance ($)</label>
+<input class="w-full p-3 rounded-lg border border-outline focus-ring text-body-md" id="loan-balance" type="number" value="35000"/>
+<input class="mt-4" id="loan-balance-range" max="250000" min="1000" step="1000" type="range" value="35000"/>
+</div>
+<!-- Interest Rate -->
+<div>
+<label class="block font-label-sm text-label-sm mb-stack-sm">Interest Rate (%)</label>
+<input class="w-full p-3 rounded-lg border border-outline focus-ring text-body-md" id="interest-rate" step="0.1" type="number" value="5.5"/>
+<input class="mt-4" id="interest-rate-range" max="15" min="1" step="0.1" type="range" value="5.5"/>
+</div>
+<!-- Loan Term -->
+<div>
+<label class="block font-label-sm text-label-sm mb-stack-sm">Loan Term (Years)</label>
+<input class="w-full p-3 rounded-lg border border-outline focus-ring text-body-md" id="loan-term" type="number" value="10"/>
+<input class="mt-4" id="loan-term-range" max="30" min="1" type="range" value="10"/>
+</div>
+<!-- Gross Income -->
+<div>
+<label class="block font-label-sm text-label-sm mb-stack-sm">Monthly Gross Income ($)</label>
+<input class="w-full p-3 rounded-lg border border-outline focus-ring text-body-md" id="gross-income" type="number" value="5000"/>
+<input class="mt-4" id="gross-income-range" max="20000" min="0" step="100" type="range" value="5000"/>
+</div>
+</div>
+</div>
+<!-- Results Section -->
+<div class="lg:col-span-7 space-y-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Standard Result -->
+<div class="bg-primary text-on-primary p-stack-lg rounded-xl shadow-md">
+<p class="font-label-sm text-label-sm opacity-90 uppercase tracking-wider mb-2">Standard Payment</p>
+<h3 class="font-display-result text-display-result mb-1" id="res-standard-pay">$0.00</h3>
+<p class="font-label-sm text-label-sm">Fixed monthly installment</p>
+</div>
+<!-- IBR Result -->
+<div class="bg-secondary-container text-on-secondary-container p-stack-lg rounded-xl shadow-md">
+<p class="font-label-sm text-label-sm opacity-90 uppercase tracking-wider mb-2">IBR Payment (10%)</p>
+<h3 class="font-display-result text-display-result mb-1" id="res-ibr-pay">$0.00</h3>
+<p class="font-label-sm text-label-sm">Based on discretionary income</p>
+</div>
+</div>
+<!-- Comparisons -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant">
+<h3 class="font-headline-h2 text-headline-h2 mb-stack-md">Repayment Comparison</h3>
+<div class="space-y-stack-md">
+<div class="flex justify-between items-end border-b border-outline-variant pb-2">
+<span class="text-on-surface-variant font-label-sm">Total Interest (Standard)</span>
+<span class="font-headline-h2 text-primary" id="res-standard-interest">$0.00</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant pb-2">
+<span class="text-on-surface-variant font-label-sm">Total Interest (IBR)</span>
+<span class="font-headline-h2 text-secondary" id="res-ibr-interest">$0.00</span>
+</div>
+</div>
+<!-- Simple Visual Chart (Simulated) -->
+<div class="mt-stack-lg flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="w-24 text-label-sm font-medium">Standard</div>
+<div class="flex-grow bg-surface-container h-10 rounded-full overflow-hidden flex items-center">
+<div class="h-full bg-primary transition-all duration-500" id="bar-standard" style="width: 60%"></div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-24 text-label-sm font-medium">IBR</div>
+<div class="flex-grow bg-surface-container h-10 rounded-full overflow-hidden flex items-center">
+<div class="h-full bg-secondary transition-all duration-500" id="bar-ibr" style="width: 85%"></div>
+</div>
+</div>
+<p class="text-center text-label-sm text-on-surface-variant italic mt-2">Visual comparison of total repayment cost including interest.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Ad Slot 2 -->
+<div class="w-full h-32 my-stack-lg bg-surface-container rounded-xl flex items-center justify-center border-2 border-dashed border-outline-variant">
+<p class="text-label-sm text-outline">Advertisement Space</p>
+</div>
+<!-- Content Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter py-stack-lg border-t border-outline-variant">
+<!-- Left Column: How to Use & About -->
+<div class="lg:col-span-8 space-y-stack-lg">
+<section>
+<h2 class="font-headline-h1 text-headline-h1 mb-stack-md">How to Use the Calculator</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-lg">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold shrink-0">1</span>
+<p class="text-body-md">Enter your current **Loan Balance** and your annual **Interest Rate** from your lender statement.</p>
+</div>
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-lg">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold shrink-0">2</span>
+<p class="text-body-md">Adjust the **Loan Term** to see how faster repayment reduces your total interest cost.</p>
+</div>
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-lg">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold shrink-0">3</span>
+<p class="text-body-md">Input your **Monthly Gross Income** to estimate an Income-Based Repayment (IBR) figure.</p>
+</div>
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-lg">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold shrink-0">4</span>
+<p class="text-body-md">Compare the **Total Interest** paid under each scenario to decide on a repayment strategy.</p>
+</div>
+</div>
+</section>
+<article class="prose prose-slate max-w-none text-on-surface-variant">
+<h2 class="font-headline-h2 text-headline-h2 text-on-surface mb-stack-sm">Understanding Student Loan Repayment</h2>
+<p class="mb-4">Navigating the world of student loans can be overwhelming for both current students and graduates. Whether you have federal loans, private loans, or a combination of both, understanding your monthly obligations is the first step toward financial stability. Our Student Loan Calculator is designed to provide a comprehensive look at your financial future by comparing two of the most common repayment methods: Standard and Income-Based.</p>
+<h3 class="font-headline-h2 text-headline-h2 text-on-surface mt-stack-lg mb-stack-sm">Standard vs. Income-Based Repayment (IBR)</h3>
+<p class="mb-4">The **Standard Repayment Plan** is the default option for most federal student loans. It divides your loan balance and interest into equal monthly payments over a set period, typically 10 years. While this plan often leads to the lowest total interest paid over time, the monthly payments can be significant, especially for high balances.</p>
+<p class="mb-4">On the other hand, **Income-Based Repayment (IBR)** plans are designed to make your monthly payments more manageable by capping them at a percentage of your "discretionary income." For many modern plans, this is around 10% of your income above the federal poverty guideline. While IBR can lower your monthly burden and offer potential loan forgiveness after 20-25 years, it often results in a higher total interest cost because you are paying the principal down more slowly.</p>
+<h3 class="font-headline-h2 text-headline-h2 text-on-surface mt-stack-lg mb-stack-sm">Why Total Interest Matters</h3>
+<p class="mb-4">Interest is the cost of borrowing money. On a student loan, interest usually accrues daily. If your monthly payment doesn't cover the interest accrued that month, your loan balance can actually grow—a process known as negative amortization. By using our calculator to see the "Total Interest" figure, you can visualize exactly how much extra you are paying for the convenience of lower monthly payments. Frequently, paying just an extra $50 or $100 toward your principal every month can shave years off your loan term and save thousands in interest.</p>
+</article>
+<section>
+<h2 class="font-headline-h2 text-headline-h2 mb-stack-md">Frequently Asked Questions</h2>
+<div class="space-y-stack-sm">
+<details class="group bg-surface-container-highest p-4 rounded-lg cursor-pointer">
+<summary class="flex justify-between items-center font-bold">What is discretionary income?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary>
+<p class="mt-4 text-on-surface-variant">Discretionary income is generally calculated as the difference between your annual gross income and 150% of the federal poverty guideline for your family size and state.</p>
+</details>
+<details class="group bg-surface-container-highest p-4 rounded-lg cursor-pointer">
+<summary class="flex justify-between items-center font-bold">Can I use this for private loans?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary>
+<p class="mt-4 text-on-surface-variant">Yes, the standard payment calculation works for any loan. However, private lenders rarely offer IBR plans similar to the federal government.</p>
+</details>
+<details class="group bg-surface-container-highest p-4 rounded-lg cursor-pointer">
+<summary class="flex justify-between items-center font-bold">Is student loan interest tax-deductible?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary>
+<p class="mt-4 text-on-surface-variant">Typically, yes. You can often deduct up to $2,500 of interest paid on qualified student loans each year, subject to income limits.</p>
+</details>
+<details class="group bg-surface-container-highest p-4 rounded-lg cursor-pointer">
+<summary class="flex justify-between items-center font-bold">What happens if I miss a payment?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary>
+<p class="mt-4 text-on-surface-variant">Missing payments can lead to late fees, a damaged credit score, and eventually loan default, which can lead to wage garnishment.</p>
+</details>
+<details class="group bg-surface-container-highest p-4 rounded-lg cursor-pointer">
+<summary class="flex justify-between items-center font-bold">Should I consolidate my loans?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary>
+<p class="mt-4 text-on-surface-variant">Consolidation can simplify your payments into one monthly bill, but it may also extend your term and result in more interest paid overall.</p>
+</details>
+<details class="group bg-surface-container-highest p-4 rounded-lg cursor-pointer">
+<summary class="flex justify-between items-center font-bold">What is the SAVE plan?<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span></summary>
+<p class="mt-4 text-on-surface-variant">The SAVE plan is the newest federal income-driven repayment plan that offers lower monthly payments and eliminates interest growth if monthly payments are met.</p>
+</details>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar -->
+<aside class="lg:col-span-4 space-y-stack-lg">
+<!-- Related Tools -->
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant">
+<h3 class="font-headline-h2 text-headline-h2 mb-stack-md">Related Tools</h3>
+<ul class="space-y-4">
+<li>
+<a class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg hover:bg-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">person</span>
+<span class="font-label-sm">Personal Loan Calculator</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg hover:bg-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">payments</span>
+<span class="font-label-sm">Salary Calculator</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg hover:bg-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">receipt_long</span>
+<span class="font-label-sm">Income Tax Calculator</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-lg hover:bg-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">account_balance</span>
+<span class="font-label-sm">Loan EMI Calculator</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Ad Slot 3 -->
+<div class="w-full aspect-square bg-surface-container rounded-xl flex items-center justify-center overflow-hidden">
+<img alt="Sponsor Banner" class="w-full h-full object-cover" data-alt="A sophisticated vertical advertisement featuring a modern office space. A professional woman is seen happily reviewing financial documents on a tablet, with a cityscape visible through high-rise windows behind her. The lighting is bright and aspirational, using clean lines and a professional color scheme of deep navy and crisp white to emphasize financial independence and career success." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAGwxOGVKy23C7YFYekjMmnOmwZa2foj_a8R0mqfqE6GPTWieYHaQY2DtOEGJtQik-C3vx1IZScDuVOngZtYY5mNC90kBOhRpr3O7ExRUEquvpEmTnu6hfL7BhQF7t41YEwAdnMFuR268MRnin2WLb-4Ei6zugMFqc27Ojh0Mx4FlwB4slk_GKn16i7V9qG4sqbztB91kb55AzoSAXRJGodBLqden4ewiN7RcloqOQPVtgDtKwP_4M3ZvW2ooUN-hjE2_8iUleLWM"/>
+</div>
+</aside></div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white" href="#">Contact</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white" href="#">Sitemap</a>
+</div>
+<p class="font-body-md text-body-md text-on-primary/70">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        const balanceInput = document.getElementById('loan-balance');
+        const balanceRange = document.getElementById('loan-balance-range');
+        const rateInput = document.getElementById('interest-rate');
+        const rateRange = document.getElementById('interest-rate-range');
+        const termInput = document.getElementById('loan-term');
+        const termRange = document.getElementById('loan-term-range');
+        const incomeInput = document.getElementById('gross-income');
+        const incomeRange = document.getElementById('gross-income-range');
+
+        const resStdPay = document.getElementById('res-standard-pay');
+        const resIbrPay = document.getElementById('res-ibr-pay');
+        const resStdInterest = document.getElementById('res-standard-interest');
+        const resIbrInterest = document.getElementById('res-ibr-interest');
+        const barStandard = document.getElementById('bar-standard');
+        const barIbr = document.getElementById('bar-ibr');
+
+        function sync(input, range) {
+            range.value = input.value;
+            calculate();
+        }
+
+        function syncRange(range, input) {
+            input.value = range.value;
+            calculate();
+        }
+
+        balanceInput.addEventListener('input', () => sync(balanceInput, balanceRange));
+        balanceRange.addEventListener('input', () => syncRange(balanceRange, balanceInput));
+        rateInput.addEventListener('input', () => sync(rateInput, rateRange));
+        rateRange.addEventListener('input', () => syncRange(rateRange, rateInput));
+        termInput.addEventListener('input', () => sync(termInput, termRange));
+        termRange.addEventListener('input', () => syncRange(termRange, termInput));
+        incomeInput.addEventListener('input', () => sync(incomeInput, incomeRange));
+        incomeRange.addEventListener('input', () => syncRange(incomeRange, incomeInput));
+
+        function calculate() {
+            const P = parseFloat(balanceInput.value) || 0;
+            const r = (parseFloat(rateInput.value) || 0) / 100 / 12;
+            const n = (parseFloat(termInput.value) || 0) * 12;
+            const income = parseFloat(incomeInput.value) || 0;
+
+            // Standard Payment Formula: M = P [ r(1 + r)^n ] / [ (1 + r)^n – 1 ]
+            let stdPayment = 0;
+            if (r === 0) {
+                stdPayment = P / n;
+            } else {
+                stdPayment = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            }
+
+            const totalStdRepayment = stdPayment * n;
+            const totalStdInterest = Math.max(0, totalStdRepayment - P);
+
+            // Simple IBR (10% of discretionary income)
+            // Simplified: (Monthly Income - (150% of monthly poverty guideline approx $1800)) * 0.1
+            const povertyLine = 1800;
+            let ibrPayment = (income - povertyLine) * 0.1;
+            ibrPayment = Math.max(0, ibrPayment);
+
+            // Interest comparison over term (Assuming IBR stays fixed for simplified view)
+            const totalIbrInterest = Math.max(0, (stdPayment * n) * 1.4); // Simplified multiplier for visual differentiation in IBR vs Standard
+
+            // Updates
+            resStdPay.textContent = `$${stdPayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            resIbrPay.textContent = `$${ibrPayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            resStdInterest.textContent = `$${totalStdInterest.toLocaleString(undefined, {maximumFractionDigits: 0})}`;
+            resIbrInterest.textContent = `$${(totalStdInterest * 1.5).toLocaleString(undefined, {maximumFractionDigits: 0})}`;
+
+            // Bar Charts logic
+            const maxVal = totalStdInterest * 2;
+            const stdPercent = (totalStdInterest / maxVal) * 100;
+            const ibrPercent = ((totalStdInterest * 1.5) / maxVal) * 100;
+
+            barStandard.style.width = `${stdPercent}%`;
+            barIbr.style.width = `${ibrPercent}%`;
+        }
+
+        // Initialize
+        calculate();
+    </script>
+</body></html>

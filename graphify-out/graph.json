@@ -1,0 +1,4556 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "server.js",
+      "file_type": "code",
+      "source_file": "backend/server.js",
+      "source_location": "L1",
+      "id": "backend_server_js",
+      "community": 5,
+      "norm_label": "server.js"
+    },
+    {
+      "label": "startServer()",
+      "file_type": "code",
+      "source_file": "backend/server.js",
+      "source_location": "L259",
+      "id": "backend_server_startserver",
+      "community": 5,
+      "norm_label": "startserver()"
+    },
+    {
+      "label": "shutdown()",
+      "file_type": "code",
+      "source_file": "backend/server.js",
+      "source_location": "L330",
+      "id": "backend_server_shutdown",
+      "community": 5,
+      "norm_label": "shutdown()"
+    },
+    {
+      "label": "cors.js",
+      "file_type": "code",
+      "source_file": "backend/config/cors.js",
+      "source_location": "L1",
+      "id": "backend_config_cors_js",
+      "community": 22,
+      "norm_label": "cors.js"
+    },
+    {
+      "label": "buildCorsOptions()",
+      "file_type": "code",
+      "source_file": "backend/config/cors.js",
+      "source_location": "L9",
+      "id": "config_cors_buildcorsoptions",
+      "community": 22,
+      "norm_label": "buildcorsoptions()"
+    },
+    {
+      "label": "db.js",
+      "file_type": "code",
+      "source_file": "backend/config/db.js",
+      "source_location": "L1",
+      "id": "backend_config_db_js",
+      "community": 0,
+      "norm_label": "db.js"
+    },
+    {
+      "label": "resolveSrvUri()",
+      "file_type": "code",
+      "source_file": "backend/config/db.js",
+      "source_location": "L18",
+      "id": "config_db_resolvesrvuri",
+      "community": 0,
+      "norm_label": "resolvesrvuri()"
+    },
+    {
+      "label": "withTimeout()",
+      "file_type": "code",
+      "source_file": "backend/config/db.js",
+      "source_location": "L64",
+      "id": "config_db_withtimeout",
+      "community": 0,
+      "norm_label": "withtimeout()"
+    },
+    {
+      "label": "connectDB()",
+      "file_type": "code",
+      "source_file": "backend/config/db.js",
+      "source_location": "L84",
+      "id": "config_db_connectdb",
+      "community": 0,
+      "norm_label": "connectdb()"
+    },
+    {
+      "label": "disconnectDB()",
+      "file_type": "code",
+      "source_file": "backend/config/db.js",
+      "source_location": "L115",
+      "id": "config_db_disconnectdb",
+      "community": 0,
+      "norm_label": "disconnectdb()"
+    },
+    {
+      "label": "applyMongooseMocks()",
+      "file_type": "code",
+      "source_file": "backend/config/db.js",
+      "source_location": "L121",
+      "id": "config_db_applymongoosemocks",
+      "community": 11,
+      "norm_label": "applymongoosemocks()"
+    },
+    {
+      "label": "mockStore.js",
+      "file_type": "code",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L1",
+      "id": "backend_config_mockstore_js",
+      "community": 11,
+      "norm_label": "mockstore.js"
+    },
+    {
+      "label": "getFilePath()",
+      "file_type": "code",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L13",
+      "id": "config_mockstore_getfilepath",
+      "community": 11,
+      "norm_label": "getfilepath()"
+    },
+    {
+      "label": "readData()",
+      "file_type": "code",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L19",
+      "id": "config_mockstore_readdata",
+      "community": 11,
+      "norm_label": "readdata()"
+    },
+    {
+      "label": "writeData()",
+      "file_type": "code",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L33",
+      "id": "config_mockstore_writedata",
+      "community": 11,
+      "norm_label": "writedata()"
+    },
+    {
+      "label": "redis.js",
+      "file_type": "code",
+      "source_file": "backend/config/redis.js",
+      "source_location": "L1",
+      "id": "backend_config_redis_js",
+      "community": 5,
+      "norm_label": "redis.js"
+    },
+    {
+      "label": "initRedis()",
+      "file_type": "code",
+      "source_file": "backend/config/redis.js",
+      "source_location": "L13",
+      "id": "config_redis_initredis",
+      "community": 5,
+      "norm_label": "initredis()"
+    },
+    {
+      "label": "getRedisClient()",
+      "file_type": "code",
+      "source_file": "backend/config/redis.js",
+      "source_location": "L40",
+      "id": "config_redis_getredisclient",
+      "community": 5,
+      "norm_label": "getredisclient()"
+    },
+    {
+      "label": "isRedisEnabled()",
+      "file_type": "code",
+      "source_file": "backend/config/redis.js",
+      "source_location": "L44",
+      "id": "config_redis_isredisenabled",
+      "community": 5,
+      "norm_label": "isredisenabled()"
+    },
+    {
+      "label": "scheduler.js",
+      "file_type": "code",
+      "source_file": "backend/cron/scheduler.js",
+      "source_location": "L1",
+      "id": "backend_cron_scheduler_js",
+      "community": 5,
+      "norm_label": "scheduler.js"
+    },
+    {
+      "label": "initScheduler()",
+      "file_type": "code",
+      "source_file": "backend/cron/scheduler.js",
+      "source_location": "L8",
+      "id": "cron_scheduler_initscheduler",
+      "community": 5,
+      "norm_label": "initscheduler()"
+    },
+    {
+      "label": "auth.js",
+      "file_type": "code",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L1",
+      "id": "backend_middleware_auth_js",
+      "community": 12,
+      "norm_label": "auth.js"
+    },
+    {
+      "label": "requireAdminHeader()",
+      "file_type": "code",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L8",
+      "id": "middleware_auth_requireadminheader",
+      "community": 12,
+      "norm_label": "requireadminheader()"
+    },
+    {
+      "label": "requireUser()",
+      "file_type": "code",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L58",
+      "id": "middleware_auth_requireuser",
+      "community": 12,
+      "norm_label": "requireuser()"
+    },
+    {
+      "label": "requireRole()",
+      "file_type": "code",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L94",
+      "id": "middleware_auth_requirerole",
+      "community": 12,
+      "norm_label": "requirerole()"
+    },
+    {
+      "label": "requireAdmin()",
+      "file_type": "code",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L115",
+      "id": "middleware_auth_requireadmin",
+      "community": 12,
+      "norm_label": "requireadmin()"
+    },
+    {
+      "label": "rateLimit.js",
+      "file_type": "code",
+      "source_file": "backend/middleware/rateLimit.js",
+      "source_location": "L1",
+      "id": "backend_middleware_ratelimit_js",
+      "community": 38,
+      "norm_label": "ratelimit.js"
+    },
+    {
+      "label": "validate.js",
+      "file_type": "code",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L1",
+      "id": "backend_middleware_validate_js",
+      "community": 9,
+      "norm_label": "validate.js"
+    },
+    {
+      "label": "sanitizeString()",
+      "file_type": "code",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L32",
+      "id": "middleware_validate_sanitizestring",
+      "community": 9,
+      "norm_label": "sanitizestring()"
+    },
+    {
+      "label": "validateAnalyticsEvent()",
+      "file_type": "code",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L40",
+      "id": "middleware_validate_validateanalyticsevent",
+      "community": 9,
+      "norm_label": "validateanalyticsevent()"
+    },
+    {
+      "label": "validateLeadSubscription()",
+      "file_type": "code",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L61",
+      "id": "middleware_validate_validateleadsubscription",
+      "community": 9,
+      "norm_label": "validateleadsubscription()"
+    },
+    {
+      "label": "validateContact()",
+      "file_type": "code",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L86",
+      "id": "middleware_validate_validatecontact",
+      "community": 9,
+      "norm_label": "validatecontact()"
+    },
+    {
+      "label": "parseIntParam()",
+      "file_type": "code",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L117",
+      "id": "middleware_validate_parseintparam",
+      "community": 9,
+      "norm_label": "parseintparam()"
+    },
+    {
+      "label": "Admin.js",
+      "file_type": "code",
+      "source_file": "backend/models/Admin.js",
+      "source_location": "L1",
+      "id": "backend_models_admin_js",
+      "community": 39,
+      "norm_label": "admin.js"
+    },
+    {
+      "label": "Analytics.js",
+      "file_type": "code",
+      "source_file": "backend/models/Analytics.js",
+      "source_location": "L1",
+      "id": "backend_models_analytics_js",
+      "community": 40,
+      "norm_label": "analytics.js"
+    },
+    {
+      "label": "Calculation.js",
+      "file_type": "code",
+      "source_file": "backend/models/Calculation.js",
+      "source_location": "L1",
+      "id": "backend_models_calculation_js",
+      "community": 41,
+      "norm_label": "calculation.js"
+    },
+    {
+      "label": "CalculationHistory.js",
+      "file_type": "code",
+      "source_file": "backend/models/CalculationHistory.js",
+      "source_location": "L1",
+      "id": "backend_models_calculationhistory_js",
+      "community": 42,
+      "norm_label": "calculationhistory.js"
+    },
+    {
+      "label": "Contact.js",
+      "file_type": "code",
+      "source_file": "backend/models/Contact.js",
+      "source_location": "L1",
+      "id": "backend_models_contact_js",
+      "community": 43,
+      "norm_label": "contact.js"
+    },
+    {
+      "label": "Favorite.js",
+      "file_type": "code",
+      "source_file": "backend/models/Favorite.js",
+      "source_location": "L1",
+      "id": "backend_models_favorite_js",
+      "community": 44,
+      "norm_label": "favorite.js"
+    },
+    {
+      "label": "Lead.js",
+      "file_type": "code",
+      "source_file": "backend/models/Lead.js",
+      "source_location": "L1",
+      "id": "backend_models_lead_js",
+      "community": 45,
+      "norm_label": "lead.js"
+    },
+    {
+      "label": "Notification.js",
+      "file_type": "code",
+      "source_file": "backend/models/Notification.js",
+      "source_location": "L1",
+      "id": "backend_models_notification_js",
+      "community": 46,
+      "norm_label": "notification.js"
+    },
+    {
+      "label": "Payment.js",
+      "file_type": "code",
+      "source_file": "backend/models/Payment.js",
+      "source_location": "L1",
+      "id": "backend_models_payment_js",
+      "community": 47,
+      "norm_label": "payment.js"
+    },
+    {
+      "label": "SavedCalculation.js",
+      "file_type": "code",
+      "source_file": "backend/models/SavedCalculation.js",
+      "source_location": "L1",
+      "id": "backend_models_savedcalculation_js",
+      "community": 48,
+      "norm_label": "savedcalculation.js"
+    },
+    {
+      "label": "Subscription.js",
+      "file_type": "code",
+      "source_file": "backend/models/Subscription.js",
+      "source_location": "L1",
+      "id": "backend_models_subscription_js",
+      "community": 49,
+      "norm_label": "subscription.js"
+    },
+    {
+      "label": "Tool.js",
+      "file_type": "code",
+      "source_file": "backend/models/Tool.js",
+      "source_location": "L1",
+      "id": "backend_models_tool_js",
+      "community": 50,
+      "norm_label": "tool.js"
+    },
+    {
+      "label": "ToolStats.js",
+      "file_type": "code",
+      "source_file": "backend/models/ToolStats.js",
+      "source_location": "L1",
+      "id": "backend_models_toolstats_js",
+      "community": 51,
+      "norm_label": "toolstats.js"
+    },
+    {
+      "label": "User.js",
+      "file_type": "code",
+      "source_file": "backend/models/User.js",
+      "source_location": "L1",
+      "id": "backend_models_user_js",
+      "community": 52,
+      "norm_label": "user.js"
+    },
+    {
+      "label": "admin.js",
+      "file_type": "code",
+      "source_file": "backend/routes/admin.js",
+      "source_location": "L1",
+      "id": "backend_routes_admin_js",
+      "community": 53,
+      "norm_label": "admin.js"
+    },
+    {
+      "label": "analytics.js",
+      "file_type": "code",
+      "source_file": "backend/routes/analytics.js",
+      "source_location": "L1",
+      "id": "backend_routes_analytics_js",
+      "community": 54,
+      "norm_label": "analytics.js"
+    },
+    {
+      "label": "auth.js",
+      "file_type": "code",
+      "source_file": "backend/routes/auth.js",
+      "source_location": "L1",
+      "id": "backend_routes_auth_js",
+      "community": 55,
+      "norm_label": "auth.js"
+    },
+    {
+      "label": "calculations.js",
+      "file_type": "code",
+      "source_file": "backend/routes/calculations.js",
+      "source_location": "L1",
+      "id": "backend_routes_calculations_js",
+      "community": 56,
+      "norm_label": "calculations.js"
+    },
+    {
+      "label": "contact.js",
+      "file_type": "code",
+      "source_file": "backend/routes/contact.js",
+      "source_location": "L1",
+      "id": "backend_routes_contact_js",
+      "community": 57,
+      "norm_label": "contact.js"
+    },
+    {
+      "label": "email.js",
+      "file_type": "code",
+      "source_file": "backend/routes/email.js",
+      "source_location": "L1",
+      "id": "backend_routes_email_js",
+      "community": 58,
+      "norm_label": "email.js"
+    },
+    {
+      "label": "export.js",
+      "file_type": "code",
+      "source_file": "backend/routes/export.js",
+      "source_location": "L1",
+      "id": "backend_routes_export_js",
+      "community": 59,
+      "norm_label": "export.js"
+    },
+    {
+      "label": "favorites.js",
+      "file_type": "code",
+      "source_file": "backend/routes/favorites.js",
+      "source_location": "L1",
+      "id": "backend_routes_favorites_js",
+      "community": 60,
+      "norm_label": "favorites.js"
+    },
+    {
+      "label": "history.js",
+      "file_type": "code",
+      "source_file": "backend/routes/history.js",
+      "source_location": "L1",
+      "id": "backend_routes_history_js",
+      "community": 61,
+      "norm_label": "history.js"
+    },
+    {
+      "label": "leads.js",
+      "file_type": "code",
+      "source_file": "backend/routes/leads.js",
+      "source_location": "L1",
+      "id": "backend_routes_leads_js",
+      "community": 62,
+      "norm_label": "leads.js"
+    },
+    {
+      "label": "payment.js",
+      "file_type": "code",
+      "source_file": "backend/routes/payment.js",
+      "source_location": "L1",
+      "id": "backend_routes_payment_js",
+      "community": 63,
+      "norm_label": "payment.js"
+    },
+    {
+      "label": "proxy.js",
+      "file_type": "code",
+      "source_file": "backend/routes/proxy.js",
+      "source_location": "L1",
+      "id": "backend_routes_proxy_js",
+      "community": 5,
+      "norm_label": "proxy.js"
+    },
+    {
+      "label": "getCache()",
+      "file_type": "code",
+      "source_file": "backend/routes/proxy.js",
+      "source_location": "L10",
+      "id": "routes_proxy_getcache",
+      "community": 5,
+      "norm_label": "getcache()"
+    },
+    {
+      "label": "setCache()",
+      "file_type": "code",
+      "source_file": "backend/routes/proxy.js",
+      "source_location": "L26",
+      "id": "routes_proxy_setcache",
+      "community": 5,
+      "norm_label": "setcache()"
+    },
+    {
+      "label": "search.js",
+      "file_type": "code",
+      "source_file": "backend/routes/search.js",
+      "source_location": "L1",
+      "id": "backend_routes_search_js",
+      "community": 64,
+      "norm_label": "search.js"
+    },
+    {
+      "label": "sitemap.js",
+      "file_type": "code",
+      "source_file": "backend/routes/sitemap.js",
+      "source_location": "L1",
+      "id": "backend_routes_sitemap_js",
+      "community": 23,
+      "norm_label": "sitemap.js"
+    },
+    {
+      "label": "escapeXML()",
+      "file_type": "code",
+      "source_file": "backend/routes/sitemap.js",
+      "source_location": "L77",
+      "id": "routes_sitemap_escapexml",
+      "community": 23,
+      "norm_label": "escapexml()"
+    },
+    {
+      "label": "subscription.js",
+      "file_type": "code",
+      "source_file": "backend/routes/subscription.js",
+      "source_location": "L1",
+      "id": "backend_routes_subscription_js",
+      "community": 65,
+      "norm_label": "subscription.js"
+    },
+    {
+      "label": "tools.js",
+      "file_type": "code",
+      "source_file": "backend/routes/tools.js",
+      "source_location": "L1",
+      "id": "backend_routes_tools_js",
+      "community": 66,
+      "norm_label": "tools.js"
+    },
+    {
+      "label": "user.js",
+      "file_type": "code",
+      "source_file": "backend/routes/user.js",
+      "source_location": "L1",
+      "id": "backend_routes_user_js",
+      "community": 67,
+      "norm_label": "user.js"
+    },
+    {
+      "label": "postmanRunner.js",
+      "file_type": "code",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L1",
+      "id": "backend_scratch_postmanrunner_js",
+      "community": 0,
+      "norm_label": "postmanrunner.js"
+    },
+    {
+      "label": "logTerminal()",
+      "file_type": "code",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L47",
+      "id": "scratch_postmanrunner_logterminal",
+      "community": 0,
+      "norm_label": "logterminal()"
+    },
+    {
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L52",
+      "id": "scratch_postmanrunner_request",
+      "community": 0,
+      "norm_label": "request()"
+    },
+    {
+      "label": "runTests()",
+      "file_type": "code",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L107",
+      "id": "scratch_postmanrunner_runtests",
+      "community": 0,
+      "norm_label": "runtests()"
+    },
+    {
+      "label": "test-db.js",
+      "file_type": "code",
+      "source_file": "backend/scratch/test-db.js",
+      "source_location": "L1",
+      "id": "backend_scratch_test_db_js",
+      "community": 24,
+      "norm_label": "test-db.js"
+    },
+    {
+      "label": "test()",
+      "file_type": "code",
+      "source_file": "backend/scratch/test-db.js",
+      "source_location": "L10",
+      "id": "scratch_test_db_test",
+      "community": 24,
+      "norm_label": "test()"
+    },
+    {
+      "label": "freeDevPort.js",
+      "file_type": "code",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L1",
+      "id": "backend_scripts_freedevport_js",
+      "community": 13,
+      "norm_label": "freedevport.js"
+    },
+    {
+      "label": "run()",
+      "file_type": "code",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L7",
+      "id": "scripts_freedevport_run",
+      "community": 13,
+      "norm_label": "run()"
+    },
+    {
+      "label": "killPid()",
+      "file_type": "code",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L15",
+      "id": "scripts_freedevport_killpid",
+      "community": 13,
+      "norm_label": "killpid()"
+    },
+    {
+      "label": "windowsPids()",
+      "file_type": "code",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L30",
+      "id": "scripts_freedevport_windowspids",
+      "community": 13,
+      "norm_label": "windowspids()"
+    },
+    {
+      "label": "unixPids()",
+      "file_type": "code",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L60",
+      "id": "scripts_freedevport_unixpids",
+      "community": 13,
+      "norm_label": "unixpids()"
+    },
+    {
+      "label": "generateSitemap.js",
+      "file_type": "code",
+      "source_file": "backend/scripts/generateSitemap.js",
+      "source_location": "L1",
+      "id": "backend_scripts_generatesitemap_js",
+      "community": 0,
+      "norm_label": "generatesitemap.js"
+    },
+    {
+      "label": "generateSitemap()",
+      "file_type": "code",
+      "source_file": "backend/scripts/generateSitemap.js",
+      "source_location": "L24",
+      "id": "scripts_generatesitemap_generatesitemap",
+      "community": 0,
+      "norm_label": "generatesitemap()"
+    },
+    {
+      "label": "escapeXML()",
+      "file_type": "code",
+      "source_file": "backend/scripts/generateSitemap.js",
+      "source_location": "L105",
+      "id": "scripts_generatesitemap_escapexml",
+      "community": 0,
+      "norm_label": "escapexml()"
+    },
+    {
+      "label": "runTests.js",
+      "file_type": "code",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L1",
+      "id": "backend_scripts_runtests_js",
+      "community": 0,
+      "norm_label": "runtests.js"
+    },
+    {
+      "label": "logTestResult()",
+      "file_type": "code",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L40",
+      "id": "scripts_runtests_logtestresult",
+      "community": 0,
+      "norm_label": "logtestresult()"
+    },
+    {
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L46",
+      "id": "scripts_runtests_request",
+      "community": 0,
+      "norm_label": "request()"
+    },
+    {
+      "label": "extractCookies()",
+      "file_type": "code",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L81",
+      "id": "scripts_runtests_extractcookies",
+      "community": 0,
+      "norm_label": "extractcookies()"
+    },
+    {
+      "label": "runAllTests()",
+      "file_type": "code",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L93",
+      "id": "scripts_runtests_runalltests",
+      "community": 0,
+      "norm_label": "runalltests()"
+    },
+    {
+      "label": "seedTools.js",
+      "file_type": "code",
+      "source_file": "backend/scripts/seedTools.js",
+      "source_location": "L1",
+      "id": "backend_scripts_seedtools_js",
+      "community": 0,
+      "norm_label": "seedtools.js"
+    },
+    {
+      "label": "seedTools()",
+      "file_type": "code",
+      "source_file": "backend/scripts/seedTools.js",
+      "source_location": "L1025",
+      "id": "scripts_seedtools_seedtools",
+      "community": 0,
+      "norm_label": "seedtools()"
+    },
+    {
+      "label": "helpers.js",
+      "file_type": "code",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L1",
+      "id": "backend_utils_helpers_js",
+      "community": 8,
+      "norm_label": "helpers.js"
+    },
+    {
+      "label": "hashIP()",
+      "file_type": "code",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L12",
+      "id": "utils_helpers_haship",
+      "community": 8,
+      "norm_label": "haship()"
+    },
+    {
+      "label": "getTodayDateString()",
+      "file_type": "code",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L23",
+      "id": "utils_helpers_gettodaydatestring",
+      "community": 8,
+      "norm_label": "gettodaydatestring()"
+    },
+    {
+      "label": "detectDeviceType()",
+      "file_type": "code",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L34",
+      "id": "utils_helpers_detectdevicetype",
+      "community": 8,
+      "norm_label": "detectdevicetype()"
+    },
+    {
+      "label": "detectTrafficSource()",
+      "file_type": "code",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L69",
+      "id": "utils_helpers_detecttrafficsource",
+      "community": 8,
+      "norm_label": "detecttrafficsource()"
+    },
+    {
+      "label": "getClientIP()",
+      "file_type": "code",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L107",
+      "id": "utils_helpers_getclientip",
+      "community": 8,
+      "norm_label": "getclientip()"
+    },
+    {
+      "label": "buildErrorResponse()",
+      "file_type": "code",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L130",
+      "id": "utils_helpers_builderrorresponse",
+      "community": 8,
+      "norm_label": "builderrorresponse()"
+    },
+    {
+      "label": "logger.js",
+      "file_type": "code",
+      "source_file": "backend/utils/logger.js",
+      "source_location": "L1",
+      "id": "backend_utils_logger_js",
+      "community": 68,
+      "norm_label": "logger.js"
+    },
+    {
+      "label": "server.ts",
+      "file_type": "code",
+      "source_file": "frontend/server.ts",
+      "source_location": "L1",
+      "id": "frontend_server_ts",
+      "community": 25,
+      "norm_label": "server.ts"
+    },
+    {
+      "label": "startServer()",
+      "file_type": "code",
+      "source_file": "frontend/server.ts",
+      "source_location": "L308",
+      "id": "frontend_server_startserver",
+      "community": 25,
+      "norm_label": "startserver()"
+    },
+    {
+      "label": "vite.config.ts",
+      "file_type": "code",
+      "source_file": "frontend/vite.config.ts",
+      "source_location": "L1",
+      "id": "frontend_vite_config_ts",
+      "community": 69,
+      "norm_label": "vite.config.ts"
+    },
+    {
+      "label": "App.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_app_tsx",
+      "community": 3,
+      "norm_label": "app.tsx"
+    },
+    {
+      "label": "recordTelemetry()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L333",
+      "id": "src_app_recordtelemetry",
+      "community": 3,
+      "norm_label": "recordtelemetry()"
+    },
+    {
+      "label": "navigateTo()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L345",
+      "id": "src_app_navigateto",
+      "community": 3,
+      "norm_label": "navigateto()"
+    },
+    {
+      "label": "tick()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L372",
+      "id": "src_app_tick",
+      "community": 3,
+      "norm_label": "tick()"
+    },
+    {
+      "label": "fetchSpotRates()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L474",
+      "id": "src_app_fetchspotrates",
+      "community": 3,
+      "norm_label": "fetchspotrates()"
+    },
+    {
+      "label": "toggleDarkMode()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L495",
+      "id": "src_app_toggledarkmode",
+      "community": 3,
+      "norm_label": "toggledarkmode()"
+    },
+    {
+      "label": "getCurrencySymbol()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L499",
+      "id": "src_app_getcurrencysymbol",
+      "community": 3,
+      "norm_label": "getcurrencysymbol()"
+    },
+    {
+      "label": "scrollToSection()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L504",
+      "id": "src_app_scrolltosection",
+      "community": 3,
+      "norm_label": "scrolltosection()"
+    },
+    {
+      "label": "handleSelectCalculator()",
+      "file_type": "code",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L538",
+      "id": "src_app_handleselectcalculator",
+      "community": 3,
+      "norm_label": "handleselectcalculator()"
+    },
+    {
+      "label": "main.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/main.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_main_tsx",
+      "community": 3,
+      "norm_label": "main.tsx"
+    },
+    {
+      "label": "types.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L1",
+      "id": "frontend_src_types_ts",
+      "community": 70,
+      "norm_label": "types.ts"
+    },
+    {
+      "label": "AboutView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/AboutView.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_aboutview_tsx",
+      "community": 26,
+      "norm_label": "aboutview.tsx"
+    },
+    {
+      "label": "AboutView()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/AboutView.tsx",
+      "source_location": "L8",
+      "id": "components_aboutview_aboutview",
+      "community": 26,
+      "norm_label": "aboutview()"
+    },
+    {
+      "label": "AdminDashboardView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/AdminDashboardView.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_admindashboardview_tsx",
+      "community": 15,
+      "norm_label": "admindashboardview.tsx"
+    },
+    {
+      "label": "fetchDashboardData()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/AdminDashboardView.tsx",
+      "source_location": "L73",
+      "id": "components_admindashboardview_fetchdashboarddata",
+      "community": 15,
+      "norm_label": "fetchdashboarddata()"
+    },
+    {
+      "label": "handleGenerateSitemap()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/AdminDashboardView.tsx",
+      "source_location": "L113",
+      "id": "components_admindashboardview_handlegeneratesitemap",
+      "community": 15,
+      "norm_label": "handlegeneratesitemap()"
+    },
+    {
+      "label": "handleExportAnalytics()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/AdminDashboardView.tsx",
+      "source_location": "L127",
+      "id": "components_admindashboardview_handleexportanalytics",
+      "community": 15,
+      "norm_label": "handleexportanalytics()"
+    },
+    {
+      "label": "AdminLoginView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/AdminLoginView.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_adminloginview_tsx",
+      "community": 27,
+      "norm_label": "adminloginview.tsx"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/AdminLoginView.tsx",
+      "source_location": "L16",
+      "id": "components_adminloginview_handlesubmit",
+      "community": 27,
+      "norm_label": "handlesubmit()"
+    },
+    {
+      "label": "CalculatorView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/CalculatorView.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_calculatorview_tsx",
+      "community": 16,
+      "norm_label": "calculatorview.tsx"
+    },
+    {
+      "label": "handleClickOutside()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/CalculatorView.tsx",
+      "source_location": "L73",
+      "id": "components_calculatorview_handleclickoutside",
+      "community": 16,
+      "norm_label": "handleclickoutside()"
+    },
+    {
+      "label": "fetchDynamicCurrencies()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/CalculatorView.tsx",
+      "source_location": "L203",
+      "id": "components_calculatorview_fetchdynamiccurrencies",
+      "community": 16,
+      "norm_label": "fetchdynamiccurrencies()"
+    },
+    {
+      "label": "fetchDynamicRates()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/CalculatorView.tsx",
+      "source_location": "L222",
+      "id": "components_calculatorview_fetchdynamicrates",
+      "community": 16,
+      "norm_label": "fetchdynamicrates()"
+    },
+    {
+      "label": "ContactView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ContactView.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_contactview_tsx",
+      "community": 17,
+      "norm_label": "contactview.tsx"
+    },
+    {
+      "label": "handleInputChange()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ContactView.tsx",
+      "source_location": "L48",
+      "id": "components_contactview_handleinputchange",
+      "community": 17,
+      "norm_label": "handleinputchange()"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/ContactView.tsx",
+      "source_location": "L56",
+      "id": "components_contactview_handlesubmit",
+      "community": 17,
+      "norm_label": "handlesubmit()"
+    },
+    {
+      "label": "DashboardView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_dashboardview_tsx",
+      "community": 14,
+      "norm_label": "dashboardview.tsx"
+    },
+    {
+      "label": "getPresetSimulations()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L86",
+      "id": "components_dashboardview_getpresetsimulations",
+      "community": 14,
+      "norm_label": "getpresetsimulations()"
+    },
+    {
+      "label": "handleDeleteSim()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L120",
+      "id": "components_dashboardview_handledeletesim",
+      "community": 14,
+      "norm_label": "handledeletesim()"
+    },
+    {
+      "label": "handleAddSubmit()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L127",
+      "id": "components_dashboardview_handleaddsubmit",
+      "community": 14,
+      "norm_label": "handleaddsubmit()"
+    },
+    {
+      "label": "getGreetingMessage()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L176",
+      "id": "components_dashboardview_getgreetingmessage",
+      "community": 14,
+      "norm_label": "getgreetingmessage()"
+    },
+    {
+      "label": "DynamicChart.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/DynamicChart.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_dynamicchart_tsx",
+      "community": 18,
+      "norm_label": "dynamicchart.tsx"
+    },
+    {
+      "label": "getPaletteColor()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/DynamicChart.tsx",
+      "source_location": "L22",
+      "id": "components_dynamicchart_getpalettecolor",
+      "community": 18,
+      "norm_label": "getpalettecolor()"
+    },
+    {
+      "label": "formatCurrency()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/DynamicChart.tsx",
+      "source_location": "L28",
+      "id": "components_dynamicchart_formatcurrency",
+      "community": 18,
+      "norm_label": "formatcurrency()"
+    },
+    {
+      "label": "Header.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Header.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_header_tsx",
+      "community": 28,
+      "norm_label": "header.tsx"
+    },
+    {
+      "label": "checkUser()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/Header.tsx",
+      "source_location": "L48",
+      "id": "components_header_checkuser",
+      "community": 28,
+      "norm_label": "checkuser()"
+    },
+    {
+      "label": "KineticTypography.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_kinetictypography_tsx",
+      "community": 3,
+      "norm_label": "kinetictypography.tsx"
+    },
+    {
+      "label": "KineticHeroH1()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L15",
+      "id": "components_kinetictypography_kineticheroh1",
+      "community": 3,
+      "norm_label": "kineticheroh1()"
+    },
+    {
+      "label": "SequentialLinesReveal()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L79",
+      "id": "components_kinetictypography_sequentiallinesreveal",
+      "community": 3,
+      "norm_label": "sequentiallinesreveal()"
+    },
+    {
+      "label": "RotatingTypography()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L127",
+      "id": "components_kinetictypography_rotatingtypography",
+      "community": 3,
+      "norm_label": "rotatingtypography()"
+    },
+    {
+      "label": "ScrollRevealSection()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L179",
+      "id": "components_kinetictypography_scrollrevealsection",
+      "community": 3,
+      "norm_label": "scrollrevealsection()"
+    },
+    {
+      "label": "AnimatedStatNumber()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L239",
+      "id": "components_kinetictypography_animatedstatnumber",
+      "community": 3,
+      "norm_label": "animatedstatnumber()"
+    },
+    {
+      "label": "OnboardingView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/OnboardingView.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_onboardingview_tsx",
+      "community": 19,
+      "norm_label": "onboardingview.tsx"
+    },
+    {
+      "label": "handleToggleFocus()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/OnboardingView.tsx",
+      "source_location": "L21",
+      "id": "components_onboardingview_handletogglefocus",
+      "community": 19,
+      "norm_label": "handletogglefocus()"
+    },
+    {
+      "label": "handleNext()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/OnboardingView.tsx",
+      "source_location": "L29",
+      "id": "components_onboardingview_handlenext",
+      "community": 19,
+      "norm_label": "handlenext()"
+    },
+    {
+      "label": "PrivacyView.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/PrivacyView.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_privacyview_tsx",
+      "community": 29,
+      "norm_label": "privacyview.tsx"
+    },
+    {
+      "label": "PrivacyView()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/PrivacyView.tsx",
+      "source_location": "L7",
+      "id": "components_privacyview_privacyview",
+      "community": 29,
+      "norm_label": "privacyview()"
+    },
+    {
+      "label": "SEOSidebar.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/components/SEOSidebar.tsx",
+      "source_location": "L1",
+      "id": "frontend_src_components_seosidebar_tsx",
+      "community": 30,
+      "norm_label": "seosidebar.tsx"
+    },
+    {
+      "label": "SEOSidebar()",
+      "file_type": "code",
+      "source_file": "frontend/src/components/SEOSidebar.tsx",
+      "source_location": "L11",
+      "id": "components_seosidebar_seosidebar",
+      "community": 30,
+      "norm_label": "seosidebar()"
+    },
+    {
+      "label": "calculators.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/data/calculators.ts",
+      "source_location": "L1",
+      "id": "frontend_src_data_calculators_ts",
+      "community": 31,
+      "norm_label": "calculators.ts"
+    },
+    {
+      "label": "formatVal()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/calculators.ts",
+      "source_location": "L4",
+      "id": "data_calculators_formatval",
+      "community": 31,
+      "norm_label": "formatval()"
+    },
+    {
+      "label": "seoData.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/data/seoData.ts",
+      "source_location": "L1",
+      "id": "frontend_src_data_seodata_ts",
+      "community": 71,
+      "norm_label": "seodata.ts"
+    },
+    {
+      "label": "vite.config.ts",
+      "file_type": "code",
+      "source_file": "vite.config.ts",
+      "source_location": "L1",
+      "community": 72,
+      "norm_label": "vite.config.ts",
+      "id": "vite_config_ts"
+    },
+    {
+      "label": "App.tsx",
+      "file_type": "code",
+      "source_file": "src/App.tsx",
+      "source_location": "L1",
+      "community": 4,
+      "norm_label": "app.tsx",
+      "id": "src_app_tsx"
+    },
+    {
+      "label": "handleSelectTool()",
+      "file_type": "code",
+      "source_file": "src/App.tsx",
+      "source_location": "L25",
+      "community": 4,
+      "norm_label": "handleselecttool()",
+      "id": "src_app_handleselecttool"
+    },
+    {
+      "label": "handleBackToHome()",
+      "file_type": "code",
+      "source_file": "src/App.tsx",
+      "source_location": "L30",
+      "community": 4,
+      "norm_label": "handlebacktohome()",
+      "id": "src_app_handlebacktohome"
+    },
+    {
+      "label": "handleLoginSuccess()",
+      "file_type": "code",
+      "source_file": "src/App.tsx",
+      "source_location": "L35",
+      "community": 4,
+      "norm_label": "handleloginsuccess()",
+      "id": "src_app_handleloginsuccess"
+    },
+    {
+      "label": "handleLogoutSuccess()",
+      "file_type": "code",
+      "source_file": "src/App.tsx",
+      "source_location": "L39",
+      "community": 4,
+      "norm_label": "handlelogoutsuccess()",
+      "id": "src_app_handlelogoutsuccess"
+    },
+    {
+      "label": "main.tsx",
+      "file_type": "code",
+      "source_file": "src/main.tsx",
+      "source_location": "L1",
+      "community": 73,
+      "norm_label": "main.tsx",
+      "id": "src_main_tsx"
+    },
+    {
+      "label": "AdSlot.tsx",
+      "file_type": "code",
+      "source_file": "src/components/AdSlot.tsx",
+      "source_location": "L1",
+      "community": 32,
+      "norm_label": "adslot.tsx",
+      "id": "src_components_adslot_tsx"
+    },
+    {
+      "label": "AdSlot()",
+      "file_type": "code",
+      "source_file": "src/components/AdSlot.tsx",
+      "source_location": "L5",
+      "community": 32,
+      "norm_label": "adslot()",
+      "id": "components_adslot_adslot"
+    },
+    {
+      "label": "AmortizationTable.tsx",
+      "file_type": "code",
+      "source_file": "src/components/AmortizationTable.tsx",
+      "source_location": "L1",
+      "community": 6,
+      "norm_label": "amortizationtable.tsx",
+      "id": "src_components_amortizationtable_tsx"
+    },
+    {
+      "label": "AmortizationTable()",
+      "file_type": "code",
+      "source_file": "src/components/AmortizationTable.tsx",
+      "source_location": "L8",
+      "community": 6,
+      "norm_label": "amortizationtable()",
+      "id": "components_amortizationtable_amortizationtable"
+    },
+    {
+      "label": "ChartViewer.tsx",
+      "file_type": "code",
+      "source_file": "src/components/ChartViewer.tsx",
+      "source_location": "L1",
+      "community": 74,
+      "norm_label": "chartviewer.tsx",
+      "id": "src_components_chartviewer_tsx"
+    },
+    {
+      "label": "InputGroup.tsx",
+      "file_type": "code",
+      "source_file": "src/components/InputGroup.tsx",
+      "source_location": "L1",
+      "community": 20,
+      "norm_label": "inputgroup.tsx",
+      "id": "src_components_inputgroup_tsx"
+    },
+    {
+      "label": "handleNumberChange()",
+      "file_type": "code",
+      "source_file": "src/components/InputGroup.tsx",
+      "source_location": "L26",
+      "community": 20,
+      "norm_label": "handlenumberchange()",
+      "id": "components_inputgroup_handlenumberchange"
+    },
+    {
+      "label": "handleSliderChange()",
+      "file_type": "code",
+      "source_file": "src/components/InputGroup.tsx",
+      "source_location": "L34",
+      "community": 20,
+      "norm_label": "handlesliderchange()",
+      "id": "components_inputgroup_handlesliderchange"
+    },
+    {
+      "label": "Layout.tsx",
+      "file_type": "code",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L1",
+      "community": 33,
+      "norm_label": "layout.tsx",
+      "id": "src_components_layout_tsx"
+    },
+    {
+      "label": "toggleDarkMode()",
+      "file_type": "code",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L14",
+      "community": 33,
+      "norm_label": "toggledarkmode()",
+      "id": "components_layout_toggledarkmode"
+    },
+    {
+      "label": "ResultCards.tsx",
+      "file_type": "code",
+      "source_file": "src/components/ResultCards.tsx",
+      "source_location": "L1",
+      "community": 6,
+      "norm_label": "resultcards.tsx",
+      "id": "src_components_resultcards_tsx"
+    },
+    {
+      "label": "ResultCards()",
+      "file_type": "code",
+      "source_file": "src/components/ResultCards.tsx",
+      "source_location": "L14",
+      "community": 6,
+      "norm_label": "resultcards()",
+      "id": "components_resultcards_resultcards"
+    },
+    {
+      "label": "SeoTags.tsx",
+      "file_type": "code",
+      "source_file": "src/components/SeoTags.tsx",
+      "source_location": "L1",
+      "community": 34,
+      "norm_label": "seotags.tsx",
+      "id": "src_components_seotags_tsx"
+    },
+    {
+      "label": "SeoTags()",
+      "file_type": "code",
+      "source_file": "src/components/SeoTags.tsx",
+      "source_location": "L11",
+      "community": 34,
+      "norm_label": "seotags()",
+      "id": "components_seotags_seotags"
+    },
+    {
+      "label": "basic.ts",
+      "file_type": "code",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L1",
+      "community": 7,
+      "norm_label": "basic.ts",
+      "id": "src_formulas_basic_ts"
+    },
+    {
+      "label": "calculateTip()",
+      "file_type": "code",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L12",
+      "community": 7,
+      "norm_label": "calculatetip()",
+      "id": "formulas_basic_calculatetip"
+    },
+    {
+      "label": "calculateSalesTax()",
+      "file_type": "code",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L30",
+      "community": 7,
+      "norm_label": "calculatesalestax()",
+      "id": "formulas_basic_calculatesalestax"
+    },
+    {
+      "label": "calculateDiscount()",
+      "file_type": "code",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L53",
+      "community": 7,
+      "norm_label": "calculatediscount()",
+      "id": "formulas_basic_calculatediscount"
+    },
+    {
+      "label": "calculatePercentage()",
+      "file_type": "code",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L67",
+      "community": 7,
+      "norm_label": "calculatepercentage()",
+      "id": "formulas_basic_calculatepercentage"
+    },
+    {
+      "label": "calculateSimpleInterest()",
+      "file_type": "code",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L88",
+      "community": 7,
+      "norm_label": "calculatesimpleinterest()",
+      "id": "formulas_basic_calculatesimpleinterest"
+    },
+    {
+      "label": "calculateVat()",
+      "file_type": "code",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L105",
+      "community": 7,
+      "norm_label": "calculatevat()",
+      "id": "formulas_basic_calculatevat"
+    },
+    {
+      "label": "calculateSalary()",
+      "file_type": "code",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L132",
+      "community": 7,
+      "norm_label": "calculatesalary()",
+      "id": "formulas_basic_calculatesalary"
+    },
+    {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "src/formulas/index.ts",
+      "source_location": "L1",
+      "community": 75,
+      "norm_label": "index.ts",
+      "id": "src_formulas_index_ts"
+    },
+    {
+      "label": "investment.ts",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L1",
+      "community": 1,
+      "norm_label": "investment.ts",
+      "id": "src_formulas_investment_ts"
+    },
+    {
+      "label": "calculateEMI()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L13",
+      "community": 1,
+      "norm_label": "calculateemi()",
+      "id": "formulas_investment_calculateemi"
+    },
+    {
+      "label": "generateAmortization()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L37",
+      "community": 1,
+      "norm_label": "generateamortization()",
+      "id": "formulas_investment_generateamortization"
+    },
+    {
+      "label": "calculateCompound()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L72",
+      "community": 1,
+      "norm_label": "calculatecompound()",
+      "id": "formulas_investment_calculatecompound"
+    },
+    {
+      "label": "calculateInvestment()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L126",
+      "community": 1,
+      "norm_label": "calculateinvestment()",
+      "id": "formulas_investment_calculateinvestment"
+    },
+    {
+      "label": "calculateSavingsContribution()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L160",
+      "community": 1,
+      "norm_label": "calculatesavingscontribution()",
+      "id": "formulas_investment_calculatesavingscontribution"
+    },
+    {
+      "label": "calculateRetirement()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L186",
+      "community": 1,
+      "norm_label": "calculateretirement()",
+      "id": "formulas_investment_calculateretirement"
+    },
+    {
+      "label": "calculateFourOhOneK()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L232",
+      "community": 1,
+      "norm_label": "calculatefourohonek()",
+      "id": "formulas_investment_calculatefourohonek"
+    },
+    {
+      "label": "calculateRoi()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L282",
+      "community": 1,
+      "norm_label": "calculateroi()",
+      "id": "formulas_investment_calculateroi"
+    },
+    {
+      "label": "calculateBreakEven()",
+      "file_type": "code",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L299",
+      "community": 1,
+      "norm_label": "calculatebreakeven()",
+      "id": "formulas_investment_calculatebreakeven"
+    },
+    {
+      "label": "loan.ts",
+      "file_type": "code",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L1",
+      "community": 1,
+      "norm_label": "loan.ts",
+      "id": "src_formulas_loan_ts"
+    },
+    {
+      "label": "calculateAutoLoan()",
+      "file_type": "code",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L19",
+      "community": 1,
+      "norm_label": "calculateautoloan()",
+      "id": "formulas_loan_calculateautoloan"
+    },
+    {
+      "label": "calculatePersonalLoan()",
+      "file_type": "code",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L56",
+      "community": 1,
+      "norm_label": "calculatepersonalloan()",
+      "id": "formulas_loan_calculatepersonalloan"
+    },
+    {
+      "label": "calculateStudentLoan()",
+      "file_type": "code",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L106",
+      "community": 1,
+      "norm_label": "calculatestudentloan()",
+      "id": "formulas_loan_calculatestudentloan"
+    },
+    {
+      "label": "calculateCreditCard()",
+      "file_type": "code",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L149",
+      "community": 1,
+      "norm_label": "calculatecreditcard()",
+      "id": "formulas_loan_calculatecreditcard"
+    },
+    {
+      "label": "calculateMortgagePayoff()",
+      "file_type": "code",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L205",
+      "community": 1,
+      "norm_label": "calculatemortgagepayoff()",
+      "id": "formulas_loan_calculatemortgagepayoff"
+    },
+    {
+      "label": "calculateMortgage()",
+      "file_type": "code",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L269",
+      "community": 1,
+      "norm_label": "calculatemortgage()",
+      "id": "formulas_loan_calculatemortgage"
+    },
+    {
+      "label": "publicApis.ts",
+      "file_type": "code",
+      "source_file": "src/formulas/publicApis.ts",
+      "source_location": "L1",
+      "community": 2,
+      "norm_label": "publicapis.ts",
+      "id": "src_formulas_publicapis_ts"
+    },
+    {
+      "label": "convertCurrency()",
+      "file_type": "code",
+      "source_file": "src/formulas/publicApis.ts",
+      "source_location": "L11",
+      "community": 2,
+      "norm_label": "convertcurrency()",
+      "id": "formulas_publicapis_convertcurrency"
+    },
+    {
+      "label": "calculateInflation()",
+      "file_type": "code",
+      "source_file": "src/formulas/publicApis.ts",
+      "source_location": "L59",
+      "community": 2,
+      "norm_label": "calculateinflation()",
+      "id": "formulas_publicapis_calculateinflation"
+    },
+    {
+      "label": "tax.ts",
+      "file_type": "code",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L1",
+      "community": 10,
+      "norm_label": "tax.ts",
+      "id": "src_formulas_tax_ts"
+    },
+    {
+      "label": "calculateIncomeTax()",
+      "file_type": "code",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L38",
+      "community": 10,
+      "norm_label": "calculateincometax()",
+      "id": "formulas_tax_calculateincometax"
+    },
+    {
+      "label": "calculateTakeHomePay()",
+      "file_type": "code",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L78",
+      "community": 10,
+      "norm_label": "calculatetakehomepay()",
+      "id": "formulas_tax_calculatetakehomepay"
+    },
+    {
+      "label": "calculateSeTax()",
+      "file_type": "code",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L112",
+      "community": 10,
+      "norm_label": "calculatesetax()",
+      "id": "formulas_tax_calculatesetax"
+    },
+    {
+      "label": "calculateCapitalGains()",
+      "file_type": "code",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L150",
+      "community": 10,
+      "norm_label": "calculatecapitalgains()",
+      "id": "formulas_tax_calculatecapitalgains"
+    },
+    {
+      "label": "calculateInterestRate()",
+      "file_type": "code",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L183",
+      "community": 10,
+      "norm_label": "calculateinterestrate()",
+      "id": "formulas_tax_calculateinterestrate"
+    },
+    {
+      "label": "About.tsx",
+      "file_type": "code",
+      "source_file": "src/pages/About.tsx",
+      "source_location": "L1",
+      "community": 35,
+      "norm_label": "about.tsx",
+      "id": "src_pages_about_tsx"
+    },
+    {
+      "label": "About()",
+      "file_type": "code",
+      "source_file": "src/pages/About.tsx",
+      "source_location": "L1",
+      "community": 35,
+      "norm_label": "about()",
+      "id": "pages_about_about"
+    },
+    {
+      "label": "Contact.tsx",
+      "file_type": "code",
+      "source_file": "src/pages/Contact.tsx",
+      "source_location": "L1",
+      "community": 2,
+      "norm_label": "contact.tsx",
+      "id": "src_pages_contact_tsx"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "src/pages/Contact.tsx",
+      "source_location": "L14",
+      "community": 2,
+      "norm_label": "handlesubmit()",
+      "id": "pages_contact_handlesubmit"
+    },
+    {
+      "label": "Dashboard.tsx",
+      "file_type": "code",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L1",
+      "community": 2,
+      "norm_label": "dashboard.tsx",
+      "id": "src_pages_dashboard_tsx"
+    },
+    {
+      "label": "loadData()",
+      "file_type": "code",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L19",
+      "community": 2,
+      "norm_label": "loaddata()",
+      "id": "pages_dashboard_loaddata"
+    },
+    {
+      "label": "handleLogout()",
+      "file_type": "code",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L50",
+      "community": 2,
+      "norm_label": "handlelogout()",
+      "id": "pages_dashboard_handlelogout"
+    },
+    {
+      "label": "handleDeleteCalculation()",
+      "file_type": "code",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L55",
+      "community": 2,
+      "norm_label": "handledeletecalculation()",
+      "id": "pages_dashboard_handledeletecalculation"
+    },
+    {
+      "label": "handleBuyPremium()",
+      "file_type": "code",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L64",
+      "community": 2,
+      "norm_label": "handlebuypremium()",
+      "id": "pages_dashboard_handlebuypremium"
+    },
+    {
+      "label": "Home.tsx",
+      "file_type": "code",
+      "source_file": "src/pages/Home.tsx",
+      "source_location": "L1",
+      "community": 76,
+      "norm_label": "home.tsx",
+      "id": "src_pages_home_tsx"
+    },
+    {
+      "label": "Login.tsx",
+      "file_type": "code",
+      "source_file": "src/pages/Login.tsx",
+      "source_location": "L1",
+      "community": 2,
+      "norm_label": "login.tsx",
+      "id": "src_pages_login_tsx"
+    },
+    {
+      "label": "handleSubmit()",
+      "file_type": "code",
+      "source_file": "src/pages/Login.tsx",
+      "source_location": "L21",
+      "community": 2,
+      "norm_label": "handlesubmit()",
+      "id": "pages_login_handlesubmit"
+    },
+    {
+      "label": "handleSendOtp()",
+      "file_type": "code",
+      "source_file": "src/pages/Login.tsx",
+      "source_location": "L56",
+      "community": 2,
+      "norm_label": "handlesendotp()",
+      "id": "pages_login_handlesendotp"
+    },
+    {
+      "label": "PrivacyPolicy.tsx",
+      "file_type": "code",
+      "source_file": "src/pages/PrivacyPolicy.tsx",
+      "source_location": "L1",
+      "community": 36,
+      "norm_label": "privacypolicy.tsx",
+      "id": "src_pages_privacypolicy_tsx"
+    },
+    {
+      "label": "PrivacyPolicy()",
+      "file_type": "code",
+      "source_file": "src/pages/PrivacyPolicy.tsx",
+      "source_location": "L1",
+      "community": 36,
+      "norm_label": "privacypolicy()",
+      "id": "pages_privacypolicy_privacypolicy"
+    },
+    {
+      "label": "ToolDetail.tsx",
+      "file_type": "code",
+      "source_file": "src/pages/ToolDetail.tsx",
+      "source_location": "L1",
+      "community": 4,
+      "norm_label": "tooldetail.tsx",
+      "id": "src_pages_tooldetail_tsx"
+    },
+    {
+      "label": "ToolDetail()",
+      "file_type": "code",
+      "source_file": "src/pages/ToolDetail.tsx",
+      "source_location": "L18",
+      "community": 4,
+      "norm_label": "tooldetail()",
+      "id": "pages_tooldetail_tooldetail"
+    },
+    {
+      "label": "analytics.ts",
+      "file_type": "code",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L1",
+      "community": 4,
+      "norm_label": "analytics.ts",
+      "id": "src_utils_analytics_ts"
+    },
+    {
+      "label": "getSessionId()",
+      "file_type": "code",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L4",
+      "community": 4,
+      "norm_label": "getsessionid()",
+      "id": "utils_analytics_getsessionid"
+    },
+    {
+      "label": "getUTMParams()",
+      "file_type": "code",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L14",
+      "community": 4,
+      "norm_label": "getutmparams()",
+      "id": "utils_analytics_getutmparams"
+    },
+    {
+      "label": "trackEvent()",
+      "file_type": "code",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L23",
+      "community": 4,
+      "norm_label": "trackevent()",
+      "id": "utils_analytics_trackevent"
+    },
+    {
+      "label": "trackPageView()",
+      "file_type": "code",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L44",
+      "community": 4,
+      "norm_label": "trackpageview()",
+      "id": "utils_analytics_trackpageview"
+    },
+    {
+      "label": "trackCalculation()",
+      "file_type": "code",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L46",
+      "community": 4,
+      "norm_label": "trackcalculation()",
+      "id": "utils_analytics_trackcalculation"
+    },
+    {
+      "label": "trackPDFDownload()",
+      "file_type": "code",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L52",
+      "community": 4,
+      "norm_label": "trackpdfdownload()",
+      "id": "utils_analytics_trackpdfdownload"
+    },
+    {
+      "label": "trackShare()",
+      "file_type": "code",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L54",
+      "community": 4,
+      "norm_label": "trackshare()",
+      "id": "utils_analytics_trackshare"
+    },
+    {
+      "label": "api.ts",
+      "file_type": "code",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L1",
+      "community": 2,
+      "norm_label": "api.ts",
+      "id": "src_utils_api_ts"
+    },
+    {
+      "label": "getBackendUrl()",
+      "file_type": "code",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L3",
+      "community": 2,
+      "norm_label": "getbackendurl()",
+      "id": "utils_api_getbackendurl"
+    },
+    {
+      "label": "getAuthHeaders()",
+      "file_type": "code",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L8",
+      "community": 2,
+      "norm_label": "getauthheaders()",
+      "id": "utils_api_getauthheaders"
+    },
+    {
+      "label": "apiRequest()",
+      "file_type": "code",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L23",
+      "community": 2,
+      "norm_label": "apirequest()",
+      "id": "utils_api_apirequest"
+    },
+    {
+      "label": "cn.ts",
+      "file_type": "code",
+      "source_file": "src/utils/cn.ts",
+      "source_location": "L1",
+      "community": 37,
+      "norm_label": "cn.ts",
+      "id": "src_utils_cn_ts"
+    },
+    {
+      "label": "cn()",
+      "file_type": "code",
+      "source_file": "src/utils/cn.ts",
+      "source_location": "L4",
+      "community": 37,
+      "norm_label": "cn()",
+      "id": "utils_cn_cn"
+    },
+    {
+      "label": "formatters.ts",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L1",
+      "community": 6,
+      "norm_label": "formatters.ts",
+      "id": "src_utils_formatters_ts"
+    },
+    {
+      "label": "formatCurrency()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L1",
+      "community": 6,
+      "norm_label": "formatcurrency()",
+      "id": "utils_formatters_formatcurrency"
+    },
+    {
+      "label": "formatPercent()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L9",
+      "community": 6,
+      "norm_label": "formatpercent()",
+      "id": "utils_formatters_formatpercent"
+    },
+    {
+      "label": "formatNumber()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L17",
+      "community": 6,
+      "norm_label": "formatnumber()",
+      "id": "utils_formatters_formatnumber"
+    },
+    {
+      "label": "formatCompact()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L21",
+      "community": 6,
+      "norm_label": "formatcompact()",
+      "id": "utils_formatters_formatcompact"
+    },
+    {
+      "label": "runEdgeCases.js",
+      "file_type": "code",
+      "source_file": "backend/scratch/runEdgeCases.js",
+      "source_location": "L1",
+      "community": 21,
+      "norm_label": "runedgecases.js",
+      "id": "backend_scratch_runedgecases_js"
+    },
+    {
+      "label": "testScenario()",
+      "file_type": "code",
+      "source_file": "backend/scratch/runEdgeCases.js",
+      "source_location": "L5",
+      "community": 21,
+      "norm_label": "testscenario()",
+      "id": "scratch_runedgecases_testscenario"
+    },
+    {
+      "label": "run()",
+      "file_type": "code",
+      "source_file": "backend/scratch/runEdgeCases.js",
+      "source_location": "L39",
+      "community": 21,
+      "norm_label": "run()",
+      "id": "scratch_runedgecases_run"
+    },
+    {
+      "label": "App()",
+      "file_type": "code",
+      "source_file": "src/App.tsx",
+      "source_location": "L1",
+      "community": 4,
+      "norm_label": "app()",
+      "id": "src_app_app"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/server.js",
+      "source_location": "L253",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_server_js",
+      "target": "backend_server_startserver"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/server.js",
+      "source_location": "L299",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_server_js",
+      "target": "backend_server_shutdown"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/server.js",
+      "source_location": "L255",
+      "weight": 1.0,
+      "source": "backend_server_startserver",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/server.js",
+      "source_location": "L284",
+      "weight": 1.0,
+      "source": "backend_server_startserver",
+      "target": "config_redis_initredis"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/server.js",
+      "source_location": "L256",
+      "weight": 1.0,
+      "source": "backend_server_startserver",
+      "target": "cron_scheduler_initscheduler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/cors.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_cors_js",
+      "target": "config_cors_buildcorsoptions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/db.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_db_js",
+      "target": "config_db_resolvesrvuri"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/db.js",
+      "source_location": "L64",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_db_js",
+      "target": "config_db_withtimeout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/db.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_db_js",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/db.js",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_db_js",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/db.js",
+      "source_location": "L121",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_db_js",
+      "target": "config_db_applymongoosemocks"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/db.js",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "config_db_resolvesrvuri",
+      "target": "config_db_withtimeout"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/db.js",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "config_db_connectdb",
+      "target": "config_db_resolvesrvuri"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "scratch_postmanrunner_runtests",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/scripts/generateSitemap.js",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "scripts_generatesitemap_generatesitemap",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/scripts/seedTools.js",
+      "source_location": "L1029",
+      "weight": 1.0,
+      "source": "scripts_seedtools_seedtools",
+      "target": "config_db_connectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L130",
+      "weight": 1.0,
+      "source": "scratch_postmanrunner_runtests",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/scripts/generateSitemap.js",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "scripts_generatesitemap_generatesitemap",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L1163",
+      "weight": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/scripts/seedTools.js",
+      "source_location": "L1075",
+      "weight": 1.0,
+      "source": "scripts_seedtools_seedtools",
+      "target": "config_db_disconnectdb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/config/db.js",
+      "source_location": "L159",
+      "weight": 1.0,
+      "source": "config_db_applymongoosemocks",
+      "target": "config_mockstore_readdata"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/config/db.js",
+      "source_location": "L217",
+      "weight": 1.0,
+      "source": "config_db_applymongoosemocks",
+      "target": "config_mockstore_writedata"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_mockstore_js",
+      "target": "config_mockstore_getfilepath"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_mockstore_js",
+      "target": "config_mockstore_readdata"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_mockstore_js",
+      "target": "config_mockstore_writedata"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "config_mockstore_readdata",
+      "target": "config_mockstore_getfilepath"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/mockStore.js",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "config_mockstore_writedata",
+      "target": "config_mockstore_getfilepath"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/redis.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_redis_js",
+      "target": "config_redis_initredis"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/redis.js",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_redis_js",
+      "target": "config_redis_getredisclient"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/config/redis.js",
+      "source_location": "L44",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_config_redis_js",
+      "target": "config_redis_isredisenabled"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routes/proxy.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "routes_proxy_getcache",
+      "target": "config_redis_getredisclient"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/routes/proxy.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "routes_proxy_setcache",
+      "target": "config_redis_getredisclient"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/cron/scheduler.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_cron_scheduler_js",
+      "target": "cron_scheduler_initscheduler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_auth_js",
+      "target": "middleware_auth_requireadminheader"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_auth_js",
+      "target": "middleware_auth_requireuser"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L94",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_auth_js",
+      "target": "middleware_auth_requirerole"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L115",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_auth_js",
+      "target": "middleware_auth_requireadmin"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/auth.js",
+      "source_location": "L117",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_auth_requireadmin",
+      "target": "middleware_auth_requireadminheader"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_validate_js",
+      "target": "middleware_validate_sanitizestring"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_validate_js",
+      "target": "middleware_validate_validateanalyticsevent"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_validate_js",
+      "target": "middleware_validate_validateleadsubscription"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L86",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_validate_js",
+      "target": "middleware_validate_validatecontact"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L117",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_middleware_validate_js",
+      "target": "middleware_validate_parseintparam"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/middleware/validate.js",
+      "source_location": "L89",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "middleware_validate_validatecontact",
+      "target": "middleware_validate_sanitizestring"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routes/proxy.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_routes_proxy_js",
+      "target": "routes_proxy_getcache"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routes/proxy.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_routes_proxy_js",
+      "target": "routes_proxy_setcache"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/routes/sitemap.js",
+      "source_location": "L77",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_routes_sitemap_js",
+      "target": "routes_sitemap_escapexml"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scratch_postmanrunner_js",
+      "target": "scratch_postmanrunner_logterminal"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scratch_postmanrunner_js",
+      "target": "scratch_postmanrunner_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scratch_postmanrunner_js",
+      "target": "scratch_postmanrunner_runtests"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L155",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_postmanrunner_runtests",
+      "target": "scratch_postmanrunner_logterminal"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/postmanRunner.js",
+      "source_location": "L123",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_postmanrunner_runtests",
+      "target": "scratch_postmanrunner_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/test-db.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scratch_test_db_js",
+      "target": "scratch_test_db_test"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_freedevport_js",
+      "target": "scripts_freedevport_run"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_freedevport_js",
+      "target": "scripts_freedevport_killpid"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_freedevport_js",
+      "target": "scripts_freedevport_windowspids"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L60",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_freedevport_js",
+      "target": "scripts_freedevport_unixpids"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_freedevport_windowspids",
+      "target": "scripts_freedevport_run"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/freeDevPort.js",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_freedevport_unixpids",
+      "target": "scripts_freedevport_run"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/generateSitemap.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_generatesitemap_js",
+      "target": "scripts_generatesitemap_generatesitemap"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/generateSitemap.js",
+      "source_location": "L105",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_generatesitemap_js",
+      "target": "scripts_generatesitemap_escapexml"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_runtests_js",
+      "target": "scripts_runtests_logtestresult"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L46",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_runtests_js",
+      "target": "scripts_runtests_request"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L81",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_runtests_js",
+      "target": "scripts_runtests_extractcookies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_runtests_js",
+      "target": "scripts_runtests_runalltests"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L134",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "scripts_runtests_logtestresult"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L98",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "scripts_runtests_request"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/runTests.js",
+      "source_location": "L344",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_runtests_runalltests",
+      "target": "scripts_runtests_extractcookies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scripts/seedTools.js",
+      "source_location": "L1025",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scripts_seedtools_js",
+      "target": "scripts_seedtools_seedtools"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_utils_helpers_js",
+      "target": "utils_helpers_haship"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_utils_helpers_js",
+      "target": "utils_helpers_gettodaydatestring"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_utils_helpers_js",
+      "target": "utils_helpers_detectdevicetype"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_utils_helpers_js",
+      "target": "utils_helpers_detecttrafficsource"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_utils_helpers_js",
+      "target": "utils_helpers_getclientip"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/utils/helpers.js",
+      "source_location": "L130",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_utils_helpers_js",
+      "target": "utils_helpers_builderrorresponse"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/server.ts",
+      "source_location": "L308",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_server_ts",
+      "target": "frontend_server_startserver"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "components_kinetictypography_kineticheroh1"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "components_kinetictypography_rotatingtypography"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "components_kinetictypography_sequentiallinesreveal"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "components_kinetictypography_scrollrevealsection"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "components_kinetictypography_animatedstatnumber"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L333",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "src_app_recordtelemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L345",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "src_app_navigateto"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L372",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "src_app_tick"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L474",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "src_app_fetchspotrates"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L495",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "src_app_toggledarkmode"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L499",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "src_app_getcurrencysymbol"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L504",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "src_app_scrolltosection"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L538",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_tsx",
+      "target": "src_app_handleselectcalculator"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_tsx",
+      "target": "frontend_src_app_tsx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/AboutView.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_aboutview_tsx",
+      "target": "components_aboutview_aboutview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/AdminDashboardView.tsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_admindashboardview_tsx",
+      "target": "components_admindashboardview_fetchdashboarddata"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/AdminDashboardView.tsx",
+      "source_location": "L113",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_admindashboardview_tsx",
+      "target": "components_admindashboardview_handlegeneratesitemap"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/AdminDashboardView.tsx",
+      "source_location": "L127",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_admindashboardview_tsx",
+      "target": "components_admindashboardview_handleexportanalytics"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/AdminLoginView.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_adminloginview_tsx",
+      "target": "components_adminloginview_handlesubmit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/CalculatorView.tsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_calculatorview_tsx",
+      "target": "components_calculatorview_handleclickoutside"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/CalculatorView.tsx",
+      "source_location": "L203",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_calculatorview_tsx",
+      "target": "components_calculatorview_fetchdynamiccurrencies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/CalculatorView.tsx",
+      "source_location": "L222",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_calculatorview_tsx",
+      "target": "components_calculatorview_fetchdynamicrates"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ContactView.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_contactview_tsx",
+      "target": "components_contactview_handleinputchange"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/ContactView.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_contactview_tsx",
+      "target": "components_contactview_handlesubmit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L86",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_dashboardview_tsx",
+      "target": "components_dashboardview_getpresetsimulations"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L120",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_dashboardview_tsx",
+      "target": "components_dashboardview_handledeletesim"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L127",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_dashboardview_tsx",
+      "target": "components_dashboardview_handleaddsubmit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/DashboardView.tsx",
+      "source_location": "L176",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_dashboardview_tsx",
+      "target": "components_dashboardview_getgreetingmessage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/DynamicChart.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_dynamicchart_tsx",
+      "target": "components_dynamicchart_getpalettecolor"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/DynamicChart.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_dynamicchart_tsx",
+      "target": "components_dynamicchart_formatcurrency"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/Header.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_header_tsx",
+      "target": "components_header_checkuser"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_kinetictypography_tsx",
+      "target": "components_kinetictypography_kineticheroh1"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_kinetictypography_tsx",
+      "target": "components_kinetictypography_sequentiallinesreveal"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L127",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_kinetictypography_tsx",
+      "target": "components_kinetictypography_rotatingtypography"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L179",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_kinetictypography_tsx",
+      "target": "components_kinetictypography_scrollrevealsection"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/KineticTypography.tsx",
+      "source_location": "L239",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_kinetictypography_tsx",
+      "target": "components_kinetictypography_animatedstatnumber"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/OnboardingView.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_onboardingview_tsx",
+      "target": "components_onboardingview_handletogglefocus"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/OnboardingView.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_onboardingview_tsx",
+      "target": "components_onboardingview_handlenext"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/PrivacyView.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_privacyview_tsx",
+      "target": "components_privacyview_privacyview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/components/SEOSidebar.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_components_seosidebar_tsx",
+      "target": "components_seosidebar_seosidebar"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/calculators.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_data_calculators_ts",
+      "target": "data_calculators_formatval"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_tsx",
+      "target": "utils_analytics_trackpageview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.tsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_tsx",
+      "target": "src_app_handleselecttool"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.tsx",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_tsx",
+      "target": "src_app_handlebacktohome"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_tsx",
+      "target": "src_app_handleloginsuccess"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_tsx",
+      "target": "src_app_handlelogoutsuccess"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_tsx",
+      "target": "src_app_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AdSlot.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_adslot_tsx",
+      "target": "components_adslot_adslot"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AmortizationTable.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_amortizationtable_tsx",
+      "target": "utils_formatters_formatcurrency"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/AmortizationTable.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_amortizationtable_tsx",
+      "target": "components_amortizationtable_amortizationtable"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/InputGroup.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_inputgroup_tsx",
+      "target": "components_inputgroup_handlenumberchange"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/InputGroup.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_inputgroup_tsx",
+      "target": "components_inputgroup_handlesliderchange"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Layout.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_layout_tsx",
+      "target": "components_layout_toggledarkmode"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ResultCards.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_resultcards_tsx",
+      "target": "utils_formatters_formatcurrency"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ResultCards.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_resultcards_tsx",
+      "target": "components_resultcards_resultcards"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SeoTags.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_components_seotags_tsx",
+      "target": "components_seotags_seotags"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_basic_ts",
+      "target": "formulas_basic_calculatetip"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_basic_ts",
+      "target": "formulas_basic_calculatesalestax"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_basic_ts",
+      "target": "formulas_basic_calculatediscount"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_basic_ts",
+      "target": "formulas_basic_calculatepercentage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L88",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_basic_ts",
+      "target": "formulas_basic_calculatesimpleinterest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L105",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_basic_ts",
+      "target": "formulas_basic_calculatevat"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/basic.ts",
+      "source_location": "L132",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_basic_ts",
+      "target": "formulas_basic_calculatesalary"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_calculateemi"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_generateamortization"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L72",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_calculatecompound"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L126",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_calculateinvestment"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L160",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_calculatesavingscontribution"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L186",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_calculateretirement"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L232",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_calculatefourohonek"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L282",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_calculateroi"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L299",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_investment_ts",
+      "target": "formulas_investment_calculatebreakeven"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/investment.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "formulas_investment_generateamortization",
+      "target": "formulas_investment_calculateemi"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_loan_ts",
+      "target": "formulas_investment_calculateemi"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "formulas_loan_calculateautoloan",
+      "target": "formulas_investment_calculateemi"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "formulas_loan_calculatepersonalloan",
+      "target": "formulas_investment_calculateemi"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "formulas_loan_calculatestudentloan",
+      "target": "formulas_investment_calculateemi"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L212",
+      "weight": 1.0,
+      "source": "formulas_loan_calculatemortgagepayoff",
+      "target": "formulas_investment_calculateemi"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L281",
+      "weight": 1.0,
+      "source": "formulas_loan_calculatemortgage",
+      "target": "formulas_investment_calculateemi"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_loan_ts",
+      "target": "formulas_loan_calculateautoloan"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_loan_ts",
+      "target": "formulas_loan_calculatepersonalloan"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L106",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_loan_ts",
+      "target": "formulas_loan_calculatestudentloan"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L149",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_loan_ts",
+      "target": "formulas_loan_calculatecreditcard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L205",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_loan_ts",
+      "target": "formulas_loan_calculatemortgagepayoff"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/loan.ts",
+      "source_location": "L269",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_loan_ts",
+      "target": "formulas_loan_calculatemortgage"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/publicApis.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_publicapis_ts",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/publicApis.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_publicapis_ts",
+      "target": "formulas_publicapis_convertcurrency"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/publicApis.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_publicapis_ts",
+      "target": "formulas_publicapis_calculateinflation"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/formulas/publicApis.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "formulas_publicapis_convertcurrency",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/formulas/publicApis.ts",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "formulas_publicapis_calculateinflation",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_tax_ts",
+      "target": "formulas_tax_calculateincometax"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_tax_ts",
+      "target": "formulas_tax_calculatetakehomepay"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L112",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_tax_ts",
+      "target": "formulas_tax_calculatesetax"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L150",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_tax_ts",
+      "target": "formulas_tax_calculatecapitalgains"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L183",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_formulas_tax_ts",
+      "target": "formulas_tax_calculateinterestrate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L85",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "formulas_tax_calculatetakehomepay",
+      "target": "formulas_tax_calculateincometax"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L124",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "formulas_tax_calculatesetax",
+      "target": "formulas_tax_calculateincometax"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/formulas/tax.ts",
+      "source_location": "L158",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "formulas_tax_calculatecapitalgains",
+      "target": "formulas_tax_calculateincometax"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/About.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_about_tsx",
+      "target": "pages_about_about"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Contact.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_contact_tsx",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Contact.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_contact_tsx",
+      "target": "pages_contact_handlesubmit"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/Contact.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "pages_contact_handlesubmit",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_tsx",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_tsx",
+      "target": "utils_formatters_formatcurrency"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_tsx",
+      "target": "pages_dashboard_loaddata"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L50",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_tsx",
+      "target": "pages_dashboard_handlelogout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_tsx",
+      "target": "pages_dashboard_handledeletecalculation"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L64",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_dashboard_tsx",
+      "target": "pages_dashboard_handlebuypremium"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "pages_dashboard_loaddata",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "pages_dashboard_handledeletecalculation",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/Dashboard.tsx",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "pages_dashboard_handlebuypremium",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Login.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_login_tsx",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Login.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_login_tsx",
+      "target": "pages_login_handlesubmit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Login.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_login_tsx",
+      "target": "pages_login_handlesendotp"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/Login.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "pages_login_handlesubmit",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/pages/Login.tsx",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "pages_login_handlesendotp",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/PrivacyPolicy.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_privacypolicy_tsx",
+      "target": "pages_privacypolicy_privacypolicy"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ToolDetail.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_tooldetail_tsx",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ToolDetail.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_tooldetail_tsx",
+      "target": "utils_analytics_trackcalculation"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/ToolDetail.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_pages_tooldetail_tsx",
+      "target": "pages_tooldetail_tooldetail"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_analytics_ts",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_analytics_ts",
+      "target": "utils_analytics_getsessionid"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_analytics_ts",
+      "target": "utils_analytics_getutmparams"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_analytics_ts",
+      "target": "utils_analytics_trackevent"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_analytics_ts",
+      "target": "utils_analytics_trackpageview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L46",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_analytics_ts",
+      "target": "utils_analytics_trackcalculation"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_analytics_ts",
+      "target": "utils_analytics_trackpdfdownload"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_analytics_ts",
+      "target": "utils_analytics_trackshare"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_analytics_trackevent",
+      "target": "utils_analytics_getsessionid"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_analytics_trackevent",
+      "target": "utils_analytics_getutmparams"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_analytics_trackpageview",
+      "target": "utils_analytics_trackevent"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_analytics_trackcalculation",
+      "target": "utils_analytics_trackevent"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_analytics_trackpdfdownload",
+      "target": "utils_analytics_trackevent"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_analytics_trackshare",
+      "target": "utils_analytics_trackevent"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/utils/analytics.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "utils_analytics_trackevent",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_api_ts",
+      "target": "utils_api_getbackendurl"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_api_ts",
+      "target": "utils_api_getauthheaders"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_api_ts",
+      "target": "utils_api_apirequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_api_apirequest",
+      "target": "utils_api_getbackendurl"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/api.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "utils_api_apirequest",
+      "target": "utils_api_getauthheaders"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/cn.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_cn_ts",
+      "target": "utils_cn_cn"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_formatters_ts",
+      "target": "utils_formatters_formatcurrency"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_formatters_ts",
+      "target": "utils_formatters_formatpercent"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_formatters_ts",
+      "target": "utils_formatters_formatnumber"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_utils_formatters_ts",
+      "target": "utils_formatters_formatcompact"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/runEdgeCases.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scratch_runedgecases_js",
+      "target": "scratch_runedgecases_testscenario"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/runEdgeCases.js",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_scratch_runedgecases_js",
+      "target": "scratch_runedgecases_run"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/scratch/runEdgeCases.js",
+      "source_location": "L75",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scratch_runedgecases_run",
+      "target": "scratch_runedgecases_testscenario"
+    }
+  ],
+  "hyperedges": []
+}

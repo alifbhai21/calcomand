@@ -1,0 +1,71 @@
+[
+  {
+    "_id": "mock_byerxceut",
+    "createdAt": "2026-06-14T16:46:56.324Z",
+    "updatedAt": "2026-06-14T16:46:56.324Z",
+    "email": "test3@example.com",
+    "password": "$2b$10$MsP.0nVunDnRgBs4zXgSzOQW9zQRZr7NB6f1psROJbbbu2f8TyBZ."
+  },
+  {
+    "email": "test3@example.com",
+    "password": "$2b$10$MsP.0nVunDnRgBs4zXgSzOQW9zQRZr7NB6f1psROJbbbu2f8TyBZ.",
+    "role": "user",
+    "isVerified": false,
+    "createdAt": "2026-06-14T16:46:56.324Z",
+    "updatedAt": "2026-06-14T16:46:56.324Z",
+    "_id": "6a2edb0e8b69c72ba045a6d6",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmVkYjBlOGI2OWM3MmJhMDQ1YTZkNiIsImlhdCI6MTc4MTQ1NTYzMSwiZXhwIjoxNzgyMDYwNDMxfQ.lleHbiQ9q3p4zp-3MljT1cdcGrRCff9e48_vgZwdKQ4"
+  },
+  {
+    "email": "test3@example.com",
+    "password": "$2b$10$MsP.0nVunDnRgBs4zXgSzOQW9zQRZr7NB6f1psROJbbbu2f8TyBZ.",
+    "role": "user",
+    "isVerified": false,
+    "createdAt": "2026-06-14T16:46:56.324Z",
+    "updatedAt": "2026-06-14T16:46:56.324Z",
+    "_id": "6a2edb6cb0780d3b6ea99e35",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmVkYjZjYjA3ODBkM2I2ZWE5OWUzNSIsImlhdCI6MTc4MTQ1NTcyNSwiZXhwIjoxNzgyMDYwNTI1fQ.UzZgTXAjf9eFkfbpjIpLpRaeAwQJCBpkWmqPpMqgTCc"
+  },
+  {
+    "_id": "mock_myj81fv76",
+    "createdAt": "2026-06-14T16:49:18.524Z",
+    "updatedAt": "2026-06-14T16:49:18.524Z",
+    "email": "alifbhai2124@gmail.com",
+    "password": "$2b$10$jcgMDRh6SpiyMhTGYk1Qr.jHxjuNRbVUS0JzVwRmFPEno046ZqrJG",
+    "firstName": "afuihsdfjahs",
+    "lastName": ""
+  },
+  {
+    "email": "alifbhai2124@gmail.com",
+    "password": "$2b$10$jcgMDRh6SpiyMhTGYk1Qr.jHxjuNRbVUS0JzVwRmFPEno046ZqrJG",
+    "role": "user",
+    "firstName": "afuihsdfjahs",
+    "lastName": "",
+    "isVerified": false,
+    "createdAt": "2026-06-14T16:49:18.524Z",
+    "updatedAt": "2026-06-14T16:49:18.524Z",
+    "_id": "6a2edc960536c8c78fe2c5db",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmVkYzk2MDUzNmM4Yzc4ZmUyYzVkYiIsImlhdCI6MTc4MTQ1NjAyMiwiZXhwIjoxNzgyMDYwODIyfQ.fNDjC38PucINf_BrLSN-9NN3bR9iOdJJuCogBPmSC4o"
+  },
+  {
+    "_id": "mock_vw96wkzoq",
+    "createdAt": "2026-06-14T16:55:00.583Z",
+    "updatedAt": "2026-06-14T16:55:00.583Z",
+    "email": "sazusarkar@gmail.com",
+    "password": "$2b$10$IhnMQJ.pYOAorDFarBx/9Om8OP5Hqpd528IviH0h/6wXCwP2w0JWu",
+    "firstName": "ssss",
+    "lastName": ""
+  },
+  {
+    "email": "sazusarkar@gmail.com",
+    "password": "$2b$10$IhnMQJ.pYOAorDFarBx/9Om8OP5Hqpd528IviH0h/6wXCwP2w0JWu",
+    "role": "user",
+    "firstName": "ssss",
+    "lastName": "",
+    "isVerified": false,
+    "createdAt": "2026-06-14T16:55:00.583Z",
+    "updatedAt": "2026-06-14T16:55:00.583Z",
+    "_id": "6a2eddb10536c8c78fe2c5ed",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmVkZGIxMDUzNmM4Yzc4ZmUyYzVlZCIsImlhdCI6MTc4MTQ1NjMwNSwiZXhwIjoxNzgyMDYxMTA1fQ.72PxwYeVMbREMDw_2rE7wqF4CXWtBnhcqoRjKiST9O8"
+  }
+]

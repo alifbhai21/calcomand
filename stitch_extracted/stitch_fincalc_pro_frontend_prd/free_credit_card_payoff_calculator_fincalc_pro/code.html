@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free Credit Card Payoff Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#1b5e20",
+                        "secondary-fixed": "#98f994",
+                        "outline-variant": "#c0c9bb",
+                        "outline": "#717a6d",
+                        "inverse-surface": "#2d322c",
+                        "tertiary-container": "#883454",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "on-surface-variant": "#41493e",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#ecefe6",
+                        "primary-fixed": "#acf4a4",
+                        "inverse-primary": "#91d78a",
+                        "on-surface": "#191d17",
+                        "background": "#f7fbf1",
+                        "on-primary-container": "#90d689",
+                        "on-background": "#191d17",
+                        "surface-container-highest": "#e0e4db",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "inverse-on-surface": "#eff2e9",
+                        "on-tertiary-fixed": "#3e001d",
+                        "tertiary-fixed": "#ffd9e2",
+                        "secondary": "#006e1c",
+                        "on-tertiary-container": "#ffaec6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7fbf1",
+                        "surface-variant": "#e0e4db",
+                        "surface-container-low": "#f2f5ec",
+                        "secondary-container": "#98f994",
+                        "on-secondary-fixed": "#002204",
+                        "surface-dim": "#d8dbd2",
+                        "on-secondary-container": "#0c7521",
+                        "surface-container-high": "#e6e9e0",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "primary": "#00450d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#002203",
+                        "tertiary": "#6b1d3d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "surface-tint": "#2a6b2c",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#f7fbf1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-h2": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-h1": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "display-result": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 0.3s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #1b5e20;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- Header -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="text-headline-h2 font-headline-h2 font-bold text-on-primary dark:text-on-primary-container">FinCalc Pro</div>
+<nav class="hidden md:flex gap-8">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary transition-opacity" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined">dark_mode</button>
+<button class="md:hidden material-symbols-outlined">menu</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- H1 Section -->
+<section class="mb-stack-lg text-center md:text-left">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 text-primary mb-2">Free Credit Card Payoff Calculator</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Take control of your debt. Plan your path to financial freedom by calculating exactly how long it will take to reach a zero balance.</p>
+</section>
+<!-- Ad Slot 1 -->
+<div class="w-full h-24 bg-surface-container border-2 border-dashed border-outline-variant flex items-center justify-center mb-stack-lg rounded-lg">
+<span class="text-label-sm text-outline">Advertisement - Secure Financial Services</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Calculator Inputs Section -->
+<div class="lg:col-span-5 flex flex-col gap-stack-md">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-surface-variant">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Your Card Details</h2>
+<div class="space-y-6">
+<!-- Current Balance -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Current Balance ($)</label>
+<input class="w-full p-3 rounded-lg border border-outline focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" id="balanceInput" type="number" value="5000"/>
+<input class="w-full mt-4 accent-primary" id="balanceSlider" max="50000" min="100" step="100" type="range" value="5000"/>
+</div>
+<!-- Interest Rate -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Annual Interest Rate (APR) (%)</label>
+<input class="w-full p-3 rounded-lg border border-outline focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" id="aprInput" step="0.1" type="number" value="18.9"/>
+<input class="w-full mt-4 accent-primary" id="aprSlider" max="40" min="0" step="0.1" type="range" value="18.9"/>
+</div>
+<!-- Monthly Payment -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Monthly Payment ($)</label>
+<input class="w-full p-3 rounded-lg border border-outline focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" id="paymentInput" type="number" value="250"/>
+<input class="w-full mt-4 accent-primary" id="paymentSlider" max="2500" min="50" step="10" type="range" value="250"/>
+</div>
+</div>
+</div>
+<!-- Warning Callout -->
+<div class="bg-error-container p-4 rounded-xl border-l-4 border-error flex gap-4 items-start">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-label-sm text-on-error-container font-bold">Minimum Payment Trap</p>
+<p class="text-label-sm text-on-error-container">Paying only the minimum can extend your debt by decades and cost thousands in interest. Increase your monthly payment even by $20 to save significantly.</p>
+</div>
+</div>
+</div>
+<!-- Results & Visualization -->
+<div class="lg:col-span-7 flex flex-col gap-stack-md">
+<div class="bg-primary-container text-on-primary-container p-8 rounded-xl shadow-lg relative overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10 text-center">
+<div class="flex flex-col items-center">
+<span class="text-label-sm text-on-primary-container/80 uppercase tracking-wider mb-1">Time to Pay Off</span>
+<span class="font-display-result text-display-result text-secondary-fixed" id="resultMonths">24</span>
+<span class="text-label-sm">Months</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-label-sm text-on-primary-container/80 uppercase tracking-wider mb-1">Total Interest</span>
+<span class="font-display-result text-display-result text-on-primary" id="resultInterest">$1,042</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-label-sm text-on-primary-container/80 uppercase tracking-wider mb-1">Total Amount</span>
+<span class="font-display-result text-display-result text-on-primary" id="resultTotal">$6,042</span>
+</div>
+</div>
+</div>
+<!-- Chart Placeholder UI -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-surface-variant flex flex-col h-[350px]">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant mb-6 uppercase">Balance Reduction Over Time</h3>
+<div class="flex-grow flex items-end justify-between gap-1 md:gap-2 px-2 pb-2" id="chartContainer">
+<!-- Bars dynamically injected by JS -->
+</div>
+<div class="flex justify-between pt-4 border-t border-surface-variant text-[10px] text-outline uppercase tracking-tighter">
+<span>Today</span>
+<span>Midpoint</span>
+<span>Debt Free</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ad Slot 2 -->
+<div class="w-full h-32 bg-surface-container border-2 border-dashed border-outline-variant flex items-center justify-center my-stack-lg rounded-lg">
+<span class="text-label-sm text-outline">Advertisement - Compare Balance Transfer Cards</span>
+</div>
+<!-- Amortization Table -->
+<section class="mt-stack-lg">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Month-by-Month Payoff Schedule</h2>
+<div class="overflow-x-auto rounded-xl border border-surface-variant">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<tr>
+<th class="p-4">Month</th>
+<th class="p-4">Starting Balance</th>
+<th class="p-4">Interest Paid</th>
+<th class="p-4">Principal Paid</th>
+<th class="p-4">Remaining Balance</th>
+</tr>
+</thead>
+<tbody class="text-body-md divide-y divide-surface-variant" id="scheduleBody">
+<!-- Rows dynamically injected -->
+</tbody>
+</table>
+</div>
+</section>
+<!-- How to Use -->
+<section class="mt-stack-lg grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center mb-4 font-bold">1</div>
+<h3 class="font-label-sm font-bold mb-2">Enter Debt Total</h3>
+<p class="text-label-sm text-on-surface-variant">Find your current statement balance and input the total figure including any cents.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center mb-4 font-bold">2</div>
+<h3 class="font-label-sm font-bold mb-2">Check Your APR</h3>
+<p class="text-label-sm text-on-surface-variant">Look for your Annual Percentage Rate on your statement. This determines how much interest accumulates monthly.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center mb-4 font-bold">3</div>
+<h3 class="font-label-sm font-bold mb-2">Adjust Payment</h3>
+<p class="text-label-sm text-on-surface-variant">See how paying more than the minimum drastically reduces the time and total cost of your debt.</p>
+</div>
+</section>
+<!-- About Section -->
+<section class="mt-stack-lg flex flex-col md:flex-row gap-gutter">
+<div class="md:w-2/3">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">About the Credit Card Payoff Strategy</h2>
+<div class="space-y-4 text-on-surface-variant leading-relaxed">
+<p>Credit card debt is one of the most significant hurdles to personal financial growth. Unlike fixed-term loans, credit cards allow for revolving debt, meaning you can continue to borrow as you pay back. However, the high interest rates associated with these accounts—often exceeding 20% APR—mean that if you only pay the minimum required amount, you might find yourself in debt for decades.</p>
+<p>FinCalc Pro’s calculator is designed to provide complete transparency. By visualizing the "Total Interest Paid," users can see exactly how much of their hard-earned money is going to the bank instead of their savings. Our tool uses the standard daily balance method for interest calculation, ensuring high accuracy for your planning needs.</p>
+<p>To accelerate your payoff, consider the "Debt Avalanche" or "Debt Snowball" methods. The Avalanche method focuses on paying off the highest interest rate cards first, saving you the most money in the long run. The Snowball method prioritizes the smallest balances first to build psychological momentum. Regardless of your chosen path, staying consistent with your monthly payments is the most critical factor in achieving debt-free status.</p>
+<p>It’s also worth exploring debt consolidation or 0% APR balance transfer cards if your credit score allows. These strategies can freeze interest growth for a period of 12-21 months, allowing every dollar you pay to go directly toward your principal balance.</p>
+</div>
+</div>
+<div class="md:w-1/3">
+<img class="w-full h-auto rounded-xl shadow-md object-cover" data-alt="A clean, professional workspace with a sleek laptop showing a credit card payoff strategy chart. The scene is illuminated by natural light from a nearby window, creating a hopeful and productive atmosphere. Beside the laptop is a neatly organized notebook with a pen, and a small green plant. The color palette is composed of soft whites, deep greens, and wood tones, reflecting a sense of financial control and stability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDz4pN8lKGofixHHhj8eGxWedWECTBlBru7kbz78anPtvufs3vOklYPyx-zcpU_0qC4f0zjOc1jH2J_NxjAThlIzhZaaWaVcEMzSys6F4Od-Y0ZmEnhnL0JOxtzU9o3fiB9-prPqcSPivthCpo0IBzpFsMVuuc7AeVUFVpxRpxnIH1OYUlYN7WlZ863wvfSpMcKKYq59k1_tmWzU9wW-xSVhB5i4Qt3mJRKEBuDhFELBkg3e7kzBSAD_gin18jl32S9XytHYiKcYU"/>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="mt-stack-lg bg-surface-container-lowest p-8 rounded-xl border border-surface-variant">
+<h2 class="font-headline-h2 text-headline-h2 text-primary mb-stack-md">Frequently Asked Questions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-6">
+<div>
+<h4 class="font-label-sm font-bold text-on-surface mb-2">How is the minimum payment calculated?</h4>
+<p class="text-label-sm text-on-surface-variant">Usually, it is the greater of a fixed dollar amount (like $25) or 1-3% of your outstanding balance plus monthly interest.</p>
+</div>
+<div>
+<h4 class="font-label-sm font-bold text-on-surface mb-2">What happens if I miss a payment?</h4>
+<p class="text-label-sm text-on-surface-variant">Missed payments result in late fees, potential "penalty APRs" which are much higher, and damage to your credit score.</p>
+</div>
+<div>
+<h4 class="font-label-sm font-bold text-on-surface mb-2">Can I pay more than once a month?</h4>
+<p class="text-label-sm text-on-surface-variant">Yes! Multiple payments per month can reduce your average daily balance, slightly lowering the interest charged.</p>
+</div>
+<div>
+<h4 class="font-label-sm font-bold text-on-surface mb-2">Is interest charged on all purchases?</h4>
+<p class="text-label-sm text-on-surface-variant">Most cards offer a grace period if you pay in full every month. If you carry a balance, interest usually starts immediately on new purchases.</p>
+</div>
+<div>
+<h4 class="font-label-sm font-bold text-on-surface mb-2">Should I close my account after payoff?</h4>
+<p class="text-label-sm text-on-surface-variant">Closing an old account can shorten your credit history and increase your utilization ratio. Keeping it open but unused may be better for your score.</p>
+</div>
+<div>
+<h4 class="font-label-sm font-bold text-on-surface mb-2">How does APR relate to daily interest?</h4>
+<p class="text-label-sm text-on-surface-variant">Divide your APR by 365 to find your daily periodic rate. This is then multiplied by your daily balance to determine interest.</p>
+</div>
+</div>
+</section>
+<!-- Related Tools -->
+<section class="mt-stack-lg border-t border-surface-variant pt-stack-lg">
+<h3 class="font-label-sm text-label-sm text-outline uppercase mb-6">Related Calculation Tools</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<a class="p-4 bg-surface-container-low rounded-lg hover:bg-secondary-container transition-colors flex flex-col items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+<span class="text-label-sm font-bold">Debt Payoff</span>
+</a>
+<a class="p-4 bg-surface-container-low rounded-lg hover:bg-secondary-container transition-colors flex flex-col items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary">person</span>
+<span class="text-label-sm font-bold">Personal Loan</span>
+</a>
+<a class="p-4 bg-surface-container-low rounded-lg hover:bg-secondary-container transition-colors flex flex-col items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary">savings</span>
+<span class="text-label-sm font-bold">Savings Calc</span>
+</a>
+<a class="p-4 bg-surface-container-low rounded-lg hover:bg-secondary-container transition-colors flex flex-col items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary">percent</span>
+<span class="text-label-sm font-bold">Interest Rate</span>
+</a>
+</div>
+</section>
+<!-- Ad Slot 3 -->
+<div class="w-full h-24 bg-surface-container border-2 border-dashed border-outline-variant flex items-center justify-center mt-stack-lg rounded-lg">
+<span class="text-label-sm text-outline">Advertisement - Debt Relief Counseling</span>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center mt-stack-lg">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<nav class="flex flex-wrap justify-center gap-gutter">
+<a class="text-label-sm text-on-primary/90 hover:underline" href="#">Privacy Policy</a>
+<a class="text-label-sm text-on-primary/90 hover:underline" href="#">About</a>
+<a class="text-label-sm text-on-primary/90 hover:underline" href="#">Contact</a>
+<a class="text-label-sm text-on-primary/90 hover:underline" href="#">Sitemap</a>
+</nav>
+<p class="text-body-md font-body-md">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        const balanceIn = document.getElementById('balanceInput');
+        const balanceSl = document.getElementById('balanceSlider');
+        const aprIn = document.getElementById('aprInput');
+        const aprSl = document.getElementById('aprSlider');
+        const paymentIn = document.getElementById('paymentInput');
+        const paymentSl = document.getElementById('paymentSlider');
+
+        const resultMonths = document.getElementById('resultMonths');
+        const resultInterest = document.getElementById('resultInterest');
+        const resultTotal = document.getElementById('resultTotal');
+        const scheduleBody = document.getElementById('scheduleBody');
+        const chartContainer = document.getElementById('chartContainer');
+
+        function sync(e) {
+            if(e.target.id.includes('Input')) {
+                document.getElementById(e.target.id.replace('Input', 'Slider')).value = e.target.value;
+            } else {
+                document.getElementById(e.target.id.replace('Slider', 'Input')).value = e.target.value;
+            }
+            calculate();
+        }
+
+        [balanceIn, balanceSl, aprIn, aprSl, paymentIn, paymentSl].forEach(el => el.addEventListener('input', sync));
+
+        function calculate() {
+            let balance = parseFloat(balanceIn.value) || 0;
+            const apr = (parseFloat(aprIn.value) || 0) / 100;
+            const monthlyPayment = parseFloat(paymentIn.value) || 0;
+            const monthlyRate = apr / 12;
+
+            let totalInterest = 0;
+            let months = 0;
+            let schedule = [];
+            let balancesForChart = [];
+
+            const maxMonths = 600; // Cap at 50 years to prevent infinite loop
+            
+            // Check if monthly payment covers interest
+            if (balance > 0 && monthlyPayment <= (balance * monthlyRate)) {
+                resultMonths.textContent = "∞";
+                resultInterest.textContent = "N/A";
+                resultTotal.textContent = "Too Low!";
+                scheduleBody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-error font-bold">Monthly payment must be greater than monthly interest. Your debt will grow otherwise.</td></tr>';
+                chartContainer.innerHTML = '';
+                return;
+            }
+
+            while (balance > 0 && months < maxMonths) {
+                const interest = balance * monthlyRate;
+                const principal = Math.min(balance, monthlyPayment - interest);
+                const startingBalance = balance;
+                
+                totalInterest += interest;
+                balance -= principal;
+                months++;
+
+                if(months <= 24 || months % Math.ceil(months/12) === 0 || balance <= 0) {
+                   schedule.push({
+                        month: months,
+                        starting: startingBalance,
+                        interest: interest,
+                        principal: principal,
+                        remaining: balance
+                    });
+                }
+                balancesForChart.push(startingBalance);
+            }
+
+            // UI Updates
+            resultMonths.textContent = months >= maxMonths ? "50+" : months;
+            resultInterest.textContent = "$" + Math.round(totalInterest).toLocaleString();
+            resultTotal.textContent = "$" + Math.round(parseFloat(balanceIn.value) + totalInterest).toLocaleString();
+
+            // Render Schedule
+            scheduleBody.innerHTML = schedule.map(row => `
+                <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="p-4">${row.month}</td>
+                    <td class="p-4">$${Math.round(row.starting).toLocaleString()}</td>
+                    <td class="p-4">$${Math.round(row.interest).toLocaleString()}</td>
+                    <td class="p-4">$${Math.round(row.principal).toLocaleString()}</td>
+                    <td class="p-4 font-bold">$${Math.round(row.remaining).toLocaleString()}</td>
+                </tr>
+            `).join('');
+
+            // Simple Chart Implementation
+            chartContainer.innerHTML = '';
+            const chartData = balancesForChart.filter((_, i) => i % Math.max(1, Math.floor(balancesForChart.length / 20)) === 0);
+            const maxVal = Math.max(...chartData);
+            
+            chartData.forEach(val => {
+                const height = (val / maxVal) * 100;
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar bg-secondary-container w-full rounded-t-sm';
+                bar.style.height = `${height}%`;
+                chartContainer.appendChild(bar);
+            });
+        }
+
+        // Initialize
+        calculate();
+    </script>
+</body></html>

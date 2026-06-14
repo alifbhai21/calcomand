@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal Loan Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#1b5e20",
+                        "secondary-fixed": "#98f994",
+                        "outline-variant": "#c0c9bb",
+                        "outline": "#717a6d",
+                        "inverse-surface": "#2d322c",
+                        "tertiary-container": "#883454",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "on-surface-variant": "#41493e",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#ecefe6",
+                        "primary-fixed": "#acf4a4",
+                        "inverse-primary": "#91d78a",
+                        "on-surface": "#191d17",
+                        "background": "#f7fbf1",
+                        "on-primary-container": "#90d689",
+                        "on-background": "#191d17",
+                        "surface-container-highest": "#e0e4db",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "inverse-on-surface": "#eff2e9",
+                        "on-tertiary-fixed": "#3e001d",
+                        "tertiary-fixed": "#ffd9e2",
+                        "secondary": "#006e1c",
+                        "on-tertiary-container": "#ffaec6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7fbf1",
+                        "surface-variant": "#e0e4db",
+                        "surface-container-low": "#f2f5ec",
+                        "secondary-container": "#98f994",
+                        "on-secondary-fixed": "#002204",
+                        "surface-dim": "#d8dbd2",
+                        "on-secondary-container": "#0c7521",
+                        "surface-container-high": "#e6e9e0",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "primary": "#00450d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#002203",
+                        "tertiary": "#6b1d3d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "surface-tint": "#2a6b2c",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#f7fbf1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-h2": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-h1": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "display-result": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #1b5e20;
+            cursor: pointer;
+            box-shadow: 0 0 2px rgba(0,0,0,0.5);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="text-headline-h2 font-headline-h2 font-bold text-on-primary dark:text-on-primary-container">FinCalc Pro</div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Contact</a>
+</div>
+<button class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity" data-icon="dark_mode">dark_mode</button>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg space-y-stack-lg">
+<!-- Header Section -->
+<header class="text-center space-y-stack-sm">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 text-primary">Free Personal Loan Calculator</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Calculate your monthly payments, interest rates, and overall loan costs with our institutional-grade financial modeling tool.</p>
+</header>
+<!-- Ad Slot 1 -->
+<div class="w-full h-32 bg-surface-container border-2 border-dashed border-outline-variant flex items-center justify-center rounded-xl overflow-hidden">
+<span class="text-label-sm font-label-sm text-outline">Institutional Partner Advertisement</span>
+</div>
+<!-- Calculator & Results Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left: Inputs -->
+<section class="lg:col-span-5 bg-surface-container-lowest p-stack-lg rounded-xl shadow-md border border-surface-variant space-y-gutter">
+<h3 class="font-headline-h2 text-headline-h2 text-secondary">Loan Parameters</h3>
+<div class="space-y-stack-md">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="loanAmount">Loan Amount ($)</label>
+<input class="w-32 bg-surface-container-low border-none rounded-lg font-bold text-right focus:ring-2 focus:ring-primary transition-all" id="loanAmountInput" type="number" value="15000"/>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" id="loanAmount" max="100000" min="1000" step="500" type="range" value="15000"/>
+</div>
+<div class="space-y-stack-md">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="apr">Annual Percentage Rate (APR %)</label>
+<input class="w-24 bg-surface-container-low border-none rounded-lg font-bold text-right focus:ring-2 focus:ring-primary" id="aprInput" step="0.1" type="number" value="8.5"/>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" id="apr" max="36" min="1" step="0.1" type="range" value="8.5"/>
+</div>
+<div class="space-y-stack-md">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="loanTerm">Loan Term (Months)</label>
+<input class="w-24 bg-surface-container-low border-none rounded-lg font-bold text-right focus:ring-2 focus:ring-primary" id="loanTermInput" type="number" value="60"/>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" id="loanTerm" max="120" min="12" step="6" type="range" value="60"/>
+</div>
+<div class="space-y-stack-md">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="originationFee">Origination Fee ($)</label>
+<input class="w-32 bg-surface-container-low border-none rounded-lg font-bold text-right focus:ring-2 focus:ring-primary" id="originationFeeInput" type="number" value="300"/>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" id="originationFee" max="5000" min="0" step="50" type="range" value="300"/>
+</div>
+<button class="w-full py-3 border border-secondary text-secondary font-bold rounded-lg hover:bg-secondary-container transition-colors uppercase tracking-wider text-xs" id="resetBtn">Reset All Values</button>
+</section>
+<!-- Right: Results & Chart -->
+<section class="lg:col-span-7 space-y-gutter">
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="bg-primary-container p-6 rounded-xl text-on-primary-container shadow-lg flex flex-col items-center text-center">
+<span class="text-label-sm font-label-sm opacity-80 mb-1">Monthly Payment</span>
+<div class="font-display-result text-display-result text-white" id="monthlyResult">$307.75</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col items-center text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant mb-1">True Loan Cost</span>
+<div class="font-headline-h2 text-headline-h2 text-secondary" id="trueCostResult">$18,765.23</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col items-center text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Fees &amp; Int.</span>
+<div class="font-headline-h2 text-headline-h2 text-error" id="totalInterestResult">$3,765.23</div>
+</div>
+</div>
+<!-- Visual Chart Representation -->
+<div class="bg-surface-container-lowest p-gutter rounded-xl shadow-md border border-surface-variant h-[340px] flex flex-col items-center justify-center">
+<div class="relative w-48 h-48 rounded-full border-[12px] border-surface-container-highest flex items-center justify-center overflow-hidden" id="chartContainer">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" id="principalStroke" r="16" stroke="#1b5e20" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" id="interestStroke" r="16" stroke="#ba1a1a" stroke-dasharray="100 100" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" id="feeStroke" r="16" stroke="#0c7521" stroke-dasharray="10 100" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="text-[10px] text-outline font-bold">COST RATIO</span>
+<span class="text-xs font-bold" id="ratioText">80% Principal</span>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-3 gap-8 w-full">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary-container rounded-full"></span>
+<span class="text-xs font-label-sm">Principal</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-error rounded-full"></span>
+<span class="text-xs font-label-sm">Interest</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-on-secondary-container rounded-full"></span>
+<span class="text-xs font-label-sm">Fees</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Ad Slot 2 -->
+<div class="w-full overflow-hidden rounded-xl h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist workspace with a sleek laptop and a high-end leather notebook, suggesting a professional financial environment. The lighting is bright and airy with soft focus, maintaining a corporate and modern aesthetic in line with the light-mode theme. Cool green and warm wood accents provide a sense of stability and precision for the personal loan context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZBNN09omXjl4afGSgvOvAO4QMhqPfh117id_73RsnZUuHvSq7AURnp4zKHKDexKlNtnY4Uq3vOxFa45rxWj4pSvVOr25URqpB5cPYmMi7cMMj9tIMZxb0WG6v3jPNbP3doYBd_avieCGSWlYTv_iiGvLFLfUD6S0ZSOgFVx-lXcLBV3X8dZcBpysK4WlgXXVaaCMwPeLGnKeX8SGsIlJpgWninPwe_NhcI1e_9hb0GqP598VHmglN7wJAjr3H2xtN9EBX_put5MI"/>
+<div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white text-center p-gutter">
+<h4 class="font-headline-h2 text-headline-h2 mb-2">Check Your Real Rate in 2 Minutes</h4>
+<p class="font-body-md text-body-md mb-4">Prequalify with our lending partners without affecting your credit score.</p>
+<button class="bg-secondary text-white px-8 py-2 rounded-lg font-bold hover:bg-on-secondary-container transition-all">Get Started</button>
+</div>
+</div>
+<!-- Amortization Table Section -->
+<section class="space-y-gutter">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-h2 text-headline-h2 text-secondary">Amortization Schedule</h3>
+<button class="flex items-center gap-2 text-primary font-bold text-sm hover:underline">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span> Download PDF
+                </button>
+</div>
+<div class="overflow-x-auto rounded-xl border border-surface-variant bg-surface-container-lowest">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant font-label-sm">
+<tr>
+<th class="p-4 border-b border-surface-variant">Month</th>
+<th class="p-4 border-b border-surface-variant">Payment</th>
+<th class="p-4 border-b border-surface-variant">Principal</th>
+<th class="p-4 border-b border-surface-variant">Interest</th>
+<th class="p-4 border-b border-surface-variant">Balance</th>
+</tr>
+</thead>
+<tbody class="font-body-md" id="amortizationBody">
+<!-- JS injected rows -->
+</tbody>
+</table>
+</div>
+</section>
+<!-- Educational Content Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 space-y-stack-lg">
+<section class="space-y-stack-md">
+<h2 class="font-headline-h2 text-headline-h2 text-primary">How to Use This Calculator</h2>
+<div class="space-y-stack-sm">
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-lg">
+<span class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full font-bold">1</span>
+<p class="font-body-md">Enter the total amount you intend to borrow and the annual interest rate (APR) quoted by your bank or lender.</p>
+</div>
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-lg">
+<span class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full font-bold">2</span>
+<p class="font-body-md">Include any origination fees—these are usually deducted from your loan payout but count toward your total debt.</p>
+</div>
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-lg">
+<span class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full font-bold">3</span>
+<p class="font-body-md">Adjust the loan term to see how your monthly payment changes vs. the total interest paid over time.</p>
+</div>
+</div>
+</section>
+<article class="prose prose-green max-w-none space-y-stack-md">
+<h2 class="font-headline-h2 text-headline-h2 text-primary">About Personal Loans &amp; Calculations</h2>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        A personal loan is a form of installment debt that allows you to borrow a lump sum of money and pay it back over a fixed period, typically two to seven years. Unlike credit cards, personal loans have a defined end date, making them a popular choice for debt consolidation, home improvements, or major life events. The mathematical model used in this tool utilizes the standard amortization formula to determine the fixed payment required to bring the balance to zero by the end of the term.
+                    </p>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        Understanding the "True Cost" is vital. While a monthly payment might seem affordable, high origination fees and extended terms can significantly inflate the total amount paid. Our calculator highlights the 'Total Interest + Fees' to ensure transparency. The Annual Percentage Rate (APR) differs from the interest rate because it includes these additional fees, giving you a more accurate representation of the yearly cost of borrowing.
+                    </p>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        By visualizing the principal-to-interest ratio, users can see that early payments on an installment loan primarily go toward interest. As the balance decreases, a larger portion of each payment is applied to the principal. This is why making extra payments early in the loan term can have a dramatic impact on reducing the total interest paid. FinCalc Pro remains committed to providing the technical clarity required for these critical life decisions.
+                    </p>
+</article>
+</div>
+<aside class="space-y-gutter">
+<div class="bg-surface-container p-gutter rounded-xl">
+<h3 class="font-label-sm font-bold text-primary uppercase mb-stack-md">Related Tools</h3>
+<ul class="space-y-stack-sm">
+<li><a class="flex items-center gap-2 text-body-md hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm" data-icon="directions_car">directions_car</span> Auto Loan Calc</a></li>
+<li><a class="flex items-center gap-2 text-body-md hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm" data-icon="credit_card">credit_card</span> CC Payoff Tool</a></li>
+<li><a class="flex items-center gap-2 text-body-md hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm" data-icon="account_balance">account_balance</span> Debt Consolidation</a></li>
+<li><a class="flex items-center gap-2 text-body-md hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm" data-icon="calculate">calculate</span> Loan EMI Calc</a></li>
+</ul>
+</div>
+<!-- Ad Slot 3 -->
+<div class="bg-surface-container-highest border border-outline-variant p-gutter rounded-xl text-center space-y-stack-sm">
+<p class="text-xs text-outline">ADVERTISEMENT</p>
+<p class="font-label-sm font-bold">Need a higher credit score?</p>
+<p class="text-xs text-on-surface-variant">Unlock better loan rates by improving your score today.</p>
+<button class="w-full py-2 bg-primary text-white rounded font-bold text-xs">Learn More</button>
+</div>
+</aside>
+</div>
+<!-- FAQ Section -->
+<section class="space-y-stack-lg border-t border-surface-variant pt-stack-lg">
+<h2 class="font-headline-h2 text-headline-h2 text-primary text-center">Frequently Asked Questions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="p-4 bg-surface-container-low rounded-xl">
+<h4 class="font-bold mb-2">What is an origination fee?</h4>
+<p class="text-sm text-on-surface-variant">An origination fee is a one-time charge from the lender for processing your loan application. It is typically a percentage of the loan amount.</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<h4 class="font-bold mb-2">How is the monthly payment calculated?</h4>
+<p class="text-sm text-on-surface-variant">We use the standard amortization formula: M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1 ], where P is the principal, i is the monthly interest rate, and n is the number of months.</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<h4 class="font-bold mb-2">Does my credit score affect my APR?</h4>
+<p class="text-sm text-on-surface-variant">Yes, borrowers with higher credit scores typically qualify for lower interest rates, as they are viewed as lower risk by financial institutions.</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<h4 class="font-bold mb-2">Can I pay off my loan early?</h4>
+<p class="text-sm text-on-surface-variant">Most modern personal loans do not have prepayment penalties, but you should always check your specific loan agreement before making extra payments.</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<h4 class="font-bold mb-2">What's the difference between fixed and variable rates?</h4>
+<p class="text-sm text-on-surface-variant">Fixed rates stay the same throughout the life of the loan. Variable rates can change based on market indices, potentially increasing your monthly payment.</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<h4 class="font-bold mb-2">Will this calculator store my data?</h4>
+<p class="text-sm text-on-surface-variant">No, all calculations are performed locally in your browser. We do not save or transmit your personal financial data to any servers.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-stack-md">
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-all" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-all" href="#">Contact</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-all" href="#">Sitemap</a>
+</div>
+<div class="font-body-md text-body-md opacity-70">© 2024 FinCalc Pro. All rights reserved.</div>
+</footer>
+<script>
+        // Sync Logic
+        const inputs = [
+            { range: 'loanAmount', input: 'loanAmountInput' },
+            { range: 'apr', input: 'aprInput' },
+            { range: 'loanTerm', input: 'loanTermInput' },
+            { range: 'originationFee', input: 'originationFeeInput' }
+        ];
+
+        inputs.forEach(pair => {
+            const rangeEl = document.getElementById(pair.range);
+            const inputEl = document.getElementById(pair.input);
+
+            rangeEl.addEventListener('input', () => {
+                inputEl.value = rangeEl.value;
+                calculateLoan();
+            });
+
+            inputEl.addEventListener('input', () => {
+                rangeEl.value = inputEl.value;
+                calculateLoan();
+            });
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            document.getElementById('loanAmount').value = 15000;
+            document.getElementById('loanAmountInput').value = 15000;
+            document.getElementById('apr').value = 8.5;
+            document.getElementById('aprInput').value = 8.5;
+            document.getElementById('loanTerm').value = 60;
+            document.getElementById('loanTermInput').value = 60;
+            document.getElementById('originationFee').value = 300;
+            document.getElementById('originationFeeInput').value = 300;
+            calculateLoan();
+        });
+
+        function calculateLoan() {
+            const P = parseFloat(document.getElementById('loanAmount').value);
+            const annualRate = parseFloat(document.getElementById('apr').value) / 100;
+            const n = parseInt(document.getElementById('loanTerm').value);
+            const fee = parseFloat(document.getElementById('originationFee').value);
+
+            const r = annualRate / 12;
+            
+            // Monthly Payment Formula
+            let monthlyPayment = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            if (isNaN(monthlyPayment) || !isFinite(monthlyPayment)) monthlyPayment = P / n;
+
+            const totalRepayment = (monthlyPayment * n);
+            const totalInterest = totalRepayment - P;
+            const trueCost = totalRepayment + fee;
+            const totalFandI = totalInterest + fee;
+
+            // Update UI
+            document.getElementById('monthlyResult').innerText = `$${monthlyPayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('trueCostResult').innerText = `$${trueCost.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('totalInterestResult').innerText = `$${totalFandI.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+            // Update Chart
+            const principalRatio = (P / trueCost) * 100;
+            const interestRatio = (totalInterest / trueCost) * 100;
+            const feeRatio = (fee / trueCost) * 100;
+
+            const intStroke = document.getElementById('interestStroke');
+            const feeStroke = document.getElementById('feeStroke');
+            
+            intStroke.style.strokeDasharray = `${interestRatio + feeRatio} 100`;
+            feeStroke.style.strokeDasharray = `${feeRatio} 100`;
+            
+            document.getElementById('ratioText').innerText = `${Math.round(principalRatio)}% Principal`;
+
+            updateAmortization(P, r, n, monthlyPayment);
+        }
+
+        function updateAmortization(principal, rate, months, payment) {
+            const body = document.getElementById('amortizationBody');
+            body.innerHTML = '';
+            let balance = principal;
+
+            // Only show first 12 and last 5 if list is long to keep performance
+            for (let i = 1; i <= months; i++) {
+                const interest = balance * rate;
+                const principalPaid = payment - interest;
+                balance -= principalPaid;
+                
+                if (i <= 12 || i > months - 3) {
+                    const row = document.createElement('tr');
+                    row.className = i % 2 === 0 ? 'bg-surface-container-low' : '';
+                    row.innerHTML = `
+                        <td class="p-4 border-b border-surface-variant text-sm font-bold">Month ${i}</td>
+                        <td class="p-4 border-b border-surface-variant text-sm">$${payment.toFixed(2)}</td>
+                        <td class="p-4 border-b border-surface-variant text-sm">$${principalPaid.toFixed(2)}</td>
+                        <td class="p-4 border-b border-surface-variant text-sm">$${interest.toFixed(2)}</td>
+                        <td class="p-4 border-b border-surface-variant text-sm font-medium">$${Math.max(0, balance).toFixed(2)}</td>
+                    `;
+                    body.appendChild(row);
+                } else if (i === 13) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td colspan="5" class="p-4 text-center text-outline text-xs bg-surface-container-highest italic">... continuing calculation for months 14 to ${months - 3} ...</td>`;
+                    body.appendChild(row);
+                }
+            }
+        }
+
+        // Initial Calc
+        calculateLoan();
+    </script>
+</body></html>

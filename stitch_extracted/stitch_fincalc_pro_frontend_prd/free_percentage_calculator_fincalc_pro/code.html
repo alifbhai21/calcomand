@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free Percentage Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#0c7521",
+                        "surface-dim": "#d8dbd2",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#00450d",
+                        "surface-bright": "#f7fbf1",
+                        "on-primary-container": "#90d689",
+                        "on-background": "#191d17",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eff2e9",
+                        "tertiary-fixed": "#ffd9e2",
+                        "outline-variant": "#c0c9bb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f5ec",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "surface-tint": "#2a6b2c",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "on-primary-fixed": "#002203",
+                        "on-error-container": "#93000a",
+                        "outline": "#717a6d",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#1b5e20",
+                        "secondary-container": "#98f994",
+                        "surface-container-high": "#e6e9e0",
+                        "secondary": "#006e1c",
+                        "on-surface": "#191d17",
+                        "surface-container-highest": "#e0e4db",
+                        "surface": "#f7fbf1",
+                        "secondary-fixed": "#98f994",
+                        "on-tertiary-fixed": "#3e001d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-tertiary-container": "#ffaec6",
+                        "tertiary": "#6b1d3d",
+                        "background": "#f7fbf1",
+                        "inverse-surface": "#2d322c",
+                        "tertiary-container": "#883454",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "on-secondary-fixed": "#002204",
+                        "inverse-primary": "#91d78a",
+                        "surface-variant": "#e0e4db",
+                        "primary-fixed": "#acf4a4",
+                        "on-surface-variant": "#41493e",
+                        "surface-container": "#ecefe6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-result": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "headline-h2": ["Inter"],
+                        "headline-h1": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7fbf1; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .tab-active { @apply border-b-2 border-primary text-primary font-bold; }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-2">
+<span class="text-headline-h2 font-headline-h2 font-bold">FinCalc Pro</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary transition-opacity" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary transition-opacity" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-primary">dark_mode</button>
+<button class="md:hidden material-symbols-outlined text-on-primary">menu</button>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Hero Section -->
+<section class="text-center mb-stack-lg">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 mb-stack-sm">Free Percentage Calculator</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Quickly calculate percentages, percentage change, and relative values with professional accuracy.</p>
+</section>
+<!-- Top Ad Slot -->
+<div class="w-full h-24 bg-surface-container-high border border-outline-variant flex items-center justify-center mb-stack-lg rounded-lg overflow-hidden group">
+<span class="text-label-sm font-label-sm text-outline">Advertisement Space</span>
+</div>
+<!-- Calculator Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Calculator Card -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-md border border-outline-variant overflow-hidden">
+<!-- Mode Tabs -->
+<div class="flex border-b border-outline-variant">
+<button class="flex-1 py-4 font-label-sm text-label-sm border-b-2 border-primary text-primary font-bold transition-all" id="tab-basic" onclick="switchTab('basic')">What is X% of Y?</button>
+<button class="flex-1 py-4 font-label-sm text-label-sm border-b-2 border-transparent text-on-surface-variant hover:bg-surface-container-low transition-all" id="tab-reverse" onclick="switchTab('reverse')">X is what % of Y?</button>
+<button class="flex-1 py-4 font-label-sm text-label-sm border-b-2 border-transparent text-on-surface-variant hover:bg-surface-container-low transition-all" id="tab-change" onclick="switchTab('change')">% Change from X to Y</button>
+</div>
+<div class="p-8">
+<!-- Calculator Forms -->
+<div class="space-y-stack-md block" id="form-basic">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Percentage (X)</label>
+<div class="relative">
+<input class="w-full px-4 py-3 border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md font-body-md transition-all" id="basic-x" oninput="calcBasic()" placeholder="0" type="number"/>
+<span class="absolute right-4 top-3 text-outline">%</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Of Value (Y)</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md font-body-md transition-all" id="basic-y" oninput="calcBasic()" placeholder="0" type="number"/>
+</div>
+</div>
+</div>
+<div class="space-y-stack-md hidden" id="form-reverse">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Value (X)</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md font-body-md transition-all" id="reverse-x" oninput="calcReverse()" placeholder="0" type="number"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Is what % of (Y)</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md font-body-md transition-all" id="reverse-y" oninput="calcReverse()" placeholder="0" type="number"/>
+</div>
+</div>
+</div>
+<div class="space-y-stack-md hidden" id="form-change">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">From Value (X)</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md font-body-md transition-all" id="change-x" oninput="calcChange()" placeholder="0" type="number"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">To Value (Y)</label>
+<input class="w-full px-4 py-3 border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none text-body-md font-body-md transition-all" id="change-y" oninput="calcChange()" placeholder="0" type="number"/>
+</div>
+</div>
+</div>
+<!-- Result Panel -->
+<div class="mt-stack-lg bg-secondary-container/30 p-8 rounded-lg border border-secondary-container flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-on-secondary-container mb-2 uppercase tracking-wider">Result</span>
+<div class="font-display-result text-display-result text-primary" id="result-display">0.00</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-2" id="result-phrase">Enter values above to calculate</div>
+</div>
+<div class="mt-8 flex justify-end gap-4">
+<button class="px-6 py-2 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" onclick="resetCalculator()">Reset</button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-all" onclick="copyResult()">
+<span class="material-symbols-outlined text-[18px]">content_copy</span> Copy Result
+                        </button>
+</div>
+</div>
+</div>
+<!-- Ad Slot (Middle Sidebar/Inline) -->
+<div class="lg:col-span-4 space-y-gutter">
+<div class="w-full aspect-[4/5] bg-surface-container-high border border-outline-variant flex items-center justify-center rounded-lg overflow-hidden">
+<span class="text-label-sm font-label-sm text-outline">Vertical Advertisement</span>
+</div>
+<!-- Quick Info Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-md border border-outline-variant">
+<h3 class="font-headline-h2 text-headline-h2 mb-4">Pro Tips</h3>
+<ul class="space-y-3">
+<li class="flex gap-3 text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>Always double-check your "From" and "To" values for percentage change.</span>
+</li>
+<li class="flex gap-3 text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>For discounts, use the "What is X% of Y?" mode and subtract the result.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Content Section: About & How to Use -->
+<article class="mt-stack-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<div class="lg:col-span-8 space-y-stack-lg">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-md border border-outline-variant">
+<h2 class="font-headline-h2 text-headline-h2 mb-6">About the Percentage Calculator</h2>
+<div class="prose prose-slate max-w-none font-body-md text-body-md text-on-surface-variant space-y-4">
+<p>Welcome to the FinCalc Pro <strong>Percentage Calculator</strong>, the definitive tool for accurate and instant mathematical calculations. Whether you're a student working on homework, a financial professional analyzing market growth, or a shopper trying to determine a sales discount, percentages are an integral part of daily decision-making.</p>
+<p>A percentage represents a number as a fraction of 100. In the corporate world, understanding the nuances between a 5% margin increase and a 5% revenue increase is vital. Our tool simplifies these complex relationships into three easy-to-use modes: basic percentage discovery, relative percentage identification, and percentage change tracking.</p>
+<h3 class="text-on-surface font-bold text-lg mt-8">Why Use FinCalc Pro?</h3>
+<p>Financial clarity is our mission. Unlike generic calculators, FinCalc Pro provides a dedicated environment designed for precision. We use high-precision floating-point arithmetic to ensure that even the smallest increments are captured correctly. This is particularly important when calculating interest rates or tax implications where every decimal point counts.</p>
+<p>Percentage calculations are the foundation of many other financial tools, including VAT calculations, simple interest projections, and stock market yield analysis. By mastering this tool, you empower yourself with the ability to quickly interpret data trends and make informed financial commitments without the risk of manual error.</p>
+<h3 class="text-on-surface font-bold text-lg mt-8">The Mathematics Behind Percentages</h3>
+<p>The standard formula for a basic percentage is <em>(Percentage / 100) * Value</em>. While simple, the inverse calculations (finding the original value from a percentage) or calculating the percentage of a difference (growth rate) often lead to common mistakes. Our system automates these formulas, providing real-time feedback so you can see how changing one variable affects the final outcome immediately.</p>
+</div>
+</div>
+<!-- How to Use -->
+<div class="bg-primary text-on-primary p-8 rounded-xl shadow-lg">
+<h2 class="font-headline-h2 text-headline-h2 mb-6">How to Use This Tool</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="space-y-2">
+<div class="text-headline-h1 opacity-20">01</div>
+<p class="font-label-sm text-label-sm font-bold uppercase tracking-widest">Select Mode</p>
+<p class="text-body-md opacity-90">Choose the specific type of calculation from the top tabs.</p>
+</div>
+<div class="space-y-2">
+<div class="text-headline-h1 opacity-20">02</div>
+<p class="font-label-sm text-label-sm font-bold uppercase tracking-widest">Enter Values</p>
+<p class="text-body-md opacity-90">Input your numbers. The results will update instantly as you type.</p>
+</div>
+<div class="space-y-2">
+<div class="text-headline-h1 opacity-20">03</div>
+<p class="font-label-sm text-label-sm font-bold uppercase tracking-widest">Interpret</p>
+<p class="text-body-md opacity-90">Review the final result in the highlighted box and copy if needed.</p>
+</div>
+</div>
+</div>
+<!-- FAQ Section -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-md border border-outline-variant">
+<h2 class="font-headline-h2 text-headline-h2 mb-8">Frequently Asked Questions</h2>
+<div class="space-y-6">
+<div class="border-b border-outline-variant pb-6">
+<h4 class="font-label-sm text-label-sm font-bold text-primary mb-2">What is a percentage change?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Percentage change measures the relative difference between an old value and a new value, expressed as a percentage of the old value. It indicates growth or decline.</p>
+</div>
+<div class="border-b border-outline-variant pb-6">
+<h4 class="font-label-sm text-label-sm font-bold text-primary mb-2">How do I calculate a discount?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Use the first tab "What is X% of Y?". Enter the discount percentage (X) and the original price (Y). Subtract the result from the original price to find the sale price.</p>
+</div>
+<div class="border-b border-outline-variant pb-6">
+<h4 class="font-label-sm text-label-sm font-bold text-primary mb-2">Can percentages be over 100%?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Yes! A percentage over 100% simply means the value is larger than the original reference point. For example, 150% of 10 is 15.</p>
+</div>
+<div class="border-b border-outline-variant pb-6">
+<h4 class="font-label-sm text-label-sm font-bold text-primary mb-2">Is this calculator accurate for finance?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Our engine uses high-precision math, but always consult with a certified financial advisor for legal or tax-sensitive documentation.</p>
+</div>
+<div class="border-b border-outline-variant pb-6">
+<h4 class="font-label-sm text-label-sm font-bold text-primary mb-2">How do I find what percent one number is of another?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Use the "X is what % of Y?" tab. It divides X by Y and multiplies by 100 to give you the percentage.</p>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm font-bold text-primary mb-2">Why is the percentage change negative?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">A negative percentage change indicates a decrease from the original value. For example, going from $100 to $80 is a -20% change.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Rail / Ad / Related Tools -->
+<aside class="lg:col-span-4 space-y-gutter">
+<div class="w-full h-[250px] bg-surface-container-high border border-outline-variant flex items-center justify-center rounded-lg overflow-hidden">
+<span class="text-label-sm font-label-sm text-outline">Square Ad Slot</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-md border border-outline-variant">
+<h3 class="font-headline-h2 text-headline-h2 mb-6">Related Tools</h3>
+<div class="space-y-4">
+<a class="flex items-center justify-between p-4 bg-surface rounded-lg hover:bg-secondary-container/20 transition-all border border-transparent hover:border-secondary" href="#">
+<span class="font-label-sm text-label-sm">Discount Calculator</span>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface rounded-lg hover:bg-secondary-container/20 transition-all border border-transparent hover:border-secondary" href="#">
+<span class="font-label-sm text-label-sm">Sales Tax Calculator</span>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface rounded-lg hover:bg-secondary-container/20 transition-all border border-transparent hover:border-secondary" href="#">
+<span class="font-label-sm text-label-sm">Simple Interest Calculator</span>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface rounded-lg hover:bg-secondary-container/20 transition-all border border-transparent hover:border-secondary" href="#">
+<span class="font-label-sm text-label-sm">VAT Calculator</span>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Featured Image -->
+<div class="rounded-xl overflow-hidden shadow-lg border border-outline-variant relative group">
+<img alt="Financial Planning" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="A high-end professional desk setting featuring a modern mechanical keyboard, a sleek smartphone, and a financial report with clean data charts. The lighting is bright and natural, suggesting a productive corporate atmosphere. The overall aesthetic is clean, minimal, and emphasizes financial growth and calculation accuracy with deep greens and soft greys." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOGSruIcrt3FVRqROrX94dOs4dJxwkjUhAvmEPNQI5mwm3lWCS6Jpm6c-5ijPOmrHiUvY4qViImKJFCTPoAp7CAnQCAh6tr42fF23x0AR2-GgEicruz-V8MPg2hQ06I764aO5lPmX6B5LKV_F0WPvBcTFeIoIv82ALKfkzQJm4MeLOeVSgHSHK85qMkCPZ0SuUwUMh0IsdZcZfOJJi9aF5ljTZfguxT4KZmQbqdvp7sBOkfGsi-1s8hbZgRiWyWSmDbuS4IPdC24A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+<p class="text-white font-label-sm text-label-sm">Plan your finances with precision using our suite of professional tools.</p>
+</div>
+</div>
+</aside></article>
+<!-- Bottom Ad Slot -->
+<div class="w-full h-32 bg-surface-container-high border border-outline-variant flex items-center justify-center mt-stack-lg rounded-lg overflow-hidden">
+<span class="text-label-sm font-label-sm text-outline">Horizontal Footer Advertisement</span>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center mt-stack-lg">
+<div class="font-headline-h2 text-headline-h2 text-on-primary font-bold">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-sm text-label-sm text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Contact</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Sitemap</a>
+</div>
+<p class="font-body-md text-body-md text-on-primary/70 mt-4">© 2024 FinCalc Pro. All rights reserved. Professional tools for a digital world.</p>
+</footer>
+<script>
+        let currentMode = 'basic';
+
+        function switchTab(mode) {
+            currentMode = mode;
+            
+            // Hide all forms
+            document.getElementById('form-basic').classList.add('hidden');
+            document.getElementById('form-reverse').classList.add('hidden');
+            document.getElementById('form-change').classList.add('hidden');
+            
+            // Show current form
+            document.getElementById(`form-${mode}`).classList.remove('hidden');
+            
+            // Update Tab Styling
+            const tabs = ['basic', 'reverse', 'change'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if(t === mode) {
+                    btn.classList.add('border-primary', 'text-primary', 'font-bold');
+                    btn.classList.remove('border-transparent', 'text-on-surface-variant');
+                } else {
+                    btn.classList.remove('border-primary', 'text-primary', 'font-bold');
+                    btn.classList.add('border-transparent', 'text-on-surface-variant');
+                }
+            });
+
+            resetCalculator();
+        }
+
+        function calcBasic() {
+            const x = parseFloat(document.getElementById('basic-x').value);
+            const y = parseFloat(document.getElementById('basic-y').value);
+            if(!isNaN(x) && !isNaN(y)) {
+                const res = (x / 100) * y;
+                updateDisplay(res, `${x}% of ${y} is ${res.toFixed(2)}`);
+            }
+        }
+
+        function calcReverse() {
+            const x = parseFloat(document.getElementById('reverse-x').value);
+            const y = parseFloat(document.getElementById('reverse-y').value);
+            if(!isNaN(x) && !isNaN(y) && y !== 0) {
+                const res = (x / y) * 100;
+                updateDisplay(res.toFixed(2) + '%', `${x} is ${res.toFixed(2)}% of ${y}`);
+            }
+        }
+
+        function calcChange() {
+            const x = parseFloat(document.getElementById('change-x').value);
+            const y = parseFloat(document.getElementById('change-y').value);
+            if(!isNaN(x) && !isNaN(y) && x !== 0) {
+                const res = ((y - x) / x) * 100;
+                const type = res >= 0 ? 'Increase' : 'Decrease';
+                updateDisplay(res.toFixed(2) + '%', `A ${type} of ${Math.abs(res).toFixed(2)}% from ${x} to ${y}`);
+            }
+        }
+
+        function updateDisplay(val, phrase) {
+            document.getElementById('result-display').innerText = val;
+            document.getElementById('result-phrase').innerText = phrase;
+        }
+
+        function resetCalculator() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(i => i.value = '');
+            document.getElementById('result-display').innerText = '0.00';
+            document.getElementById('result-phrase').innerText = 'Enter values above to calculate';
+        }
+
+        function copyResult() {
+            const res = document.getElementById('result-display').innerText;
+            navigator.clipboard.writeText(res);
+            const btn = document.querySelector('button[onclick="copyResult()"]');
+            const original = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span> Copied!';
+            setTimeout(() => btn.innerHTML = original, 2000);
+        }
+    </script>
+</body></html>

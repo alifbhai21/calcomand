@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mongodb": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mongodb-mcp-server@latest",
+        "--connectionString",
+        "mongodb+srv://alifbhai2124_db_user:eZWjKFVZGKKpBOVc@cluster2.arkjebj.mongodb.net/",
+        "--readOnly"
+      ]
+    }
+  }
+}

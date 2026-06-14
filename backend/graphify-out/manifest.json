@@ -1,0 +1,194 @@
+{
+  "D:\\CalcCommand\\backend\\server.js": {
+    "mtime": 1780910144.1900165,
+    "hash": "7fe841501b387587f176d6889cb54b5a"
+  },
+  "D:\\CalcCommand\\backend\\config\\cors.js": {
+    "mtime": 1780805700.0,
+    "hash": "bd660a02b1c17cf412c5d6758dd1fd24"
+  },
+  "D:\\CalcCommand\\backend\\config\\db.js": {
+    "mtime": 1781079258.5088558,
+    "hash": "76c073cc725d130fec79063f7553fc10"
+  },
+  "D:\\CalcCommand\\backend\\config\\redis.js": {
+    "mtime": 1780910074.739754,
+    "hash": "8a22c0fc9d687f5bc7a4671ec023c328"
+  },
+  "D:\\CalcCommand\\backend\\cron\\scheduler.js": {
+    "mtime": 1780910125.983672,
+    "hash": "4f8293a2f689e696f2643b80c9b2899f"
+  },
+  "D:\\CalcCommand\\backend\\middleware\\auth.js": {
+    "mtime": 1780909986.1173394,
+    "hash": "bd2a745d318cd112cb3b44b8bcd53a49"
+  },
+  "D:\\CalcCommand\\backend\\middleware\\rateLimit.js": {
+    "mtime": 1781078980.3934114,
+    "hash": "29d06172a303eaa67706c089aa63b6fe"
+  },
+  "D:\\CalcCommand\\backend\\middleware\\validate.js": {
+    "mtime": 1780805700.0,
+    "hash": "b939d12f0c4ab6718f68dd0ca4122836"
+  },
+  "D:\\CalcCommand\\backend\\models\\Admin.js": {
+    "mtime": 1780909930.586523,
+    "hash": "690b5c6acf405b3ff1c2a46645eca151"
+  },
+  "D:\\CalcCommand\\backend\\models\\Analytics.js": {
+    "mtime": 1780805700.0,
+    "hash": "e14ceafc7b469535d0d5132ed4956ec4"
+  },
+  "D:\\CalcCommand\\backend\\models\\Calculation.js": {
+    "mtime": 1780805700.0,
+    "hash": "73812125d64744f2ed2e2568a6ccbbf2"
+  },
+  "D:\\CalcCommand\\backend\\models\\CalculationHistory.js": {
+    "mtime": 1780909947.2766142,
+    "hash": "547d1ab9c77cce883a8508b22c51ad0c"
+  },
+  "D:\\CalcCommand\\backend\\models\\Contact.js": {
+    "mtime": 1780805700.0,
+    "hash": "f4d517a68a4420de08af71f32aa788ad"
+  },
+  "D:\\CalcCommand\\backend\\models\\Favorite.js": {
+    "mtime": 1780909935.6076202,
+    "hash": "1d66031c92c19e54c56fa31466c30c82"
+  },
+  "D:\\CalcCommand\\backend\\models\\Lead.js": {
+    "mtime": 1780805700.0,
+    "hash": "b546c2b4197e5ab80214141481fd1049"
+  },
+  "D:\\CalcCommand\\backend\\models\\Notification.js": {
+    "mtime": 1780909969.2832558,
+    "hash": "d42abb4c6af97ad2650d6e989779bc05"
+  },
+  "D:\\CalcCommand\\backend\\models\\Payment.js": {
+    "mtime": 1780909975.3230753,
+    "hash": "1d24fc65b76f53ff25a2e9c78d18cffb"
+  },
+  "D:\\CalcCommand\\backend\\models\\SavedCalculation.js": {
+    "mtime": 1780909964.0031533,
+    "hash": "3bd7d1e81e7306e3bdf8bc263f3aa377"
+  },
+  "D:\\CalcCommand\\backend\\models\\Subscription.js": {
+    "mtime": 1780909942.0839193,
+    "hash": "649c8cabb08e993a565c693c4ebed9e3"
+  },
+  "D:\\CalcCommand\\backend\\models\\Tool.js": {
+    "mtime": 1780805700.0,
+    "hash": "f9ae9770705cddcca939fe33708fc5f1"
+  },
+  "D:\\CalcCommand\\backend\\models\\ToolStats.js": {
+    "mtime": 1780805700.0,
+    "hash": "d029b32a6fe78f64b4063e49778b0ba5"
+  },
+  "D:\\CalcCommand\\backend\\models\\User.js": {
+    "mtime": 1780909925.2080288,
+    "hash": "2441bca8146f1c84c1a5c4521e176049"
+  },
+  "D:\\CalcCommand\\backend\\routes\\admin.js": {
+    "mtime": 1780805700.0,
+    "hash": "9532ac0c96b060da6cae7352d43239d2"
+  },
+  "D:\\CalcCommand\\backend\\routes\\analytics.js": {
+    "mtime": 1781079294.0149696,
+    "hash": "ede80fd86e283a68bc1a29a85067fa09"
+  },
+  "D:\\CalcCommand\\backend\\routes\\auth.js": {
+    "mtime": 1781080099.7943065,
+    "hash": "2792a064ef9609668808d8756eaec39d"
+  },
+  "D:\\CalcCommand\\backend\\routes\\calculations.js": {
+    "mtime": 1781080105.9438918,
+    "hash": "275e792a467e4e9947b0298a42605a8f"
+  },
+  "D:\\CalcCommand\\backend\\routes\\contact.js": {
+    "mtime": 1780805700.0,
+    "hash": "b9b8570b640a0315bd0254629db16d78"
+  },
+  "D:\\CalcCommand\\backend\\routes\\email.js": {
+    "mtime": 1780910089.9718113,
+    "hash": "24429ff98bb1ee01cd1ab8c6b98df8b4"
+  },
+  "D:\\CalcCommand\\backend\\routes\\export.js": {
+    "mtime": 1780910098.993741,
+    "hash": "02ff7eda43b7355c4e13e5d204e9f4e8"
+  },
+  "D:\\CalcCommand\\backend\\routes\\favorites.js": {
+    "mtime": 1781080118.386024,
+    "hash": "55c5e0bf1162c06c8742065ca5710116"
+  },
+  "D:\\CalcCommand\\backend\\routes\\history.js": {
+    "mtime": 1780910031.161125,
+    "hash": "8420561f521df987a9e0617a9314d9eb"
+  },
+  "D:\\CalcCommand\\backend\\routes\\leads.js": {
+    "mtime": 1780805700.0,
+    "hash": "8746044799acf7d1a948f060c6d15d43"
+  },
+  "D:\\CalcCommand\\backend\\routes\\payment.js": {
+    "mtime": 1781080143.838668,
+    "hash": "e889e1fec1b15e603c0a39f9b9d23e5b"
+  },
+  "D:\\CalcCommand\\backend\\routes\\proxy.js": {
+    "mtime": 1780910082.3958545,
+    "hash": "26a1a4a35e4d51789d2bfcab63c01de0"
+  },
+  "D:\\CalcCommand\\backend\\routes\\search.js": {
+    "mtime": 1781005324.1900344,
+    "hash": "47b0a51fb845c85526a7234b9f498362"
+  },
+  "D:\\CalcCommand\\backend\\routes\\sitemap.js": {
+    "mtime": 1780805700.0,
+    "hash": "9e38868e1f4ce25f9a8148c6bdc8b891"
+  },
+  "D:\\CalcCommand\\backend\\routes\\subscription.js": {
+    "mtime": 1780910068.0886955,
+    "hash": "dc4bf15afad41ad3118f326082488bdd"
+  },
+  "D:\\CalcCommand\\backend\\routes\\tools.js": {
+    "mtime": 1781079286.0296967,
+    "hash": "faffb64abddf596659a85931dcb08b92"
+  },
+  "D:\\CalcCommand\\backend\\routes\\user.js": {
+    "mtime": 1780910025.1620183,
+    "hash": "c7d807b03ec80e625f9a08dc613c6986"
+  },
+  "D:\\CalcCommand\\backend\\scratch\\postmanRunner.js": {
+    "mtime": 1781079375.7519126,
+    "hash": "f3a3d8c5a75338021cf14f06d7ae4e04"
+  },
+  "D:\\CalcCommand\\backend\\scratch\\testEdgeCases.js": {
+    "mtime": 1781080027.9302037,
+    "hash": "98af4a90f63a705126c08f5393f52839"
+  },
+  "D:\\CalcCommand\\backend\\scripts\\generateSitemap.js": {
+    "mtime": 1780805700.0,
+    "hash": "8956c5ae70a71d3bd7513b7cea1829c3"
+  },
+  "D:\\CalcCommand\\backend\\scripts\\runTests.js": {
+    "mtime": 1781005247.3123164,
+    "hash": "9359d9e015273efda6f003e3d80356df"
+  },
+  "D:\\CalcCommand\\backend\\scripts\\seedTools.js": {
+    "mtime": 1780805700.0,
+    "hash": "c5fc46953e61110cd89fa968c7f345e1"
+  },
+  "D:\\CalcCommand\\backend\\utils\\helpers.js": {
+    "mtime": 1780805700.0,
+    "hash": "948de9c6f620cdc716a5b0be6edd41c8"
+  },
+  "D:\\CalcCommand\\backend\\utils\\logger.js": {
+    "mtime": 1780909992.7962015,
+    "hash": "99cda1cdc8d0e0335dbe9699c0fa38e2"
+  },
+  "D:\\CalcCommand\\backend\\API_DOCUMENTATION.md": {
+    "mtime": 1781005405.1780345,
+    "hash": "787528f4602080455407ed8e29455a35"
+  },
+  "D:\\CalcCommand\\backend\\README.md": {
+    "mtime": 1780805700.0,
+    "hash": "2d8a754871e021a2d86ab3b13bcf32a6"
+  }
+}

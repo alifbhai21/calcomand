@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amortization Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#1b5e20",
+                        "secondary-fixed": "#98f994",
+                        "outline-variant": "#c0c9bb",
+                        "outline": "#717a6d",
+                        "inverse-surface": "#2d322c",
+                        "tertiary-container": "#883454",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "on-surface-variant": "#41493e",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#ecefe6",
+                        "primary-fixed": "#acf4a4",
+                        "inverse-primary": "#91d78a",
+                        "on-surface": "#191d17",
+                        "background": "#f7fbf1",
+                        "on-primary-container": "#90d689",
+                        "on-background": "#191d17",
+                        "surface-container-highest": "#e0e4db",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "inverse-on-surface": "#eff2e9",
+                        "on-tertiary-fixed": "#3e001d",
+                        "tertiary-fixed": "#ffd9e2",
+                        "secondary": "#006e1c",
+                        "on-tertiary-container": "#ffaec6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7fbf1",
+                        "surface-variant": "#e0e4db",
+                        "surface-container-low": "#f2f5ec",
+                        "secondary-container": "#98f994",
+                        "on-secondary-fixed": "#002204",
+                        "surface-dim": "#d8dbd2",
+                        "on-secondary-container": "#0c7521",
+                        "surface-container-high": "#e6e9e0",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "primary": "#00450d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#002203",
+                        "tertiary": "#6b1d3d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "surface-tint": "#2a6b2c",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#f7fbf1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-h2": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-h1": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "display-result": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        input[type=range] {
+            accent-color: #1b5e20;
+        }
+
+        .chart-bar-principal { background-color: #1b5e20; }
+        .chart-bar-interest { background-color: #98f994; }
+
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container shadow-md docked full-width top-0 sticky flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">calculate</span>
+<span class="text-headline-h2 font-headline-h2 font-bold text-on-primary dark:text-on-primary-container">FinCalc Pro</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-primary dark:text-on-primary-container border-b-2 border-on-primary font-label-sm text-label-sm" href="#">Home</a>
+<a class="text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity font-label-sm text-label-sm" href="#">About</a>
+<a class="text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity font-label-sm text-label-sm" href="#">Contact</a>
+<button class="material-symbols-outlined text-on-primary p-2 hover:bg-white/10 rounded-full transition-colors">dark_mode</button>
+</nav>
+<button class="md:hidden material-symbols-outlined">menu</button>
+</header>
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<header class="mb-stack-lg">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 text-primary">Free Amortization Calculator</h1>
+<p class="text-body-lg font-body-lg text-outline mt-2">Plan your financial future with precision. Calculate your monthly mortgage payments and visualize the amortization schedule.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Input Section -->
+<section class="lg:col-span-5 flex flex-col gap-stack-lg">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant">
+<h3 class="font-headline-h2 text-headline-h2 mb-6">Loan Details</h3>
+<div class="space-y-6">
+<!-- Loan Amount -->
+<div class="flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="loanAmount">Loan Amount ($)</label>
+<span class="font-bold text-primary" id="loanAmountVal">$250,000</span>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" id="loanAmountRange" max="1000000" min="10000" step="5000" type="range" value="250000"/>
+<input class="mt-2 w-full p-3 border border-outline-variant rounded-lg focus:outline-none focus:border-secondary transition-all text-body-md font-body-md" id="loanAmountInput" type="number" value="250000"/>
+</div>
+<!-- Interest Rate -->
+<div class="flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="interestRate">Annual Interest Rate (%)</label>
+<span class="font-bold text-primary" id="interestRateVal">4.5%</span>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" id="interestRateRange" max="15" min="0.1" step="0.1" type="range" value="4.5"/>
+<input class="mt-2 w-full p-3 border border-outline-variant rounded-lg focus:outline-none focus:border-secondary transition-all text-body-md font-body-md" id="interestRateInput" step="0.1" type="number" value="4.5"/>
+</div>
+<!-- Loan Term -->
+<div class="flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="loanTerm">Loan Term (Years)</label>
+<span class="font-bold text-primary" id="loanTermVal">30 Years</span>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" id="loanTermRange" max="40" min="1" step="1" type="range" value="30"/>
+<input class="mt-2 w-full p-3 border border-outline-variant rounded-lg focus:outline-none focus:border-secondary transition-all text-body-md font-body-md" id="loanTermInput" type="number" value="30"/>
+</div>
+</div>
+<button class="mt-8 w-full py-3 text-secondary font-bold hover:bg-secondary/5 rounded-lg transition-colors flex items-center justify-center gap-2" id="resetBtn">
+<span class="material-symbols-outlined">restart_alt</span>
+                        Reset Values
+                    </button>
+</div>
+<!-- Ad/CTA Spot -->
+<div class="bg-primary-container p-6 rounded-xl text-on-primary flex items-center gap-4">
+<div class="p-3 bg-white/10 rounded-full">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<p class="font-bold text-body-lg">Ready to apply?</p>
+<p class="text-label-sm opacity-90">Get pre-approved in as little as 3 minutes with our partner lenders.</p>
+</div>
+</div>
+</section>
+<!-- Results Section -->
+<section class="lg:col-span-7 flex flex-col gap-gutter">
+<!-- Main Results Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="bg-secondary-container p-6 rounded-xl shadow-sm border border-secondary/20 flex flex-col justify-center items-center text-center">
+<p class="text-label-sm text-on-secondary-container/80 mb-1">Monthly Payment</p>
+<p class="font-display-result text-display-result text-on-secondary-container" id="resMonthlyPayment">$1,266.71</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant flex flex-col justify-center items-center text-center">
+<p class="text-label-sm text-on-surface-variant mb-1">Total Interest</p>
+<p class="font-headline-h2 text-headline-h2 text-primary" id="resTotalInterest">$206,016.71</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant flex flex-col justify-center items-center text-center">
+<p class="text-label-sm text-on-surface-variant mb-1">Total Payment</p>
+<p class="font-headline-h2 text-headline-h2 text-primary" id="resTotalPayment">$456,016.71</p>
+</div>
+</div>
+<!-- Visualization Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-h2 text-headline-h2">Yearly Breakdown</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-full chart-bar-principal"></span>
+<span class="text-label-sm text-outline">Principal</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-full chart-bar-interest"></span>
+<span class="text-label-sm text-outline">Interest</span>
+</div>
+</div>
+</div>
+<!-- Simple Bar Chart Visualization -->
+<div class="relative h-64 flex items-end gap-1 md:gap-2 pb-6 border-b border-outline-variant" id="barChartContainer">
+<!-- Bars injected via JS -->
+</div>
+<div class="flex justify-between px-2 pt-2 text-label-sm text-outline">
+<span>Year 1</span>
+<span>Mid Term</span>
+<span>Year 30</span>
+</div>
+</div>
+<!-- Amortization Table Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-h2 text-headline-h2">Amortization Schedule</h3>
+<button class="flex items-center gap-2 px-4 py-2 border border-primary text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Download CSV
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">
+<tr>
+<th class="p-4 border-b border-outline-variant">Month</th>
+<th class="p-4 border-b border-outline-variant">Principal</th>
+<th class="p-4 border-b border-outline-variant">Interest</th>
+<th class="p-4 border-b border-outline-variant">Total Payment</th>
+<th class="p-4 border-b border-outline-variant">Balance</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md" id="amortizationBody">
+<!-- Table rows injected via JS -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">calculate</span>
+<span class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</span>
+</div>
+<div class="flex flex-wrap justify-center gap-stack-lg my-4">
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-opacity" href="#">Contact</a>
+<a class="font-label-sm text-label-sm text-on-primary/90 hover:underline hover:text-white transition-opacity" href="#">Sitemap</a>
+</div>
+<p class="font-body-md text-body-md opacity-70">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        // Real-time calculation engine
+        const inputs = {
+            amount: document.getElementById('loanAmountInput'),
+            amountRange: document.getElementById('loanAmountRange'),
+            rate: document.getElementById('interestRateInput'),
+            rateRange: document.getElementById('interestRateRange'),
+            term: document.getElementById('loanTermInput'),
+            termRange: document.getElementById('loanTermRange')
+        };
+
+        const displays = {
+            amountLabel: document.getElementById('loanAmountVal'),
+            rateLabel: document.getElementById('interestRateVal'),
+            termLabel: document.getElementById('loanTermVal'),
+            monthly: document.getElementById('resMonthlyPayment'),
+            totalInt: document.getElementById('resTotalInterest'),
+            totalPay: document.getElementById('resTotalPayment'),
+            tableBody: document.getElementById('amortizationBody'),
+            chart: document.getElementById('barChartContainer')
+        };
+
+        const formatCurrency = (val) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
+
+        function syncInputs(source, target) {
+            target.value = source.value;
+            calculate();
+        }
+
+        function calculate() {
+            const P = parseFloat(inputs.amount.value);
+            const annualRate = parseFloat(inputs.rate.value) / 100;
+            const years = parseInt(inputs.term.value);
+            
+            const r = annualRate / 12;
+            const n = years * 12;
+
+            displays.amountLabel.innerText = formatCurrency(P);
+            displays.rateLabel.innerText = inputs.rate.value + '%';
+            displays.termLabel.innerText = years + ' Years';
+
+            if (annualRate <= 0 || years <= 0 || P <= 0) return;
+
+            // M = P [ r(1 + r)^n ] / [ (1 + r)^n – 1]
+            const monthlyPayment = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            const totalPayment = monthlyPayment * n;
+            const totalInterest = totalPayment - P;
+
+            displays.monthly.innerText = formatCurrency(monthlyPayment);
+            displays.totalInt.innerText = formatCurrency(totalInterest);
+            displays.totalPay.innerText = formatCurrency(totalPayment);
+
+            updateTable(P, r, n, monthlyPayment);
+            updateChart(P, r, n, monthlyPayment, years);
+        }
+
+        function updateTable(P, r, n, M) {
+            let balance = P;
+            let html = '';
+            
+            // Limit table to first 6 months and last 6 months for performance/readability or handle full
+            // For this UI, we will show first 24 months as a sample
+            for (let i = 1; i <= Math.min(n, 24); i++) {
+                const interest = balance * r;
+                const principal = M - interest;
+                balance -= principal;
+
+                html += `
+                    <tr class="hover:bg-secondary/5 transition-colors ${i % 2 === 0 ? 'bg-primary/2' : ''}">
+                        <td class="p-4 border-b border-outline-variant font-medium">${i}</td>
+                        <td class="p-4 border-b border-outline-variant">${formatCurrency(principal)}</td>
+                        <td class="p-4 border-b border-outline-variant">${formatCurrency(interest)}</td>
+                        <td class="p-4 border-b border-outline-variant">${formatCurrency(M)}</td>
+                        <td class="p-4 border-b border-outline-variant font-bold text-primary">${formatCurrency(Math.max(0, balance))}</td>
+                    </tr>
+                `;
+            }
+
+            if (n > 24) {
+                html += `<tr><td colspan="5" class="p-4 text-center text-outline-variant italic">Showing first 24 months of ${n}...</td></tr>`;
+            }
+
+            displays.tableBody.innerHTML = html;
+        }
+
+        function updateChart(P, r, n, M, years) {
+            let balance = P;
+            let chartHtml = '';
+            const yearlyData = [];
+
+            for (let year = 1; year <= years; year++) {
+                let yearlyPrincipal = 0;
+                let yearlyInterest = 0;
+                for (let month = 1; month <= 12; month++) {
+                    const interest = balance * r;
+                    const principal = M - interest;
+                    balance -= principal;
+                    yearlyPrincipal += principal;
+                    yearlyInterest += interest;
+                }
+                yearlyData.push({ principal: yearlyPrincipal, interest: yearlyInterest });
+            }
+
+            const maxYearly = Math.max(...yearlyData.map(d => d.principal + d.interest));
+
+            yearlyData.forEach(data => {
+                const pHeight = (data.principal / maxYearly) * 100;
+                const iHeight = (data.interest / maxYearly) * 100;
+                chartHtml += `
+                    <div class="flex-grow flex flex-col justify-end group cursor-help relative h-full">
+                        <div class="chart-bar-interest rounded-t-sm w-full transition-all duration-300" style="height: ${iHeight}%" title="Interest: ${formatCurrency(data.interest)}"></div>
+                        <div class="chart-bar-principal w-full transition-all duration-300" style="height: ${pHeight}%" title="Principal: ${formatCurrency(data.principal)}"></div>
+                    </div>
+                `;
+            });
+
+            displays.chart.innerHTML = chartHtml;
+        }
+
+        // Listeners
+        inputs.amountRange.addEventListener('input', (e) => syncInputs(e.target, inputs.amount));
+        inputs.amount.addEventListener('input', (e) => { inputs.amountRange.value = e.target.value; calculate(); });
+        
+        inputs.rateRange.addEventListener('input', (e) => syncInputs(e.target, inputs.rate));
+        inputs.rate.addEventListener('input', (e) => { inputs.rateRange.value = e.target.value; calculate(); });
+
+        inputs.termRange.addEventListener('input', (e) => syncInputs(e.target, inputs.term));
+        inputs.term.addEventListener('input', (e) => { inputs.termRange.value = e.target.value; calculate(); });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            inputs.amount.value = 250000;
+            inputs.amountRange.value = 250000;
+            inputs.rate.value = 4.5;
+            inputs.rateRange.value = 4.5;
+            inputs.term.value = 30;
+            inputs.termRange.value = 30;
+            calculate();
+        });
+
+        // Init
+        calculate();
+
+    </script>
+</body></html>

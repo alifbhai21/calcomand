@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free Salary Calculator | FinCalc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#0c7521",
+                        "surface-dim": "#d8dbd2",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#00450d",
+                        "surface-bright": "#f7fbf1",
+                        "on-primary-container": "#90d689",
+                        "on-background": "#191d17",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eff2e9",
+                        "tertiary-fixed": "#ffd9e2",
+                        "outline-variant": "#c0c9bb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f5ec",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "surface-tint": "#2a6b2c",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "on-primary-fixed": "#002203",
+                        "on-error-container": "#93000a",
+                        "outline": "#717a6d",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#1b5e20",
+                        "secondary-container": "#98f994",
+                        "surface-container-high": "#e6e9e0",
+                        "secondary": "#006e1c",
+                        "on-surface": "#191d17",
+                        "surface-container-highest": "#e0e4db",
+                        "surface": "#f7fbf1",
+                        "secondary-fixed": "#98f994",
+                        "on-tertiary-fixed": "#3e001d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-tertiary-container": "#ffaec6",
+                        "tertiary": "#6b1d3d",
+                        "background": "#f7fbf1",
+                        "inverse-surface": "#2d322c",
+                        "tertiary-container": "#883454",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "on-secondary-fixed": "#002204",
+                        "inverse-primary": "#91d78a",
+                        "surface-variant": "#e0e4db",
+                        "primary-fixed": "#acf4a4",
+                        "on-surface-variant": "#41493e",
+                        "surface-container": "#ecefe6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-result": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "headline-h2": ["Inter"],
+                        "headline-h1": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #1B5E20;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container">
+<!-- TopNavBar -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 z-50 sticky top-0 shadow-md">
+<div class="text-headline-h2 font-headline-h2 font-extrabold tracking-tight">FinCalc Pro</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Contact</a>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-white/10" data-icon="dark_mode">dark_mode</button>
+</nav>
+<div class="md:hidden">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Hero Section -->
+<section class="mb-stack-lg text-center">
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 mb-2">Free Salary Calculator</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-2xl mx-auto">Convert hourly pay to annual salary and visualize your earnings across different time periods with real-time accuracy.</p>
+</section>
+<!-- Top Ad Slot -->
+<div class="w-full bg-surface-container-high h-24 mb-stack-lg flex items-center justify-center rounded-lg border border-outline-variant">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Advertisement</span>
+</div>
+<!-- Calculator & Results Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Input Card -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-gutter rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.08)] border border-outline-variant h-fit">
+<h3 class="font-headline-h2 text-headline-h2 mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="calculate">calculate</span>
+                    Input Details
+                </h3>
+<div class="space-y-stack-md">
+<!-- Hourly Rate -->
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Hourly Rate ($)</label>
+<div class="flex items-center gap-4">
+<input class="w-24 p-2 border border-outline rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" id="hourlyInput" type="number" value="25"/>
+<input class="flex-grow accent-primary" id="hourlySlider" max="250" min="7" type="range" value="25"/>
+</div>
+</div>
+<!-- Hours per Week -->
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Hours per Week</label>
+<div class="flex items-center gap-4">
+<input class="w-24 p-2 border border-outline rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" id="hoursInput" type="number" value="40"/>
+<input class="flex-grow accent-primary" id="hoursSlider" max="80" min="1" type="range" value="40"/>
+</div>
+</div>
+<!-- Weeks per Year -->
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Weeks per Year</label>
+<div class="flex items-center gap-4">
+<input class="w-24 p-2 border border-outline rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" id="weeksInput" type="number" value="52"/>
+<input class="flex-grow accent-primary" id="weeksSlider" max="52" min="1" type="range" value="52"/>
+</div>
+</div>
+<button class="w-full py-3 mt-4 border border-primary text-primary font-bold rounded hover:bg-primary/5 transition-colors" id="resetBtn">
+                        Reset Calculator
+                    </button>
+</div>
+</div>
+<!-- Results Section -->
+<div class="lg:col-span-7 space-y-gutter">
+<!-- Summary Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-stack-md">
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Hourly</p>
+<p class="font-headline-h2 text-headline-h2 text-primary" id="resHourly">$0.00</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Daily (8h)</p>
+<p class="font-headline-h2 text-headline-h2 text-primary" id="resDaily">$0.00</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Weekly</p>
+<p class="font-headline-h2 text-headline-h2 text-primary" id="resWeekly">$0.00</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Monthly</p>
+<p class="font-headline-h2 text-headline-h2 text-primary" id="resMonthly">$0.00</p>
+</div>
+<div class="col-span-2 md:col-span-2 bg-primary-container p-6 rounded-lg shadow-md text-center flex flex-col justify-center">
+<p class="font-label-sm text-label-sm text-on-primary-container mb-1">Annual Salary</p>
+<p class="font-display-result text-display-result text-on-primary" id="resAnnual">$0.00</p>
+</div>
+</div>
+<!-- Visualization -->
+<div class="bg-surface-container-lowest p-gutter rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.08)] border border-outline-variant">
+<h3 class="font-headline-h2 text-headline-h2 mb-stack-md">Income Comparison</h3>
+<div class="h-64 relative">
+<canvas id="incomeChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Ad Slot -->
+<div class="w-full bg-surface-container-high h-24 my-stack-lg flex items-center justify-center rounded-lg border border-outline-variant">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Advertisement</span>
+</div>
+<!-- Informational Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mt-stack-lg">
+<!-- How to Use & About -->
+<div class="lg:col-span-2 space-y-stack-lg">
+<article class="bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant">
+<h2 class="font-headline-h2 text-headline-h2 mb-4">How to Use the Salary Calculator</h2>
+<p class="mb-4">Calculating your take-home potential or hourly worth is the first step toward better financial planning. Use the input fields on the left to adjust your hourly rate, standard working hours, and the number of weeks you expect to work annually (allowing for unpaid leave if applicable).</p>
+<ul class="list-disc pl-5 space-y-2 mb-6 text-on-surface-variant">
+<li><strong>Step 1:</strong> Enter your gross hourly wage in the first field.</li>
+<li><strong>Step 2:</strong> Adjust your weekly hours (default is 40).</li>
+<li><strong>Step 3:</strong> Confirm the number of work weeks per year (default is 52).</li>
+<li><strong>Result:</strong> View your instant conversion across all common pay periods.</li>
+</ul>
+<h2 class="font-headline-h2 text-headline-h2 mb-4">About Salary Calculations</h2>
+<div class="space-y-4 text-on-surface-variant">
+<p>Understanding your salary from multiple perspectives—hourly, weekly, monthly, and annually—is critical for budgeting and career negotiations. Our calculator provides a transparent breakdown of your gross earnings before taxes or deductions. This is often referred to as "Gross Income."</p>
+<p>When most people discuss "salary," they refer to the annual amount paid by an employer. However, contractors and gig workers often operate on an hourly basis. Bridging these two worlds allows you to compare a 1099 contract role against a W-2 salaried position more effectively. For instance, an hourly rate of $50 might sound lucrative, but if the contract only guarantees 30 hours a week for 40 weeks of the year, the annual total of $60,000 might be less than a $70,000 salaried role with benefits.</p>
+<p>Financial precision is the core of FinCalc Pro. We ensure that our math follows standard payroll conventions: monthly income is calculated as the annual total divided by 12, rather than a simple 4-week average, which would miss approximately four weeks of pay over the course of a year.</p>
+</div>
+</article>
+<!-- FAQ Section -->
+<div class="space-y-4">
+<h2 class="font-headline-h2 text-headline-h2">Frequently Asked Questions</h2>
+<div class="space-y-2">
+<details class="group bg-surface-container p-4 rounded-lg border border-outline-variant">
+<summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                                Does this calculator include taxes?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-on-surface-variant">No, this calculator strictly calculates gross income. To see your actual take-home pay after federal and state taxes, please use our Income Tax Calculator.</p>
+</details>
+<details class="group bg-surface-container p-4 rounded-lg border border-outline-variant">
+<summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                                How many working hours are in a year?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-on-surface-variant">A standard full-time schedule of 40 hours per week for 52 weeks results in 2,080 working hours per year.</p>
+</details>
+<details class="group bg-surface-container p-4 rounded-lg border border-outline-variant">
+<summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                                What is the difference between gross and net income?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-on-surface-variant">Gross income is the total amount earned before any deductions. Net income (take-home pay) is what remains after taxes, healthcare premiums, and retirement contributions.</p>
+</details>
+<details class="group bg-surface-container p-4 rounded-lg border border-outline-variant">
+<summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                                Why is monthly salary not just weekly x 4?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-on-surface-variant">Because most months are longer than 28 days (4 weeks), calculating monthly pay as weekly x 4 would result in an underestimation of your annual income.</p>
+</details>
+<details class="group bg-surface-container p-4 rounded-lg border border-outline-variant">
+<summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                                Can I calculate part-time wages?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-on-surface-variant">Yes! Simply adjust the "Hours per Week" slider to match your specific part-time schedule.</p>
+</details>
+<details class="group bg-surface-container p-4 rounded-lg border border-outline-variant">
+<summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                                Is vacation time included?
+                                <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-2 text-on-surface-variant">If your vacation is paid, keep the weeks at 52. If you take 2 weeks of unpaid leave, adjust the "Weeks per Year" to 50.</p>
+</details>
+</div>
+</div>
+</div>
+<!-- Sidebar: Related Tools & Ads -->
+<aside class="space-y-stack-lg">
+<div class="bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant">
+<h3 class="font-headline-h2 text-headline-h2 mb-4">Related Tools</h3>
+<ul class="space-y-3">
+<li>
+<a class="flex items-center gap-3 p-2 rounded hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+<span class="font-label-sm text-label-sm group-hover:text-primary">Income Tax Calculator</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-2 rounded hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm group-hover:text-primary">Take Home Pay</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-2 rounded hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="business_center">business_center</span>
+<span class="font-label-sm text-label-sm group-hover:text-primary">Self-Employment Tax</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-2 rounded hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="savings">savings</span>
+<span class="font-label-sm text-label-sm group-hover:text-primary">401k Contribution</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="aspect-square bg-surface-container-high flex items-center justify-center rounded-lg border border-outline-variant overflow-hidden relative">
+<img alt="Financial analysis" class="absolute inset-0 w-full h-full object-cover opacity-20" data-alt="A macro photograph of professional financial documents, a modern sleek calculator, and a high-end fountain pen resting on a dark wood desk. The lighting is moody and focused, with soft bokeh in the background highlighting the metallic textures of the pen and the digital display of the calculator. The overall aesthetic is one of corporate success and precision financial planning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO0aHXtOV0r-SHH-bUxtH4WimnH5pBNa7bBkA8aPmPy0rUIVNyYaqT4KO1Cp9I7hTJP-WdIWihxod1rdxlBNvpTGf71NMrYc7km7SSvkXBJo2emnmBbRdSDE3_0_viPaI1J_1TiRqjj5bv4iMeJf_1CfjY0y9BXeIEbZ_kn6sdDM9rI9ee5WMomm4skkO-q4rCD0IKL6UxYibBzcw_GvLnaE54Ry5JVcJRRPTK9vxKZrj12JBBaErg7oOnROoN3EZsj65R00j4DSY"/>
+<span class="text-label-sm font-label-sm text-on-surface-variant relative z-10">Advertisement</span>
+</div>
+</aside>
+</div>
+<!-- Bottom Ad Slot -->
+<div class="w-full bg-surface-container-high h-24 mt-stack-lg flex items-center justify-center rounded-lg border border-outline-variant">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Advertisement</span>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center">
+<div class="font-headline-h2 text-headline-h2 text-on-primary font-bold">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-gutter text-label-sm font-label-sm">
+<a class="hover:underline hover:text-white transition-all text-on-primary/90 dark:text-on-primary-container/90" href="#">Privacy Policy</a>
+<a class="hover:underline hover:text-white transition-all text-on-primary/90 dark:text-on-primary-container/90" href="#">About</a>
+<a class="hover:underline hover:text-white transition-all text-on-primary/90 dark:text-on-primary-container/90" href="#">Contact</a>
+<a class="hover:underline hover:text-white transition-all text-on-primary/90 dark:text-on-primary-container/90" href="#">Sitemap</a>
+</div>
+<p class="font-body-md text-body-md mt-4 opacity-75">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        // DOM Elements
+        const hourlyInput = document.getElementById('hourlyInput');
+        const hourlySlider = document.getElementById('hourlySlider');
+        const hoursInput = document.getElementById('hoursInput');
+        const hoursSlider = document.getElementById('hoursSlider');
+        const weeksInput = document.getElementById('weeksInput');
+        const weeksSlider = document.getElementById('weeksSlider');
+        const resetBtn = document.getElementById('resetBtn');
+
+        const resHourly = document.getElementById('resHourly');
+        const resDaily = document.getElementById('resDaily');
+        const resWeekly = document.getElementById('resWeekly');
+        const resMonthly = document.getElementById('resMonthly');
+        const resAnnual = document.getElementById('resAnnual');
+
+        // Chart Initialization
+        const ctx = document.getElementById('incomeChart').getContext('2d');
+        const incomeChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Daily', 'Weekly', 'Monthly'],
+                datasets: [{
+                    label: 'Earnings ($)',
+                    data: [0, 0, 0],
+                    backgroundColor: '#98f994',
+                    borderColor: '#1B5E20',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#e0e4db' },
+                        ticks: { font: { size: 10 } }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+            }).format(num);
+        }
+
+        function updateCalculations() {
+            const rate = parseFloat(hourlyInput.value) || 0;
+            const hours = parseFloat(hoursInput.value) || 0;
+            const weeks = parseFloat(weeksInput.value) || 0;
+
+            const daily = rate * (hours / 5);
+            const weekly = rate * hours;
+            const annual = weekly * weeks;
+            const monthly = annual / 12;
+
+            resHourly.textContent = formatCurrency(rate);
+            resDaily.textContent = formatCurrency(daily);
+            resWeekly.textContent = formatCurrency(weekly);
+            resMonthly.textContent = formatCurrency(monthly);
+            resAnnual.textContent = formatCurrency(annual);
+
+            // Update Chart
+            incomeChart.data.datasets[0].data = [daily, weekly, monthly];
+            incomeChart.update();
+        }
+
+        function syncValues(e) {
+            const targetId = e.target.id;
+            if (targetId.includes('Slider')) {
+                document.getElementById(targetId.replace('Slider', 'Input')).value = e.target.value;
+            } else {
+                document.getElementById(targetId.replace('Input', 'Slider')).value = e.target.value;
+            }
+            updateCalculations();
+        }
+
+        // Listeners
+        [hourlyInput, hourlySlider, hoursInput, hoursSlider, weeksInput, weeksSlider].forEach(el => {
+            el.addEventListener('input', syncValues);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            hourlyInput.value = 25;
+            hourlySlider.value = 25;
+            hoursInput.value = 40;
+            hoursSlider.value = 40;
+            weeksInput.value = 52;
+            weeksSlider.value = 52;
+            updateCalculations();
+        });
+
+        // Init
+        updateCalculations();
+    </script>
+</body></html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Loan EMI Calculator - FinCalc Pro | Professional Financial Planning</title>
+<meta content="Calculate your Monthly Installments, total interest payable, and view a detailed amortization schedule with our advanced Loan EMI Calculator. Built for professionals." name="description"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom range slider styling */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #1B5E20;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #E0E4DB;
+            border-radius: 3px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#41493e",
+                        "tertiary-container": "#883454",
+                        "on-secondary-fixed-variant": "#005313",
+                        "surface-variant": "#e0e4db",
+                        "on-secondary-container": "#0c7521",
+                        "primary": "#00450d",
+                        "on-surface": "#191d17",
+                        "tertiary-fixed": "#ffd9e2",
+                        "secondary-container": "#98f994",
+                        "on-primary-container": "#90d689",
+                        "surface-dim": "#d8dbd2",
+                        "on-error": "#ffffff",
+                        "background": "#f7fbf1",
+                        "tertiary-fixed-dim": "#ffb1c8",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7a2949",
+                        "inverse-surface": "#2d322c",
+                        "secondary-fixed": "#98f994",
+                        "surface-container-low": "#f2f5ec",
+                        "on-tertiary-container": "#ffaec6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#91d78a",
+                        "primary-container": "#1b5e20",
+                        "outline": "#717a6d",
+                        "on-background": "#191d17",
+                        "on-primary-fixed": "#002203",
+                        "inverse-on-surface": "#eff2e9",
+                        "surface-container-highest": "#e0e4db",
+                        "surface-container": "#ecefe6",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7fbf1",
+                        "on-tertiary-fixed": "#3e001d",
+                        "surface-tint": "#2a6b2c",
+                        "surface": "#f7fbf1",
+                        "tertiary": "#6b1d3d",
+                        "secondary-fixed-dim": "#7ddc7a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "secondary": "#006e1c",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#acf4a4",
+                        "outline-variant": "#c0c9bb",
+                        "inverse-primary": "#91d78a",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002204",
+                        "surface-container-high": "#e6e9e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-h1-mobile": ["Inter"],
+                        "display-result": ["Inter"],
+                        "headline-h2": ["Inter"],
+                        "headline-h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-result": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-h2": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container">
+<!-- Top Navigation Bar -->
+<nav class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container docked full-width top-0 sticky shadow-md flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 z-50">
+<div class="text-headline-h2 font-headline-h2 font-bold text-on-primary dark:text-on-primary-container">FinCalc Pro</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-label-sm text-label-sm text-on-primary dark:text-on-primary-container border-b-2 border-on-primary transition-opacity" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-primary/80 dark:text-on-primary-container/80 hover:text-on-primary hover:opacity-100 transition-opacity" href="#">Contact</a>
+<button class="material-symbols-outlined text-on-primary">dark_mode</button>
+</div>
+<button class="md:hidden material-symbols-outlined">menu</button>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Header Section -->
+<header class="mb-stack-lg">
+<h1 class="font-headline-h1 text-headline-h1 md:text-headline-h1 mb-unit">Loan EMI Calculator</h1>
+<p class="text-on-surface-variant font-body-lg max-w-2xl">Precision tools for modern finance. Calculate your fixed monthly payments and visualize your long-term debt structure.</p>
+</header>
+<!-- Tool Canvas: Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Input Panel -->
+<section class="lg:col-span-5 bg-surface-container-lowest p-stack-lg rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.08)]">
+<div class="space-y-stack-lg">
+<!-- Loan Amount -->
+<div class="space-y-stack-sm">
+<div class="flex justify-between items-end">
+<label class="font-label-sm text-label-sm text-on-surface">Loan Amount ($)</label>
+<input class="w-32 text-right font-headline-h2 text-primary bg-transparent border-none focus:ring-0 p-0" id="loanAmountInput" type="number" value="50000"/>
+</div>
+<input class="w-full h-1.5 appearance-none rounded-lg cursor-pointer" id="loanAmountSlider" max="1000000" min="1000" step="1000" type="range" value="50000"/>
+</div>
+<!-- Interest Rate -->
+<div class="space-y-stack-sm">
+<div class="flex justify-between items-end">
+<label class="font-label-sm text-label-sm text-on-surface">Interest Rate (% p.a.)</label>
+<input class="w-32 text-right font-headline-h2 text-primary bg-transparent border-none focus:ring-0 p-0" id="interestRateInput" step="0.1" type="number" value="7.5"/>
+</div>
+<input class="w-full h-1.5 appearance-none rounded-lg cursor-pointer" id="interestRateSlider" max="25" min="1" step="0.1" type="range" value="7.5"/>
+</div>
+<!-- Loan Tenure -->
+<div class="space-y-stack-sm">
+<div class="flex justify-between items-end">
+<label class="font-label-sm text-label-sm text-on-surface">Tenure (Months)</label>
+<input class="w-32 text-right font-headline-h2 text-primary bg-transparent border-none focus:ring-0 p-0" id="tenureInput" type="number" value="60"/>
+</div>
+<input class="w-full h-1.5 appearance-none rounded-lg cursor-pointer" id="tenureSlider" max="360" min="6" step="6" type="range" value="60"/>
+</div>
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-lg hover:opacity-90 active:scale-[0.98] transition-all">
+                        Reset Calculator
+                    </button>
+</div>
+</section>
+<!-- Results Summary -->
+<section class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- EMI Callout -->
+<div class="md:col-span-2 bg-secondary-container p-stack-lg rounded-xl flex flex-col justify-center items-center text-center">
+<span class="font-label-sm text-on-secondary-container mb-unit">Monthly EMI Payable</span>
+<div class="font-display-result text-display-result text-on-secondary-container" id="emiDisplay">$1,001.90</div>
+</div>
+<!-- Secondary Stats -->
+<div class="bg-surface-container-high p-stack-lg rounded-xl border border-outline-variant/30">
+<span class="font-label-sm text-on-surface-variant block mb-2">Total Interest</span>
+<div class="font-headline-h2 text-headline-h2 text-on-surface" id="totalInterestDisplay">$10,114.02</div>
+</div>
+<div class="bg-surface-container-high p-stack-lg rounded-xl border border-outline-variant/30">
+<span class="font-label-sm text-on-surface-variant block mb-2">Total Payment</span>
+<div class="font-headline-h2 text-headline-h2 text-on-surface" id="totalPaymentDisplay">$60,114.02</div>
+</div>
+<!-- Visualization Area (Simulated Chart) -->
+<div class="md:col-span-2 bg-surface-container-lowest p-stack-lg rounded-xl shadow-sm flex flex-col items-center">
+<h3 class="font-label-sm text-on-surface mb-stack-md self-start">Principal vs Interest Breakdown</h3>
+<div class="relative w-48 h-48 rounded-full border-[16px] border-primary-container flex items-center justify-center mb-4" id="donutChart">
+<div class="absolute inset-0 rounded-full border-[16px] border-secondary-fixed border-t-transparent border-r-transparent transform rotate-45" style="clip-path: polygon(50% 50%, -100% -100%, 200% -100%);"></div>
+<div class="text-center">
+<div class="text-[12px] text-on-surface-variant uppercase tracking-wider">Principal</div>
+<div class="font-bold text-on-surface" id="principalPercent">83%</div>
+</div>
+</div>
+<div class="flex gap-gutter w-full justify-center">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-on-surface">Principal</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-sm text-on-surface">Interest</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Amortization Schedule -->
+<section class="mt-stack-lg bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-stack-lg border-b border-outline-variant">
+<h2 class="font-headline-h2 text-headline-h2">Amortization Schedule</h2>
+<p class="text-on-surface-variant font-label-sm mt-1">Detailed month-by-month repayment breakdown.</p>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md">
+<thead class="bg-surface-container text-on-surface-variant uppercase text-[12px] font-bold tracking-wider">
+<tr>
+<th class="px-6 py-4">Month</th>
+<th class="px-6 py-4">Principal Paid</th>
+<th class="px-6 py-4">Interest Paid</th>
+<th class="px-6 py-4">Balance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10" id="scheduleBody">
+<!-- Rows injected by JS -->
+</tbody>
+</table>
+</div>
+</section>
+<!-- About Section -->
+<section class="mt-stack-lg py-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
+<div class="space-y-stack-md">
+<h2 class="font-headline-h2 text-headline-h2">Why Professional Planning Matters</h2>
+<p class="text-on-surface-variant font-body-md">A Loan EMI (Equated Monthly Installment) calculator is an essential tool for any borrower. It helps you understand the financial commitment of a loan before you sign the dotted line. By adjusting variables like the tenure and interest rate, you can find the perfect balance between monthly affordability and long-term interest savings.</p>
+<p class="text-on-surface-variant font-body-md">At FinCalc Pro, we provide institutional-grade accuracy to retail users. Our algorithms account for precise compounding frequencies to ensure your financial projections are grounded in reality.</p>
+</div>
+<div class="relative h-64 md:h-full rounded-xl overflow-hidden shadow-lg">
+<img alt="Financial Planning" class="w-full h-full object-cover" data-alt="A professional workspace featuring a sleek silver laptop, high-quality leather notebooks, and a gold-colored pen resting on a dark walnut desk. The lighting is soft and directional, creating a sophisticated corporate atmosphere. The color palette emphasizes deep greens, charcoal grays, and warm wood tones, reflecting a mood of focused financial expertise and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXDkGkS5YjZjBpbfH3g2qhinJO4fg952gQJuQ79vIkEiyxzktxpDFgJiNP8QPCejh8A-N-c1GyAm_G99LVybQGxzNlxtfBpEaAgaXSlkX7Z0udPHu_N7jtVBYwv263Rs-PZLb8J4yE_P6ZDSR73WJtrok2q3bTJATk_dCubO6GG27fwSYAcJrVga_eapPFhg2WomXFJRr3YWKnd6RaM0UgARpz2yXrpM7S7p24cerQzLRV0K_uvsF1uhSN2jDjcRfC5iXOsGtdSwA"/>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="mt-stack-lg space-y-stack-md bg-surface-container p-stack-lg rounded-xl">
+<h2 class="font-headline-h2 text-headline-h2 mb-stack-lg">Frequently Asked Questions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="space-y-stack-sm">
+<h3 class="font-bold text-on-surface">What is EMI?</h3>
+<p class="text-on-surface-variant font-label-sm">EMI stands for Equated Monthly Installment. It is a fixed amount paid by a borrower to a lender at a specified date each calendar month.</p>
+</div>
+<div class="space-y-stack-sm">
+<h3 class="font-bold text-on-surface">How is EMI calculated?</h3>
+<p class="text-on-surface-variant font-label-sm">The mathematical formula is: EMI = [P x R x (1+R)^N]/[(1+R)^N-1], where P is Principal, R is monthly interest rate, and N is tenure in months.</p>
+</div>
+<div class="space-y-stack-sm">
+<h3 class="font-bold text-on-surface">Does the interest rate change?</h3>
+<p class="text-on-surface-variant font-label-sm">This calculator assumes a fixed-rate loan. Variable-rate loans may have changing EMIs based on market fluctuations.</p>
+</div>
+<div class="space-y-stack-sm">
+<h3 class="font-bold text-on-surface">Can I pay more than the EMI?</h3>
+<p class="text-on-surface-variant font-label-sm">Yes, most banks allow prepayments, which directly reduce your principal balance and help you save on total interest.</p>
+</div>
+<div class="space-y-stack-sm">
+<h3 class="font-bold text-on-surface">How does tenure affect EMI?</h3>
+<p class="text-on-surface-variant font-label-sm">A longer tenure reduces your monthly EMI amount but increases the total interest paid over the life of the loan.</p>
+</div>
+<div class="space-y-stack-sm">
+<h3 class="font-bold text-on-surface">Are there hidden charges?</h3>
+<p class="text-on-surface-variant font-label-sm">Standard EMI calculations don't include processing fees or insurance premiums. Always check with your lender for the final APR.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col items-center py-stack-lg px-margin-mobile gap-stack-md text-center mt-stack-lg">
+<div class="font-headline-h2 text-headline-h2 text-on-primary">FinCalc Pro</div>
+<div class="flex flex-wrap justify-center gap-gutter font-label-sm text-label-sm">
+<a class="text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Privacy Policy</a>
+<a class="text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">About</a>
+<a class="text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Contact</a>
+<a class="text-on-primary/90 dark:text-on-primary-container/90 hover:underline hover:text-white transition-all" href="#">Sitemap</a>
+</div>
+<p class="font-body-md text-body-md opacity-80">© 2024 FinCalc Pro. All rights reserved.</p>
+</footer>
+<script>
+        const loanAmountInput = document.getElementById('loanAmountInput');
+        const loanAmountSlider = document.getElementById('loanAmountSlider');
+        const interestRateInput = document.getElementById('interestRateInput');
+        const interestRateSlider = document.getElementById('interestRateSlider');
+        const tenureInput = document.getElementById('tenureInput');
+        const tenureSlider = document.getElementById('tenureSlider');
+
+        const emiDisplay = document.getElementById('emiDisplay');
+        const totalInterestDisplay = document.getElementById('totalInterestDisplay');
+        const totalPaymentDisplay = document.getElementById('totalPaymentDisplay');
+        const scheduleBody = document.getElementById('scheduleBody');
+        const principalPercent = document.getElementById('principalPercent');
+
+        function syncInputs(input, slider) {
+            input.addEventListener('input', () => {
+                slider.value = input.value;
+                calculateEMI();
+            });
+            slider.addEventListener('input', () => {
+                input.value = slider.value;
+                calculateEMI();
+            });
+        }
+
+        syncInputs(loanAmountInput, loanAmountSlider);
+        syncInputs(interestRateInput, interestRateSlider);
+        syncInputs(tenureInput, tenureSlider);
+
+        function calculateEMI() {
+            const P = parseFloat(loanAmountInput.value);
+            const annualRate = parseFloat(interestRateInput.value);
+            const N = parseInt(tenureInput.value);
+            
+            const R = annualRate / 12 / 100;
+            const emi = P * R * Math.pow(1 + R, N) / (Math.pow(1 + R, N) - 1);
+            
+            const totalPayment = emi * N;
+            const totalInterest = totalPayment - P;
+
+            emiDisplay.innerText = '$' + emi.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            totalInterestDisplay.innerText = '$' + totalInterest.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            totalPaymentDisplay.innerText = '$' + totalPayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            
+            const principalRatio = (P / totalPayment) * 100;
+            principalPercent.innerText = Math.round(principalRatio) + '%';
+
+            updateSchedule(P, R, emi, N);
+        }
+
+        function updateSchedule(P, R, emi, N) {
+            let balance = P;
+            let html = '';
+            
+            // Limit schedule to first 12 months for UI performance, but calculate full logic
+            for (let i = 1; i <= N; i++) {
+                const interest = balance * R;
+                const principal = emi - interest;
+                balance -= principal;
+
+                if (i <= 12 || i === N) { // Show first year and last month
+                    html += `
+                        <tr class="${i % 2 === 0 ? 'bg-surface-container-low/30' : ''}">
+                            <td class="px-6 py-4 font-bold text-primary">Month ${i}</td>
+                            <td class="px-6 py-4">$${principal.toLocaleString(undefined, {maximumFractionDigits: 0})}</td>
+                            <td class="px-6 py-4 text-error">$${interest.toLocaleString(undefined, {maximumFractionDigits: 0})}</td>
+                            <td class="px-6 py-4 font-medium">$${Math.max(0, balance).toLocaleString(undefined, {maximumFractionDigits: 0})}</td>
+                        </tr>
+                    `;
+                } else if (i === 13) {
+                    html += `<tr><td colspan="4" class="px-6 py-2 text-center text-on-surface-variant italic bg-surface-container-lowest">... Schedule continues for ${N - 13} more months ...</td></tr>`;
+                }
+            }
+            scheduleBody.innerHTML = html;
+        }
+
+        // Initial Calculation
+        calculateEMI();
+    </script>
+</body></html>
