@@ -101,7 +101,7 @@ if (process.env.NODE_ENV !== 'production') {
 // ─────────────────────────────────────────────────────────────────────────────
 // 4. Body parsing — limit to 10kb to prevent large payload DoS
 // ─────────────────────────────────────────────────────────────────────────────
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -137,8 +137,10 @@ app.use('/api/analytics', require('./routes/analytics'));
 app.use('/api/tools',     require('./routes/tools'));
 app.use('/api/leads',     require('./routes/leads'));
 app.use('/api/contact',   require('./routes/contact'));
+app.use('/api/settings',  require('./routes/settings'));
 app.use('/api/sitemap',   require('./routes/sitemap'));
 app.use('/api/admin',     require('./routes/admin'));
+app.use('/api/admin',     require('./routes/admin-api'));
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 8. Health Check endpoints — NO auth, NO rate limiting

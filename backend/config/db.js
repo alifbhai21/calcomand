@@ -10,6 +10,12 @@ const resolveTxt = promisify(dns.resolveTxt);
 // Disable global sanitizeFilter as it sanitizes developers' own query operators (e.g. $in, $gte)
 mongoose.set('sanitizeFilter', false);
 
+// ─── Singleton connection guard ───────────────────────────────────────────────
+// Ensures connectDB() can only run once per process lifetime.
+// Subsequent calls return the existing connection promise immediately.
+let _connectPromise = null;
+let _resolvedUri = null;
+
 /**
  * Resolve a mongodb+srv:// URI into a direct mongodb:// URI.
  * Avoids hangs when DNS TXT lookups are slow or unresponsive

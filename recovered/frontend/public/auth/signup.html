@@ -1,0 +1,520 @@
+
+1: <!DOCTYPE html>
+2: <html lang="en" class="scroll-smooth">
+3: <head>
+4:     <meta charset="UTF-8">
+5:     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+6:     <title>Create Free Account - CalcCommand</title>
+7:     <!-- Fonts -->
+8:     <link rel="preconnect" href="https://fonts.googleapis.com">
+9:     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+10:     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;750&display=swap" rel="stylesheet">
+11:     <!-- Tailwind CSS -->
+12:     <script src="https://cdn.tailwindcss.com"></script>
+13:     <script>
+14:         tailwind.config = {
+15:             theme: {
+16:                 extend: {
+17:                     fontFamily: {
+18:                         sans: ['Inter', 'sans-serif'],
+19:                         display: ['Space Grotesk', 'sans-serif'],
+20:                         mono: ['JetBrains Mono', 'monospace'],
+21:                     },
+22:                     colors: {
+23:                         tealAccent: '#14B8A6',
+24:                         tealHover: '#0F766E',
+25:                     }
+26:                 }
+27:             }
+28:         }
+29:     </script>
+30:     <!-- GSAP for premium animations -->
+31:     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+32:     <!-- Lucide Icons -->
+33:     <script src="https://unpkg.com/lucide@latest"></script>
+34:     <style>
+35:         .premium-shadow {
+36:             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 2px 10px rgba(0, 0, 0, 0.03);
+37:         }
+38:         .teal-blur-radial {
+39:             background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, transparent 70%);
+40:         }
+41:     </style>
+42: </head>
+43: <body class="bg-white text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+44: 
+45:     <!-- Header Navigation -->
+46:     <header class="border-b border-slate-100 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+47:         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8">
+48:             <a href="/" class="flex items-center space-x-2.5 hover:opacity-90 active:scale-95 transition-all">
+49:                 <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-tealAccent text-white shadow-sm font-extrabold select-none">
+50:                     F
+51:                 </div>
+52:                 <span class="font-sans text-lg font-bold tracking-tight text-slate-900">
+53:                     FinCalc<span class="text-tealAccent">.Pro</span>
+54:                 </span>
+55:             </a>
+56:             <div class="flex items-center space-x-4">
+57:                 <a href="/" class="text-xs font-bold text-slate-600 hover:text-tealAccent transition-colors uppercase tracking-wider font-mono">
+58:                     &larr; Back to Home
+59:                 </a>
+60:             </div>
+61:         </div>
+62:     </header>
+63: 
+64:     <!-- Main Section Structure -->
+65:     <main class="flex-grow flex items-center justify-center py-12 md:py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+66:         
+67:         <!-- Subtle blurred teal background glow behind headings -->
+68:         <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 teal-blur-radial -z-10 pointer-events-none filter blur-2xl rounded-full"></div>
+69:         <div class="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 teal-blur-radial -z-10 pointer-events-none filter blur-2xl rounded-full"></div>
+70: 
+71:         <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+72:             
+73:             <!-- LEFT PANEL: Hero Typography & Benefits (Stagger Reveal) -->
+74:             <div class="lg:col-span-5 space-y-8 select-none">
+75:                 <div class="space-y-4">
+76:                     <span id="hero-label" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold text-tealAccent bg-tealAccent/10 border border-tealAccent/20 tracking-[0.2em] uppercase font-mono">
+77:                         💎 GET STARTED
+78:                     </span>
+79:                     <h1 id="hero-headline" class="font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold text-slate-900 leading-[1.05] tracking-tight uppercase">
+80:                         Create Your <br/>
+81:                         <span class="text-slate-400">Free Account</span>
+82:                     </h1>
+83:                     <p id="hero-desc" class="text-slate-500 font-medium text-[15px] max-w-sm leading-relaxed">
+84:                         Save user calculations, monitor long-term financial metrics, and gain deep insights with personalized planning algorithms.
+85:                     </p>
+86:                 </div>
+87: 
+88:                 <!-- Benefits List (Staggered) -->
+89:                 <div class="space-y-4 pt-4 border-t border-slate-100">
+90:                     <span class="text-[10px] font-bold text-slate-400 tracking-[0.15em] uppercase block font-mono">
+91:                         PLATFORM PRIVILEGES
+92:                     </span>
+93:                     <div class="space-y-3 max-w-md">
+94:                         <div class="benefit-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100/50 transition-all duration-300">
+95:                             <div class="flex h-6 w-6 items-center justify-center rounded-full bg-tealAccent/10 border border-tealAccent/20 text-tealAccent">
+96:                                 <i data-lucide="check" class="w-3.5 h-3.5"></i>
+97:                             </div>
+98:                             <div>
+99:                                 <h4 class="text-xs font-bold text-slate-800">Save Calculations</h4>
+100:                                 <p class="text-[11px] text-slate-500 font-medium">Auto-save calculations to reference across multiple user devices seamlessly.</p>
+101:                             </div>
+102:                         </div>
+103:                         <div class="benefit-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100/50 transition-all duration-300">
+104:                             <div class="flex h-6 w-6 items-center justify-center rounded-full bg-tealAccent/10 border border-tealAccent/20 text-tealAccent">
+105:                                 <i data-lucide="check" class="w-3.5 h-3.5"></i>
+106:                             </div>
+107:                             <div>
+108:                                 <h4 class="text-xs font-bold text-slate-800">Access Financial Dashboard</h4>
+109:                                 <p class="text-[11px] text-slate-500 font-medium">Consolidate historical amortization tables and tax schedules inside a sleek terminal.</p>
+110:                             </div>
+111:                         </div>
+112:                         <div class="benefit-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100/50 transition-all duration-300">
+113:                             <div class="flex h-6 w-6 items-center justify-center rounded-full bg-tealAccent/10 border border-tealAccent/20 text-tealAccent">
+114:                                 <i data-lucide="check" class="w-3.5 h-3.5"></i>
+115:                             </div>
+116:                             <div>
+117:                                 <h4 class="text-xs font-bold text-slate-800">Track Financial Goals</h4>
+118:                                 <p class="text-[11px] text-slate-500 font-medium">Receive automatic thresholds for compounding goals and high-yield milestone rates.</p>
+119:                             </div>
+120:                         </div>
+121:                         <div class="benefit-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100/50 transition-all duration-300">
+122:                             <div class="flex h-6 w-6 items-center justify-center rounded-full bg-tealAccent/10 border border-tealAccent/40 text-tealAccent">
+123:                                 <i data-lucide="check" class="w-3.5 h-3.5"></i>
+124:                             </div>
+125:                             <div>
+126:                                 <h4 class="text-xs font-bold text-slate-800">Personalized Calculator Experience</h4>
+127:                                 <p class="text-[11px] text-slate-500 font-medium">Enforce regional defaults (currency, tax bracket splits) automatically globally.</p>
+128:                             </div>
+129:                         </div>
+130:                     </div>
+131:                 </div>
+132:             </div>
+133: 
+134:             <!-- RIGHT PANEL: Registration Form Card (Slide Up) -->
+135:             <div id="auth-card" class="lg:col-span-7 w-full max-w-lg mx-auto">
+136:                 <div class="bg-white border border-slate-200/80 rounded-[24px] premium-shadow p-8 sm:p-10 transition-all duration-300 relative overflow-hidden hover:border-tealAccent/30">
+137:                     
+138:                     <!-- Top Gradient Stripe -->
+139:                     <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-tealAccent/40 to-tealAccent"></div>
+140: 
+141:                     <!-- Alerts -->
+142:                     <div id="alert-error" class="hidden mb-6 p-4 rounded-xl bg-rose-50 border border-rose-100 flex items-start gap-3 text-xs text-rose-700 font-medium">
+143:                         <i data-lucide="alert-circle" class="w-4.5 h-4.5 text-rose-500 shrink-0 mt-0.5"></i>
+144:                         <span id="error-message">Database index constraints rejected this registration profile.</span>
+145:                     </div>
+146: 
+147:                     <div id="alert-success" class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 flex items-start gap-3 text-xs text-emerald-800 font-medium">
+148:                         <i data-lucide="check-circle" class="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5"></i>
+149:                         <span>Account created successfully! Syncing credentials and launching onboarding...</span>
+150:                     </div>
+151: 
+152:                     <form id="signup-form" class="space-y-4">
+153:                         
+154:                         <!-- Full Name Field -->
+155:                         <div class="space-y-1.5">
+156:                             <label for="fullName" class="text-xs font-bold text-slate-600 block uppercase tracking-wide">Full Name</label>
+157:                             <div class="relative">
+158:                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+159:                                     <i data-lucide="user" class="w-4 h-4"></i>
+160:                                 </span>
+161:                                 <input 
+162:                                     type="text" 
+163:                                     id="fullName" 
+164:                                     name="fullName" 
+165:                                     required 
+166:                                     placeholder="Sarah Jenkins" 
+167:                                     class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-sm font-semibold text-slate-800 pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-tealAccent transition-all outline-none"
+168:                                 >
+169:                             </div>
+170:                         </div>
+171: 
+172:                         <!-- Email Field -->
+173:                         <div class="space-y-1.5">
+174:                             <label for="email" class="text-xs font-bold text-slate-600 block uppercase tracking-wide">Email Address</label>
+175:                             <div class="relative">
+176:                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+177:                                     <i data-lucide="mail" class="w-4 h-4"></i>
+178:                                 </span>
+179:                                 <input 
+180:                                     type="email" 
+181:                                     id="email" 
+182:                                     name="email" 
+183:                                     required 
+184:                                     placeholder="sarah@corp.com" 
+185:                                     class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-sm font-semibold text-slate-800 pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-tealAccent transition-all outline-none"
+186:                                 >
+187:                             </div>
+188:                         </div>
+189: 
+190:                         <!-- Password Field Grid layout -->
+191:                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+192:                             <!-- Password Input -->
+193:                             <div class="space-y-1.5">
+194:                                 <label for="password" class="text-xs font-bold text-slate-600 block uppercase tracking-wide">Password</label>
+195:                                 <div class="relative">
+196:                                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+197:                                         <i data-lucide="lock" class="w-4 h-4"></i>
+198:                                     </span>
+199:                                     <input 
+200:                                         type="password" 
+201:                                         id="password" 
+202:                                         name="password" 
+203:                                         required 
+204:                                         placeholder="••••••••" 
+205:                                         class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-sm font-semibold text-slate-800 pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 focus:border-tealAccent transition-all outline-none"
+206:                                     >
+207:                                     <button 
+208:                                         type="button" 
+209:                                         id="toggle-password" 
+210:                                         class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-tealAccent transition-colors select-none"
+211:                                     >
+212:                                         <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
+213:                                     </button>
+214:                                 </div>
+215:                             </div>
+216: 
+217:                             <!-- Confirm Password -->
+218:                             <div class="space-y-1.5">
+219:                                 <label for="confirm-password" class="text-xs font-bold text-slate-600 block uppercase tracking-wide">Confirm Password</label>
+220:                                 <div class="relative">
+221:                                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+222:                                         <i data-lucide="lock" class="w-4 h-4"></i>
+223:                                     </span>
+224:                                     <input 
+225:                                         type="password" 
+226:                                         id="confirm-password" 
+227:                                         name="confirmPassword" 
+228:                                         required 
+229:                                         placeholder="••••••••" 
+230:                                         class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-sm font-semibold text-slate-800 pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-tealAccent transition-all outline-none"
+231:                                     >
+232:                                 </div>
+233:                             </div>
+234:                         </div>
+235: 
+236:                         <!-- Real-time Password Rules UX & Strength meter -->
+237:                         <div class="space-y-2.5 bg-slate-50 border border-slate-100 p-4 rounded-xl">
+238:                             <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+239:                                 <span class="uppercase tracking-wide">Password Strength</span>
+240:                                 <span id="strength-label" class="text-slate-400 uppercase font-mono font-extrabold">Weak</span>
+241:                             </div>
+242:                             
+243:                             <!-- Progress multi bar segment -->
+244:                             <div class="h-1.5 w-full bg-slate-200/60 rounded-full overflow-hidden flex gap-0.5">
+245:                                 <div id="bar-1" class="h-full w-1/4 bg-slate-300 transition-colors duration-300"></div>
+246:                                 <div id="bar-2" class="h-full w-1/4 bg-slate-300 transition-colors duration-300"></div>
+247:                                 <div id="bar-3" class="h-full w-1/4 bg-slate-300 transition-colors duration-300"></div>
+248:                                 <div id="bar-4" class="h-full w-1/4 bg-slate-300 transition-colors duration-300"></div>
+249:                             </div>
+250: 
+251:                             <!-- Visual Rules List -->
+252:                             <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-1.5 text-[10px] font-semibold text-slate-400 border-t border-slate-200/50">
+253:                                 <div id="rule-len" class="flex items-center gap-1.5 duration-250 transition-all">
+254:                                     <i data-lucide="circle" class="w-3 h-3 text-slate-300 rule-icon shrink-0"></i>
+255:                                     <span>At least 8 characters</span>
+256:                                 </div>
+257:                                 <div id="rule-upper" class="flex items-center gap-1.5 duration-250 transition-all">
+258:                                     <i data-lucide="circle" class="w-3 h-3 text-slate-300 rule-icon shrink-0"></i>
+259:                                     <span>One uppercase letter</span>
+260:                                 </div>
+261:                                 <div id="rule-lower" class="flex items-center gap-1.5 duration-250 transition-all">
+262:                                     <i data-lucide="circle" class="w-3 h-3 text-slate-300 rule-icon shrink-0"></i>
+263:                                     <span>One lowercase letter</span>
+264:                                 </div>
+265:                                 <div id="rule-num" class="flex items-center gap-1.5 duration-250 transition-all">
+266:                                     <i data-lucide="circle" class="w-3 h-3 text-slate-300 rule-icon shrink-0"></i>
+267:                                     <span>One number digit</span>
+268:                                 </div>
+269:                             </div>
+270:                         </div>
+271: 
+272:                         <!-- Agree terms Checkbox -->
+273:                         <div class="flex items-start gap-2.5 pt-1 select-none">
+274:                             <input 
+275:                                 type="checkbox" 
+276:                                 id="agree-terms" 
+277:                                 name="agreeTerms" 
+278:                                 required
+279:                                 class="h-4 w-4 mt-0.5 rounded border-slate-300 text-tealAccent focus:ring-tealAccent cursor-pointer accent-tealAccent"
+280:                             >
+281:                             <label for="agree-terms" class="text-[11px] font-semibold text-slate-500 cursor-pointer leading-tight">
+282:                                 I verify authorization agreement to the <a href="#" class="text-tealAccent hover:underline font-bold">Privacy Policy</a> and <a href="#" class="text-tealAccent hover:underline font-bold">Terms &amp; Conditions</a>.
+283:                             </label>
+284:                         </div>
+285: 
+286:                         <!-- Actions Area -->
+287:                         <button 
+288:                             type="submit" 
+289:                             id="btn-submit"
+290:                             class="w-full bg-tealAccent hover:bg-tealHover text-white font-extrabold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-md transition-all duration-300 active:scale-[0.98] cursor-pointer font-mono inline-flex items-center justify-center gap-2"
+291:                         >
+292:                             <span id="btn-text">Create Account &rarr;</span>
+293:                             <div id="btn-spinner" class="hidden h-4.5 w-4.5 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
+294:                         </button>
+295:                     </form>
+296: 
+297:                     <!-- Switch auth footer link -->
+298:                     <div class="mt-6 pt-5 border-t border-slate-100 text-center select-none">
+299:                         <p class="text-xs font-medium text-slate-500">
+300:                             Already have an account? 
+301:                             <a href="/auth/login.html" class="font-extrabold text-tealAccent hover:text-tealHover transition-colors uppercase tracking-wider font-mono text-[11px] ml-1">Sign In &rarr;</a>
+302:                         </p>
+303:                     </div>
+304: 
+305:                 </div>
+306:             </div>
+307: 
+308:         </div>
+309:     </main>
+310: 
+311:     <!-- Disclaimer Page Footer -->
+312:     <footer class="border-t border-slate-100 bg-white py-12 select-none">
+313:         <div class="mx-auto max-w-7xl px-6 lg:px-8">
+314:             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-8 text-[13px] font-semibold text-slate-500">
+315:                 <div class="flex flex-wrap gap-x-6 gap-y-2">
+316:                     <a href="/" class="hover:text-tealAccent transition-colors">Home</a>
+317:                     <a href="/#calculators-catalog-section" class="hover:text-tealAccent transition-colors">Calculators</a>
+318:                     <a href="/#about-section" class="hover:text-tealAccent transition-colors">About</a>
+319:                     <a href="/#contact-section" class="hover:text-tealAccent transition-colors">Contact</a>
+320:                 </div>
+321:                 <div class="md:text-right text-xs text-slate-400 font-normal">
+322:                     &copy; 2026 CalcCommand. All rights reserved.
+323:                 </div>
+324:             </div>
+325:             
+326:             <p class="text-[10px] text-slate-400 font-medium leading-relaxed border-t border-slate-50 pt-6">
+327:                 Disclaimer: CalcCommand provides financial estimates for informational purposes only and does not constitute official financial, tax, legal, or investment advice. Always verify with certified advisory professionals before enacting portfolio placements or tax planning routes.
+328:             </p>
+329:         </div>
+330:     </footer>
+331: 
+332:     <!-- Scripting for validation UX + strength checking + GSAP Sequence -->
+333:     <script>
+334:         document.addEventListener('DOMContentLoaded', () => {
+335:             // Initialize Lucide
+336:             lucide.createIcons();
+337: 
+338:             // Password Toggle Interactivity
+339:             const passwordInput = document.getElementById('password');
+340:             const confirmPasswordInput = document.getElementById('confirm-password');
+341:             const togglePasswordBtn = document.getElementById('toggle-password');
+342:             const eyeIconObj = document.getElementById('eye-icon');
+343: 
+344:             togglePasswordBtn.addEventListener('click', () => {
+345:                 if (passwordInput.type === 'password') {
+346:                     passwordInput.type = 'text';
+347:                     confirmPasswordInput.type = 'text';
+348:                     eyeIconObj.setAttribute('data-lucide', 'eye-off');
+349:                 } else {
+350:                     passwordInput.type = 'password';
+351:                     confirmPasswordInput.type = 'password';
+352:                     eyeIconObj.setAttribute('data-lucide', 'eye');
+353:                 }
+354:                 lucide.createIcons();
+355:             });
+356: 
+357:             // GSAP Sequence Animations
+358:             gsap.from('#hero-label', { duration: 0.5, y: -20, opacity: 0, ease: 'power3.out' });
+359:             gsap.from('#hero-headline', { duration: 0.6, y: 20, scale: 0.96, opacity: 0, delay: 0.1, ease: 'power3.out' });
+360:             gsap.from('#hero-desc', { duration: 0.5, y: 15, opacity: 0, delay: 0.25, ease: 'power3.out' });
+361:             gsap.from('.benefit-item', { duration: 0.4, y: 15, opacity: 0, stagger: 0.08, delay: 0.35, ease: 'power3.out' });
+362:             gsap.from('#auth-card', { duration: 0.65, y: 30, opacity: 0, delay: 0.45, ease: 'power3.out' });
+363: 
+364:             // Password strength and rule checker UX
+365:             const bar1 = document.getElementById('bar-1');
+366:             const bar2 = document.getElementById('bar-2');
+367:             const bar3 = document.getElementById('bar-3');
+368:             const bar4 = document.getElementById('bar-4');
+369:             const strengthLabel = document.getElementById('strength-label');
+370: 
+371:             const ruleLen = document.getElementById('rule-len');
+372:             const ruleUpper = document.getElementById('rule-upper');
+373:             const ruleLower = document.getElementById('rule-lower');
+374:             const ruleNum = document.getElementById('rule-num');
+375: 
+376:             function updateRuleUI(ele, met) {
+377:                 const icon = ele.querySelector('.rule-icon');
+378:                 if (met) {
+379:                     ele.classList.add('text-tealAccent');
+380:                     ele.classList.remove('text-slate-400');
+381:                     icon.setAttribute('data-lucide', 'check-circle-2');
+382:                     icon.classList.add('text-tealAccent');
+383:                 } else {
+384:                     ele.classList.remove('text-tealAccent');
+385:                     ele.classList.add('text-slate-400');
+386:                     icon.setAttribute('data-lucide', 'circle');
+387:                     icon.classList.remove('text-tealAccent');
+388:                 }
+389:             }
+390: 
+391:             passwordInput.addEventListener('input', () => {
+392:                 const val = passwordInput.value;
+393:                 
+394:                 // Track matches
+395:                 const hasLen = val.length >= 8;
+396:                 const hasUpper = /[A-Z]/.test(val);
+397:                 const hasLower = /[a-z]/.test(val);
+398:                 const hasNum = /\d/.test(val);
+399: 
+400:                 updateRuleUI(ruleLen, hasLen);
+401:                 updateRuleUI(ruleUpper, hasUpper);
+402:                 updateRuleUI(ruleLower, hasLower);
+403:                 updateRuleUI(ruleNum, hasNum);
+404:                 
+405:                 // Re-instantiate icons
+406:                 lucide.createIcons();
+407: 
+408:                 // Compute strength rating: 0 - 4
+409:                 let score = 0;
+410:                 if (hasLen) score++;
+411:                 if (hasUpper && hasLower) score++;
+412:                 if (hasNum) score++;
+413:                 if (val.length >= 12 && hasNum && hasUpper && hasLower) score++;
+414: 
+415:                 // Reset bars
+416:                 bar1.className = "h-full w-1/4 transition-colors duration-300 " + (score >= 1 ? (score === 1 ? "bg-rose-400" : score === 2 ? "bg-amber-400" : "bg-tealAccent") : "bg-slate-300");
+417:                 bar2.className = "h-full w-1/4 transition-colors duration-300 " + (score >= 2 ? (score === 2 ? "bg-amber-400" : "bg-tealAccent") : "bg-slate-300");
+418:                 bar3.className = "h-full w-1/4 transition-colors duration-300 " + (score >= 3 ? "bg-tealAccent" : "bg-slate-300");
+419:                 bar4.className = "h-full w-1/4 transition-colors duration-300 " + (score >= 4 ? "bg-tealAccent" : "bg-slate-300");
+420: 
+421:                 // Label update
+422:                 if (val.length === 0) {
+423:                     strengthLabel.textContent = "Weak";
+424:                     strengthLabel.className = "text-slate-400 font-mono font-extrabold uppercase";
+425:                 } else if (score <= 1) {
+426:                     strengthLabel.textContent = "Weak";
+427:                     strengthLabel.className = "text-rose-500 font-mono font-extrabold uppercase animate-pulse";
+428:                 } else if (score === 2) {
+429:                     strengthLabel.textContent = "Moderate";
+430:                     strengthLabel.className = "text-amber-500 font-mono font-extrabold uppercase";
+431:                 } else if (score === 3) {
+432:                     strengthLabel.textContent = "Strong";
+433:                     strengthLabel.className = "text-tealAccent font-mono font-extrabold uppercase";
+434:                 } else {
+435:                     strengthLabel.textContent = "Secure 💎";
+436:                     strengthLabel.className = "text-tealAccent font-mono font-extrabold uppercase";
+437:                 }
+438:             });
+439: 
+440:             // Form Submit Interactivity
+441:             const form = document.getElementById('signup-form');
+442:             const errorAlert = document.getElementById('alert-error');
+443:             const errorMsg = document.getElementById('error-message');
+444:             const successAlert = document.getElementById('alert-success');
+445:             const btnSubmit = document.getElementById('btn-submit');
+446:             const btnText = document.getElementById('btn-text');
+447:             const btnSpinner = document.getElementById('btn-spinner');
+448: 
+449:             form.addEventListener('submit', async (e) => {
+450:                 e.preventDefault();
+451:                 errorAlert.classList.add('hidden');
+452:                 successAlert.classList.add('hidden');
+453: 
+454:                 const fullName = document.getElementById('fullName').value;
+455:                 const email = document.getElementById('email').value;
+456:                 const password = passwordInput.value;
+457:                 const confirmPassword = confirmPasswordInput.value;
+458: 
+459:                 // Client-side Match Check
+460:                 if (password !== confirmPassword) {
+461:                     errorMsg.textContent = "Confirmation mismatch: Passwords do not match. Please verify both elements.";
+462:                     errorAlert.classList.remove('hidden');
+463:                     return;
+464:                 }
+465: 
+466:                 // Password requirement validations
+467:                 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+468:                 if (!passwordRegex.test(password)) {
+469:                     errorMsg.textContent = "Security Notice: Your password does not fulfill the required strength rules.";
+470:                     errorAlert.classList.remove('hidden');
+471:                     return;
+472:                 }
+473: 
+474:                 // Loading UX State
+475:                 btnSubmit.disabled = true;
+476:                 btnText.textContent = "Creating Profile...";
+477:                 btnSpinner.classList.remove('hidden');
+478: 
+479:                 try {
+480:                     const response = await fetch('/api/auth/register', {
+481:                         method: 'POST',
+482:                         headers: { 'Content-Type': 'application/json' },
+483:                         body: JSON.stringify({ fullName, email, password })
+484:                     });
+485: 
+486:                     const rdata = await response.json();
+487: 
+488:                     if (response.ok && rdata.success) {
+489:                         // Success State
+490:                         successAlert.classList.remove('hidden');
+491:                         
+492:                         // Save session details
+493:                         sessionStorage.setItem('authorizedUser', JSON.stringify(rdata.user));
+494:                         
+495:                         setTimeout(() => {
+496:                             window.location.href = '/onboarding';
+497:                         }, 1200);
+498:                     } else {
+499:                         // Failure State
+500:                         errorMsg.textContent = rdata.error || 'Server rejected registration due to constraints.';
+501:                         errorAlert.classList.remove('hidden');
+502:                         btnSubmit.disabled = false;
+503:                         btnText.textContent = "Create Account →";
+504:                         btnSpinner.classList.add('hidden');
+505:                     }
+506:                 } catch (err) {
+507:                     errorMsg.textContent = 'Server connectivity error occurred. Account placement failed.';
+508:                     errorAlert.classList.remove('hidden');
+509:                     btnSubmit.disabled = false;
+510:                     btnText.textContent = "Create Account →";
+511:                     btnSpinner.classList.add('hidden');
+512:                 }
+513:             });
+514:         });
+515:     </script>
+516: </body>
+517: </html>
+
+(End of file - total 517 lines)

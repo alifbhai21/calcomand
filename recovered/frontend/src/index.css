@@ -1,0 +1,452 @@
+
+1: @import url('https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Oswald:wght@500;700;800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+2: @import "tailwindcss";
+3: 
+4: @theme {
+5:   --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+6:   --font-display: "Antonio", "Oswald", sans-serif;
+7:   --font-mono: "JetBrains Mono", monospace;
+8: }
+9: 
+10: /* Custom styles for professional financial app */
+11: :root {
+12:   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+13:   --font-mono: "JetBrains Mono", monospace;
+14:   
+15:   /* Slate & Blue Theme - Light Mode */
+16:   --bg-app: #ffffff; /* pure white background */
+17:   --bg-surface: #ffffff;
+18:   --bg-surface-hover: #ffffff; 
+19:   --border-color: #e5e7eb; /* gray-200 or slate-200 matching #E5E7EB */
+20:   --border-focus: #14B8A6; /* Accent */
+21:   --text-main: #0F172A; /* Primary text */
+22:   --text-secondary: #64748B; /* Secondary text */
+23:   --text-muted: #64748B; /* Secondary text */
+24:   
+25:   --accent-color: #14B8A6; /* Accent */
+26:   --accent-light: #f0fdfa; 
+27:   --accent-dark: #0F766E; /* Hover Accent */
+28:   
+29:   --danger-color: #ef4444; 
+30:   --danger-light: #fef2f2; 
+31:   --success-color: #14B8A6; 
+32:   --success-light: #f0fdfa; 
+33:   
+34:   --shadow-sm: 0 4px 20px rgba(0,0,0,0.04);
+35:   --shadow-md: 0 4px 20px rgba(0,0,0,0.04);
+36:   --shadow-lg: 0 4px 20px rgba(0,0,0,0.04);
+37: }
+38: 
+39: html.dark {
+40:   /* Slate & Blue Theme - Force White as requested */
+41:   --bg-app: #ffffff; 
+42:   --bg-surface: #ffffff;
+43:   --bg-surface-hover: #ffffff; 
+44:   --border-color: #e5e7eb; 
+45:   --border-focus: #14B8A6; 
+46:   --text-main: #0F172A; 
+47:   --text-secondary: #64748B; 
+48:   --text-muted: #64748B; 
+49:   
+50:   --accent-color: #14B8A6; 
+51:   --accent-light: #f0fdfa; 
+52:   --accent-dark: #0F766E; 
+53:   
+54:   --danger-color: #ef4444; 
+55:   --danger-light: #fef2f2; 
+56:   --success-color: #14B8A6; 
+57:   --success-light: #f0fdfa; 
+58:   
+59:   --shadow-sm: 0 4px 20px rgba(0,0,0,0.04);
+60:   --shadow-md: 0 4px 20px rgba(0,0,0,0.04);
+61:   --shadow-lg: 0 4px 20px rgba(0,0,0,0.04);
+62: }
+63: 
+64: body {
+65:   background-color: var(--bg-app);
+66:   color: var(--text-main);
+67:   font-family: var(--font-sans);
+68:   transition: background-color 0.2s ease, color 0.2s ease;
+69:   overflow-x: hidden;
+70: }
+71: 
+72: /* Custom styled numeric fonts for perfect tabular layouts */
+73: .tabular-nums {
+74:   font-family: var(--font-mono);
+75:   font-variant-numeric: tabular-nums;
+76:   font-feature-settings: "tnum";
+77: }
+78: 
+79: /* Custom Scrollbar for Vercel minimalist vibe */
+80: ::-webkit-scrollbar {
+81:   width: 6px;
+82:   height: 6px;
+83: }
+84: ::-webkit-scrollbar-track {
+85:   background: transparent;
+86: }
+87: ::-webkit-scrollbar-thumb {
+88:   background: var(--border-color);
+89:   border-radius: 999px;
+90: }
+91: ::-webkit-scrollbar-thumb:hover {
+92:   background: var(--text-muted);
+93: }
+94: 
+95: /* Base custom interactive element focus styles */
+96: input, select, textarea {
+97:   outline: none;
+98: }
+99: 
+100: /* Active transitions */
+101: .transition-all-custom {
+102:   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+103: }
+104: 
+105: /* Neo Brutalist Search Input Styles */
+106: .neo-input-container {
+107:   position: relative;
+108:   width: 100%;
+109:   max-width: 480px;
+110:   margin: 0 auto;
+111: }
+112: 
+113: .neo-input {
+114:   width: 100%;
+115:   height: 60px;
+116:   padding: 12px 24px 12px 16px;
+117:   font-size: 18px;
+118:   font-family: "Courier New", monospace;
+119:   color: #000;
+120:   background-color: #fff;
+121:   border: 4px solid #000;
+122:   border-radius: 0;
+123:   outline: none;
+124:   transition: all 0.3s ease;
+125:   box-shadow: 8px 8px 0 #000;
+126: }
+127: 
+128: .neo-input::placeholder {
+129:   color: #888;
+130: }
+131: 
+132: .neo-input:hover {
+133:   transform: translate(-4px, -4px);
+134:   box-shadow: 12px 12px 0 #000;
+135: }
+136: 
+137: .neo-input:focus {
+138:   background-color: #010101;
+139:   color: #fff;
+140:   border-color: #d6d9dd;
+141: }
+142: 
+143: .neo-input:focus::placeholder {
+144:   color: #fff;
+145: }
+146: 
+147: @keyframes shake {
+148:   0% {
+149:     transform: translateX(0);
+150:   }
+151:   25% {
+152:     transform: translateX(-5px) rotate(-5deg);
+153:   }
+154:   50% {
+155:     transform: translateX(5px) rotate(5deg);
+156:   }
+157:   75% {
+158:     transform: translateX(-5px) rotate(-5deg);
+159:   }
+160:   100% {
+161:     transform: translateX(0);
+162:   }
+163: }
+164: 
+165: .neo-input:focus {
+166:   animation: shake 0.5s ease-in-out;
+167: }
+168: 
+169: @keyframes glitch {
+170:   0% {
+171:     transform: none;
+172:     opacity: 1;
+173:   }
+174:   7% {
+175:     transform: skew(-0.5deg, -0.9deg);
+176:     opacity: 0.75;
+177:   }
+178:   10% {
+179:     transform: none;
+180:     opacity: 1;
+181:   }
+182:   27% {
+183:     transform: none;
+184:     opacity: 1;
+185:   }
+186:   30% {
+187:     transform: skew(0.8deg, -0.1deg);
+188:     opacity: 0.75;
+189:   }
+190:   35% {
+191:     transform: none;
+192:     opacity: 1;
+193:   }
+194:   52% {
+195:     transform: none;
+196:     opacity: 1;
+197:   }
+198:   55% {
+199:     transform: skew(-1deg, 0.2deg);
+200:     opacity: 0.75;
+201:   }
+202:   58% {
+203:     transform: none;
+204:     opacity: 1;
+205:   }
+206:   72% {
+207:     transform: none;
+208:     opacity: 1;
+209:   }
+210:   75% {
+211:     transform: skew(0.4deg, 1deg);
+212:     opacity: 0.75;
+213:   }
+214:   80% {
+215:     transform: none;
+216:     opacity: 1;
+217:   }
+218:   100% {
+219:     transform: none;
+220:     opacity: 1;
+221:   }
+222: }
+223: 
+224: .neo-input:not(:placeholder-shown) {
+225:   animation: glitch 1s linear infinite;
+226:   font-weight: bold;
+227:   letter-spacing: 1px;
+228:   text-shadow: 0px 0px 0 #000;
+229: }
+230: 
+231: .neo-input-container::after {
+232:   content: "|";
+233:   position: absolute;
+234:   right: 18px;
+235:   top: 50%;
+236:   transform: translateY(-50%);
+237:   color: #000;
+238:   font-family: "Courier New", monospace;
+239:   font-size: 20px;
+240:   font-weight: bold;
+241:   animation: blink-caret 0.7s step-end infinite;
+242:   pointer-events: none;
+243: }
+244: 
+245: @keyframes blink-caret {
+246:   50% {
+247:     opacity: 0;
+248:   }
+249: }
+250: 
+251: /* Change caret color when input is focused */
+252: .neo-input-container:focus-within::after {
+253:   color: #fff;
+254: }
+255: 
+256: /* Minimalist Navigation Menu/Tab Styles (Apple/Stripe/Vercel inspired) */
+257: .minimal-nav-tab {
+258:   position: relative;
+259:   display: inline-flex;
+260:   align-items: center;
+261:   justify-content: center;
+262:   color: #64748b; /* Slate 500 */
+263:   font-family: inherit;
+264:   font-weight: 500;
+265:   background: transparent;
+266:   border: none;
+267:   cursor: pointer;
+268:   outline: none;
+269:   transition: all 0.25s ease;
+270:   border-radius: 8px;
+271: }
+272: 
+273: .minimal-nav-tab:hover {
+274:   color: #4338CA; /* Indigo hover color */
+275:   background-color: rgba(99, 102, 241, 0.05); /* Soft premium background fade */
+276:   transform: translateY(-0.5px);
+277: }
+278: 
+279: .minimal-nav-tab.active {
+280:   color: #6D28D9; /* Primary deep violet */
+281:   font-weight: 700;
+282:   background-color: rgba(109, 40, 217, 0.06); /* Sophisticated light violet backdrop tint */
+283: }
+284: 
+285: /* Underline animated bar */
+286: .minimal-nav-tab::after {
+287:   content: '';
+288:   position: absolute;
+289:   bottom: 0;
+290:   left: 50%;
+291:   width: 0;
+292:   height: 2px;
+293:   background-color: #6D28D9;
+294:   transition: all 0.25s ease;
+295:   transform: translateX(-50%);
+296: }
+297: 
+298: .minimal-nav-tab:hover::after {
+299:   width: 60%;
+300:   background-color: #4338CA;
+301: }
+302: 
+303: .minimal-nav-tab.active::after {
+304:   width: 75%;
+305:   background-color: #6D28D9;
+306: }
+307: 
+308: /* Premium Calculator Card */
+309: .premium-calc-card {
+310:   position: relative;
+311:   background-color: #ffffff;
+312:   border: 1px solid #E5E7EB; /* slate-200 / gray-200 matching #E5E7EB */
+313:   border-radius: 20px;
+314:   padding: 24px;
+315:   display: flex;
+316:   flex-direction: column;
+317:   justify-content: space-between;
+318:   cursor: pointer;
+319:   overflow: hidden;
+320:   perspective: 1000px;
+321:   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+322:               box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
+323:               border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+324:   box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+325: }
+326: 
+327: /* 1. Entire card lift and premium shadow update on hover */
+328: .premium-calc-card:hover {
+329:   transform: translateY(-6px);
+330:   border-color: #14B8A6; /* Accent color #14B8A6 */
+331:   box-shadow: 0 12px 30px rgba(20, 184, 166, 0.08); /* Accent-tinted soft shadow */
+332: }
+333: 
+334: /* 2. Soft background glow of accent colors on hover */
+335: .premium-calc-card::before {
+336:   content: '';
+337:   position: absolute;
+338:   top: 0;
+339:   left: 0;
+340:   right: 0;
+341:   bottom: 0;
+342:   background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.04) 0%, rgba(20, 184, 166, 0) 65%),
+343:               radial-gradient(circle at bottom left, rgba(15, 118, 110, 0.03) 0%, rgba(15, 118, 110, 0) 55%);
+344:   opacity: 0;
+345:   transition: opacity 300ms ease;
+346:   z-index: 0;
+347:   pointer-events: none;
+348: }
+349: 
+350: .premium-calc-card:hover::before {
+351:   opacity: 1;
+352: }
+353: 
+354: /* Ensure card content coordinates lie above gradient glows */
+355: .premium-calc-card > * {
+356:   position: relative;
+357:   z-index: 1;
+358: }
+359: 
+360: /* 3. Icon Animation (Emoji Container) */
+361: .premium-calc-card .card-emoji-container {
+362:   display: inline-flex;
+363:   align-items: center;
+364:   justify-content: center;
+365:   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+366: }
+367: 
+368: .premium-calc-card:hover .card-emoji-container {
+369:   transform: scale(1.15) rotate(4deg);
+370: }
+371: 
+372: /* 4. Title Animation using premium typography scaling and modern letter-spacing reveal */
+373: .premium-calc-card .card-title {
+374:   font-size: 14px;
+375:   font-weight: 800;
+376:   color: #0F172A; /* Primary Text #0F172A */
+377:   letter-spacing: -0.015em;
+378:   transform-origin: left center;
+379:   transition: transform 250ms cubic-bezier(0.16, 1, 0.1, 1),
+380:               color 250ms cubic-bezier(0.16, 1, 0.1, 1),
+381:               letter-spacing 250ms cubic-bezier(0.16, 1, 0.1, 1);
+382: }
+383: 
+384: .premium-calc-card:hover .card-title {
+385:   color: #14B8A6; /* Accent color */
+386:   transform: scale(1.02) translate3d(2px, 0, 0);
+387:   letter-spacing: 0.01em;
+388: }
+389: 
+390: /* Accessibility: respects prefers-reduced-motion perfectly */
+391: @media (prefers-reduced-motion: reduce) {
+392:   .premium-calc-card,
+393:   .premium-calc-card:hover,
+394:   .premium-calc-card .card-emoji-container,
+395:   .premium-calc-card:hover .card-emoji-container,
+396:   .premium-calc-card .card-title,
+397:   .premium-calc-card:hover .card-title {
+398:     transform: none !important;
+399:     transition: none !important;
+400:     letter-spacing: inherit !important;
+401:   }
+402: }
+403: 
+404: /* Elevated Section Container Style */
+405: .elevated-section-container {
+406:   background: #FFFFFF !important;
+407:   border: 1px solid rgba(15, 23, 42, 0.08) !important;
+408:   border-radius: 24px !important;
+409:   box-shadow:
+410:     0 10px 30px rgba(0,0,0,0.04),
+411:     0 2px 10px rgba(0,0,0,0.03) !important;
+412:   padding: 48px !important; /* Desktop: 48px-64px */
+413:   margin-bottom: 96px !important; /* 80px-120px */
+414:   transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease !important;
+415:   position: relative;
+416:   overflow: hidden;
+417: }
+418: 
+419: @media (min-width: 1024px) {
+420:   .elevated-section-container {
+421:     padding: 64px !important;
+422:     margin-bottom: 110px !important;
+423:   }
+424: }
+425: 
+426: @media (max-width: 1023px) and (min-width: 768px) {
+427:   .elevated-section-container {
+428:     padding: 40px !important;
+429:     margin-bottom: 90px !important;
+430:   }
+431: }
+432: 
+433: @media (max-width: 767px) {
+434:   .elevated-section-container {
+435:     padding: 24px !important;
+436:     margin-bottom: 80px !important;
+437:   }
+438: }
+439: 
+440: .elevated-section-container:hover {
+441:   transform: translateY(-4px) !important;
+442:   box-shadow:
+443:     0 20px 40px rgba(0,0,0,0.08),
+444:     0 8px 20px rgba(0,0,0,0.06) !important;
+445:   border-color: rgba(20, 184, 166, 0.3) !important;
+446: }
+447: 
+448: 
+449: 
+
+(End of file - total 449 lines)

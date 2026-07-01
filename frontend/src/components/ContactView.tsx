@@ -28,7 +28,7 @@ export default function ContactView({ onBack }: ContactViewProps) {
 
   const faqItems: FaqItem[] = [
     {
-      q: 'How accurate are the calculators on FinCalc Pro?',
+      q: 'How accurate are the calculators on CalcCommand?',
       a: 'Extremely accurate. Our calculations are designed using standard consumer financial mathematical equations used by certified banks and tax regulators. All numbers resolve precisely up to 4 decimal figures. However, regional tax laws, municipal insurance rates, and corporate fees can vary. We strongly recommend consulting qualified professionals for binding contracts.'
     },
     {

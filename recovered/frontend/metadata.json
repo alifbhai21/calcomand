@@ -1,0 +1,9 @@
+
+1: {
+2:   "name": "CalcCommand",
+3:   "description": "An SEO-focused financial calculation suite containing 30 free online financial calculators for loans, taxes, investments & mortgages with live interactive graphs.",
+4:   "requestFramePermissions": [],
+5:   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+6: }
+
+(End of file - total 6 lines)

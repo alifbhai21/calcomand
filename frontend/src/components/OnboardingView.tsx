@@ -84,7 +84,7 @@ export default function OnboardingView({ onBack, onComplete }: OnboardingViewPro
                   STEP 01: Profile Preferences
                 </span>
                 <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-                  Welcome to FinCalc Pro, <span className="text-[#14B8A6] font-display">{user.fullName}</span>!
+                  Welcome to CalcCommand, <span className="text-[#14B8A6] font-display">{user.fullName}</span>!
                 </h2>
                 <p className="text-xs text-slate-500 font-semibold max-w-lg leading-relaxed">
                   Let's personalize your planning workspace. Selecting your primary default currency will customize your future mortgage, interest, and paycheck projections.
@@ -118,7 +118,7 @@ export default function OnboardingView({ onBack, onComplete }: OnboardingViewPro
 
               {/* Step info block */}
               <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl flex items-start gap-3 mt-4 text-[11px] text-slate-500 font-semibold leading-relaxed">
-                <Coins class="w-4.5 h-4.5 text-[#14B8A6] shrink-0 mt-0.5" />
+                <Coins className="w-4.5 h-4.5 text-[#14B8A6] shrink-0 mt-0.5" />
                 <span>By specifying {selectedCurrency} ({SUPPORTED_CURRENCIES[selectedCurrency]?.name}), the console modules will load formatting default placeholders matching this context. You may switch currency settings anytime in the global settings bar above.</span>
               </div>
             </motion.div>

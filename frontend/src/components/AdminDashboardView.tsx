@@ -182,7 +182,7 @@ export default function AdminDashboardView({ token, onLogout }: AdminDashboardPr
             ADMIN PANEL Active
           </span>
           <h1 className="mt-1.5 text-2xl font-extrabold text-slate-900 tracking-tight leading-none">
-            FinCalc Pro Admin Workspace
+            CalcCommand Admin Workspace
           </h1>
           <p className="mt-2 text-xs text-slate-500 font-semibold uppercase">
             Realtime Operational Stream Analytics

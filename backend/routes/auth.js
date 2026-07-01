@@ -189,6 +189,79 @@ router.post('/logout', async (req, res) => {
   }
 });
 
+// POST /api/auth/refresh — exchange a valid refresh token for a new access token
+router.post('/refresh', async (req, res) => {
+  try {
+    const refreshToken = req.cookies?.refreshToken || req.body?.refreshToken;
+
+    if (!refreshToken) {
+      return res.status(401).json({
+        success: false,
+        error: { code: 'UNAUTHORIZED', message: 'No refresh token provided.' }
+      });
+    }
+
+    let decoded;
+    try {
+      decoded = jwt.verify(refreshToken, REFRESH_JWT_SECRET);
+    } catch (e) {
+      res.clearCookie('accessToken', cookieOptions);
+      res.clearCookie('refreshToken', cookieOptions);
+      return res.status(401).json({
+        success: false,
+        error: { code: 'UNAUTHORIZED', message: 'Refresh token is invalid or expired.' }
+      });
+    }
+
+    const user = await User.findById(decoded.id);
+    if (!user || user.refreshToken !== refreshToken) {
+      res.clearCookie('accessToken', cookieOptions);
+      res.clearCookie('refreshToken', cookieOptions);
+      return res.status(401).json({
+        success: false,
+        error: { code: 'UNAUTHORIZED', message: 'Refresh token does not match.' }
+      });
+    }
+
+    // Rotate: issue new access + refresh tokens
+    const newAccessToken = jwt.sign(
+      { id: user._id, role: user.role },
+      JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+
+    const newRefreshToken = jwt.sign(
+      { id: user._id },
+      REFRESH_JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+
+    user.refreshToken = newRefreshToken;
+    await user.save();
+
+    res.cookie('accessToken', newAccessToken, {
+      ...cookieOptions,
+      maxAge: 15 * 60 * 1000
+    });
+
+    res.cookie('refreshToken', newRefreshToken, {
+      ...cookieOptions,
+      maxAge: 7 * 24 * 60 * 60 * 1000
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Token refreshed successfully.'
+    });
+  } catch (err) {
+    console.error('Token refresh error:', err);
+    return res.status(500).json({
+      success: false,
+      error: { code: 'INTERNAL_ERROR', message: 'Failed to refresh token.' }
+    });
+  }
+});
+
 // GET /api/auth/me
 router.get('/me', requireUser, async (req, res) => {
   return res.status(200).json({

@@ -72,7 +72,7 @@ export default function AdminLoginView({ onBack, onLoginSuccess }: AdminLoginVie
           SECURE PORTAL
         </span>
         <h1 className="mt-3 text-xl font-extrabold text-slate-900 tracking-tight">
-          FinCalc Pro Administration
+          CalcCommand Administration
         </h1>
         <p className="mt-2 text-xs leading-relaxed text-slate-500 font-medium">
           Access analytics, calculator performance, user lead records, and site control panels.

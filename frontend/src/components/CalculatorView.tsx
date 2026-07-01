@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { CalculatorSpec, CalculatorResult } from '../types';
-import { ChevronDown, RefreshCw, Copy, Share2, Download, HelpCircle, AlertTriangle, CheckCircle, Info, FileSpreadsheet } from 'lucide-react';
+import { ChevronDown, RefreshCw, Copy, Share2, Download, HelpCircle, AlertTriangle, CheckCircle, Info, FileSpreadsheet, Star } from 'lucide-react';
 import DynamicChart from './DynamicChart';
 import SEOSidebar from './SEOSidebar';
 
@@ -164,10 +164,9 @@ export default function CalculatorView({
   // Initialize inputs to their default configuration
   const [inputs, setInputs] = useState<Record<string, any>>(() => {
     const defaultData: Record<string, any> = {};
-    // Check if query params contain state
     const urlParams = new URLSearchParams(window.location.search);
     const landingRevenue = localStorage.getItem('landing_revenue_input');
-    
+
     spec.inputs.forEach((inp) => {
       const qVal = urlParams.get(inp.id);
       if (qVal !== null) {
@@ -177,23 +176,35 @@ export default function CalculatorView({
       } else if (spec.id === 'currency-converter' && inp.id === 'toCurr') {
         defaultData[inp.id] = 'BDT';
       } else if (
-        landingRevenue && 
-        inp.type === 'number' && 
-        (inp.id.toLowerCase().includes('amount') || 
-         inp.id.toLowerCase().includes('principal') || 
-         inp.id.toLowerCase().includes('salary') || 
-         inp.id.toLowerCase().includes('income') || 
-         inp.id.toLowerCase().includes('revenue') || 
+        landingRevenue &&
+        inp.type === 'number' &&
+        (inp.id.toLowerCase().includes('amount') ||
+         inp.id.toLowerCase().includes('principal') ||
+         inp.id.toLowerCase().includes('salary') ||
+         inp.id.toLowerCase().includes('income') ||
+         inp.id.toLowerCase().includes('revenue') ||
          inp.id.toLowerCase().includes('price') ||
          inp.id.toLowerCase().includes('value'))
       ) {
-        // Feed the live pre-calculated landing variable!
         defaultData[inp.id] = Number(landingRevenue);
       } else {
         defaultData[inp.id] = inp.default;
       }
     });
     return defaultData;
+  });
+
+  // Raw string values for number inputs (prevents auto-coercion to 0 when empty)
+  const [rawInputs, setRawInputs] = useState<Record<string, string>>(() => {
+    const raw: Record<string, string> = {};
+    spec.inputs.forEach((inp) => {
+      if (inp.type === 'number') {
+        raw[inp.id] = String(inputs[inp.id] ?? inp.default ?? '');
+      } else {
+        raw[inp.id] = String(inputs[inp.id] ?? inp.default ?? '');
+      }
+    });
+    return raw;
   });
 
   const [apiCurrencies, setApiCurrencies] = useState<Record<string, string>>(FALLBACK_CURRENCIES);
@@ -303,18 +314,28 @@ export default function CalculatorView({
   // Sync inputs with state
   const handleInputChange = (id: string, value: any) => {
     setInputs((prev) => ({ ...prev, [id]: value }));
+    setRawInputs((prev) => ({ ...prev, [id]: String(value ?? '') }));
+  };
+
+  // For number inputs: store raw string, parse to number for state
+  const handleNumberInputChange = (id: string, rawValue: string) => {
+    setRawInputs((prev) => ({ ...prev, [id]: rawValue }));
+    const parsed = rawValue.trim() === '' ? 0 : Number(rawValue);
+    setInputs((prev) => ({ ...prev, [id]: parsed }));
   };
 
   // Reset inputs back to original defaults
   const handleReset = () => {
     const rawDefaults: Record<string, any> = {};
+    const rawStrDefaults: Record<string, string> = {};
     spec.inputs.forEach((inp) => {
       rawDefaults[inp.id] = inp.default;
+      rawStrDefaults[inp.id] = String(inp.default ?? '');
     });
     setInputs(rawDefaults);
+    setRawInputs(rawStrDefaults);
     setIsCopied(false);
     setIsShared(false);
-    // Clear custom URL params
     window.history.replaceState({}, '', window.location.pathname);
   };
 
@@ -323,7 +344,7 @@ export default function CalculatorView({
     if (!result) return;
     const cardsText = result.cards.map((c) => `${c.label}: ${c.value}`).join('\n');
     const inputsText = spec.inputs.map((inp) => `${inp.label}: ${inputs[inp.id]}`).join('\n');
-    const summary = `--- ${spec.name} Report ---\n\n[Parameters]\n${inputsText}\n\n[Results]\n${cardsText}\n\nGenerated via FinCalc.Pro (${currencyCode})`;
+    const summary = `--- ${spec.name} Report ---\n\n[Parameters]\n${inputsText}\n\n[Results]\n${cardsText}\n\nGenerated via CalcCommand (${currencyCode})`;
     
     try {
       await navigator.clipboard.writeText(summary);
@@ -398,9 +419,20 @@ export default function CalculatorView({
           <span className="inline-block rounded-full bg-[var(--accent-light)] px-3 py-1 text-xs font-bold text-[var(--accent-color)] text-nowrap">
             {spec.category.toUpperCase()}
           </span>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
-            {spec.name}
-          </h1>
+          <div className="flex items-center gap-3 mt-2">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
+              {spec.name}
+            </h1>
+            <button
+              onClick={toggleFavorite}
+              disabled={favoriteLoading}
+              className="p-2 rounded-full hover:bg-[var(--accent-light)] transition-colors cursor-pointer select-none active:scale-95 duration-200 print:hidden"
+              title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+              aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+            >
+              <Star className={`w-6 h-6 transition-colors ${isFavorite ? 'fill-amber-400 text-amber-400' : 'text-slate-400 hover:text-amber-400'}`} />
+            </button>
+          </div>
           <p className="mt-2 text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
             {spec.description}
           </p>
@@ -447,8 +479,8 @@ export default function CalculatorView({
                       </span>
                       <input
                         type="number"
-                        value={inputs.amount ?? 1000}
-                        onChange={(e) => handleInputChange('amount', Number(e.target.value))}
+                        value={rawInputs.amount ?? '1000'}
+                        onChange={(e) => handleNumberInputChange('amount', e.target.value)}
                         min="1"
                         max="100000000"
                         className="w-full bg-transparent px-4 text-xs font-mono font-bold text-slate-800 outline-none"
@@ -506,8 +538,8 @@ export default function CalculatorView({
                           <input
                             type="number"
                             id={inp.id}
-                            value={inputs[inp.id] ?? ''}
-                            onChange={(e) => handleInputChange(inp.id, Number(e.target.value))}
+                            value={rawInputs[inp.id] ?? ''}
+                            onChange={(e) => handleNumberInputChange(inp.id, e.target.value)}
                             step={inp.step ?? 1}
                             min={inp.min ?? 0}
                             max={inp.max ?? 10000000000}
@@ -528,7 +560,7 @@ export default function CalculatorView({
                               min={inp.min}
                               max={inp.max}
                               step={inp.step ?? 1}
-                              value={inputs[inp.id] ?? inp.min}
+                              value={Number(rawInputs[inp.id]) || inp.min}
                               onChange={(e) => handleInputChange(inp.id, Number(e.target.value))}
                               className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-[var(--border-color)] accent-[var(--accent-color)]"
                             />

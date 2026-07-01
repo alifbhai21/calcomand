@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Free Account - CalcCommand</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;750&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tealAccent: '#14B8A6',
+                        tealHover: '#0F766E',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- GSAP for premium animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .premium-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+        .teal-blur-radial {
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Header Navigation -->
+    <header class="border-b border-slate-100 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8">
+            <a href="/" class="flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+                <img src="/logo.jpg" alt="CalcCommand Logo" class="h-11 w-11 flex-shrink-0 object-contain">
+                <span class="font-sans text-2xl font-bold leading-none self-center text-slate-900">CalcCommand</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <a href="/" class="text-xs font-bold text-slate-600 hover:text-tealAccent transition-colors uppercase tracking-wider font-mono">
+                    &larr; Back to Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Section Structure -->
+    <main class="flex-grow flex items-center justify-center py-12 md:py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        
+        <!-- Subtle blurred teal background glow behind headings -->
+        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 teal-blur-radial -z-10 pointer-events-none filter blur-2xl rounded-full"></div>
+        <div class="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 teal-blur-radial -z-10 pointer-events-none filter blur-2xl rounded-full"></div>
+
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- LEFT PANEL: Hero Typography & Benefits (Stagger Reveal) -->
+            <div class="lg:col-span-5 space-y-8 select-none">
+                <div class="space-y-4">
+                    <span id="hero-label" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold text-tealAccent bg-tealAccent/10 border border-tealAccent/20 tracking-[0.2em] uppercase font-mono">
+                        💎 GET STARTED
+                    </span>
+                    <h1 id="hero-headline" class="font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold text-slate-900 leading-[1.05] tracking-tight uppercase">
+                        Create Your <br/>
+                        <span class="text-slate-400">Free Account</span>
+                    </h1>
+                    <p id="hero-desc" class="text-slate-500 font-medium text-[15px] max-w-sm leading-relaxed">
+                        Save user calculations, monitor long-term financial metrics, and gain deep insights with personalized planning algorithms.
+                    </p>
+                </div>
+
+                <!-- Benefits List (Staggered) -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <span class="text-[10px] font-bold text-slate-400 tracking-[0.15em] uppercase block font-mono">
+                        PLATFORM PRIVILEGES
+                    </span>
+                    <div class="space-y-3 max-w-md">
+                        <div class="benefit-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100/50 transition-all duration-300">
+                            <div class="flex h-6 w-6 items-center justify-center rounded-full bg-tealAccent/10 border border-tealAccent/20 text-tealAccent">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Save Calculations</h4>
+                                <p class="text-[11px] text-slate-500 font-medium">Auto-save calculations to reference across multiple user devices seamlessly.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100/50 transition-all duration-300">
+                            <div class="flex h-6 w-6 items-center justify-center rounded-full bg-tealAccent/10 border border-tealAccent/20 text-tealAccent">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Access Financial Dashboard</h4>
+                                <p class="text-[11px] text-slate-500 font-medium">Consolidate historical amortization tables and tax schedules inside a sleek terminal.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100/50 transition-all duration-300">
+                            <div class="flex h-6 w-6 items-center justify-center rounded-full bg-tealAccent/10 border border-tealAccent/20 text-tealAccent">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Track Financial Goals</h4>
+                                <p class="text-[11px] text-slate-500 font-medium">Receive automatic thresholds for compounding goals and high-yield milestone rates.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100/50 transition-all duration-300">
+                            <div class="flex h-6 w-6 items-center justify-center rounded-full bg-tealAccent/10 border border-tealAccent/40 text-tealAccent">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Personalized Calculator Experience</h4>
+                                <p class="text-[11px] text-slate-500 font-medium">Enforce regional defaults (currency, tax bracket splits) automatically globally.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Registration Form Card (Slide Up) -->
+            <div id="auth-card" class="lg:col-span-7 w-full max-w-lg mx-auto">
+                <div class="bg-white border border-slate-200/80 rounded-[24px] premium-shadow p-8 sm:p-10 transition-all duration-300 relative overflow-hidden hover:border-tealAccent/30">
+                    
+                    <!-- Top Gradient Stripe -->
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-tealAccent/40 to-tealAccent"></div>
+
+                    <!-- Alerts -->
+                    <div id="alert-error" class="hidden mb-6 p-4 rounded-xl bg-rose-50 border border-rose-100 flex items-start gap-3 text-xs text-rose-700 font-medium">
+                        <i data-lucide="alert-circle" class="w-4.5 h-4.5 text-rose-500 shrink-0 mt-0.5"></i>
+                        <span id="error-message">Database index constraints rejected this registration profile.</span>
+                    </div>
+
+                    <div id="alert-success" class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 flex items-start gap-3 text-xs text-emerald-800 font-medium">
+                        <i data-lucide="check-circle" class="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span>Account created successfully! Syncing credentials and launching onboarding...</span>
+                    </div>
+
+                    <form id="signup-form" class="space-y-4">
+                        
+                        <!-- Full Name Field -->
+                        <div class="space-y-1.5">
+                            <label for="fullName" class="text-xs font-bold text-slate-600 block uppercase tracking-wide">Full Name</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i data-lucide="user" class="w-4 h-4"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    name="fullName" 
+                                    required 
+                                    placeholder="Sarah Jenkins" 
+                                    class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-sm font-semibold text-slate-800 pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-tealAccent transition-all outline-none"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="space-y-1.5">
+                            <label for="email" class="text-xs font-bold text-slate-600 block uppercase tracking-wide">Email Address</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </span>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    required 
+                                    placeholder="sarah@corp.com" 
+                                    class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-sm font-semibold text-slate-800 pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-tealAccent transition-all outline-none"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Password Field Grid layout -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Password Input -->
+                            <div class="space-y-1.5">
+                                <label for="password" class="text-xs font-bold text-slate-600 block uppercase tracking-wide">Password</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i data-lucide="lock" class="w-4 h-4"></i>
+                                    </span>
+                                    <input 
+                                        type="password" 
+                                        id="password" 
+                                        name="password" 
+                                        required 
+                                        placeholder="••••••••" 
+                                        class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-sm font-semibold text-slate-800 pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 focus:border-tealAccent transition-all outline-none"
+                                    >
+                                    <button 
+                                        type="button" 
+                                        id="toggle-password" 
+                                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-tealAccent transition-colors select-none"
+                                    >
+                                        <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="space-y-1.5">
+                                <label for="confirm-password" class="text-xs font-bold text-slate-600 block uppercase tracking-wide">Confirm Password</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i data-lucide="lock" class="w-4 h-4"></i>
+                                    </span>
+                                    <input 
+                                        type="password" 
+                                        id="confirm-password" 
+                                        name="confirmPassword" 
+                                        required 
+                                        placeholder="••••••••" 
+                                        class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-sm font-semibold text-slate-800 pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-tealAccent transition-all outline-none"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real-time Password Rules UX & Strength meter -->
+                        <div class="space-y-2.5 bg-slate-50 border border-slate-100 p-4 rounded-xl">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                                <span class="uppercase tracking-wide">Password Strength</span>
+                                <span id="strength-label" class="text-slate-400 uppercase font-mono font-extrabold">Weak</span>
+                            </div>
+                            
+                            <!-- Progress multi bar segment -->
+                            <div class="h-1.5 w-full bg-slate-200/60 rounded-full overflow-hidden flex gap-0.5">
+                                <div id="bar-1" class="h-full w-1/4 bg-slate-300 transition-colors duration-300"></div>
+                                <div id="bar-2" class="h-full w-1/4 bg-slate-300 transition-colors duration-300"></div>
+                                <div id="bar-3" class="h-full w-1/4 bg-slate-300 transition-colors duration-300"></div>
+                                <div id="bar-4" class="h-full w-1/4 bg-slate-300 transition-colors duration-300"></div>
+                            </div>
+
+                            <!-- Visual Rules List -->
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-1.5 text-[10px] font-semibold text-slate-400 border-t border-slate-200/50">
+                                <div id="rule-len" class="flex items-center gap-1.5 duration-250 transition-all">
+                                    <i data-lucide="circle" class="w-3 h-3 text-slate-300 rule-icon shrink-0"></i>
+                                    <span>At least 8 characters</span>
+                                </div>
+                                <div id="rule-upper" class="flex items-center gap-1.5 duration-250 transition-all">
+                                    <i data-lucide="circle" class="w-3 h-3 text-slate-300 rule-icon shrink-0"></i>
+                                    <span>One uppercase letter</span>
+                                </div>
+                                <div id="rule-lower" class="flex items-center gap-1.5 duration-250 transition-all">
+                                    <i data-lucide="circle" class="w-3 h-3 text-slate-300 rule-icon shrink-0"></i>
+                                    <span>One lowercase letter</span>
+                                </div>
+                                <div id="rule-num" class="flex items-center gap-1.5 duration-250 transition-all">
+                                    <i data-lucide="circle" class="w-3 h-3 text-slate-300 rule-icon shrink-0"></i>
+                                    <span>One number digit</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Agree terms Checkbox -->
+                        <div class="flex items-start gap-2.5 pt-1 select-none">
+                            <input 
+                                type="checkbox" 
+                                id="agree-terms" 
+                                name="agreeTerms" 
+                                required
+                                class="h-4 w-4 mt-0.5 rounded border-slate-300 text-tealAccent focus:ring-tealAccent cursor-pointer accent-tealAccent"
+                            >
+                            <label for="agree-terms" class="text-[11px] font-semibold text-slate-500 cursor-pointer leading-tight">
+                                I verify authorization agreement to the <a href="#" class="text-tealAccent hover:underline font-bold">Privacy Policy</a> and <a href="#" class="text-tealAccent hover:underline font-bold">Terms &amp; Conditions</a>.
+                            </label>
+                        </div>
+
+                        <!-- Actions Area -->
+                        <button 
+                            type="submit" 
+                            id="btn-submit"
+                            class="w-full bg-tealAccent hover:bg-tealHover text-white font-extrabold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-md transition-all duration-300 active:scale-[0.98] cursor-pointer font-mono inline-flex items-center justify-center gap-2"
+                        >
+                            <span id="btn-text">Create Account &rarr;</span>
+                            <div id="btn-spinner" class="hidden h-4.5 w-4.5 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
+                        </button>
+                    </form>
+
+                    <!-- Switch auth footer link -->
+                    <div class="mt-6 pt-5 border-t border-slate-100 text-center select-none">
+                        <p class="text-xs font-medium text-slate-500">
+                            Already have an account? 
+                            <a href="/auth/login.html" class="font-extrabold text-tealAccent hover:text-tealHover transition-colors uppercase tracking-wider font-mono text-[11px] ml-1">Sign In &rarr;</a>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Disclaimer Page Footer -->
+    <footer class="border-t border-slate-100 bg-white py-12 select-none">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-8 text-[13px] font-semibold text-slate-500">
+                <div class="flex flex-wrap gap-x-6 gap-y-2">
+                    <a href="/" class="hover:text-tealAccent transition-colors">Home</a>
+                    <a href="/#calculators-catalog-section" class="hover:text-tealAccent transition-colors">Calculators</a>
+                    <a href="/#about-section" class="hover:text-tealAccent transition-colors">About</a>
+                    <a href="/#contact-section" class="hover:text-tealAccent transition-colors">Contact</a>
+                </div>
+                <div class="md:text-right text-xs text-slate-400 font-normal">
+                    &copy; 2026 CalcCommand. All rights reserved.
+                </div>
+            </div>
+            
+            <p class="text-[10px] text-slate-400 font-medium leading-relaxed border-t border-slate-50 pt-6">
+                Disclaimer: CalcCommand provides financial estimates for informational purposes only and does not constitute official financial, tax, legal, or investment advice. Always verify with certified advisory professionals before enacting portfolio placements or tax planning routes.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripting for validation UX + strength checking + GSAP Sequence -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide
+            lucide.createIcons();
+
+            // Password Toggle Interactivity
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirm-password');
+            const togglePasswordBtn = document.getElementById('toggle-password');
+            const eyeIconObj = document.getElementById('eye-icon');
+
+            togglePasswordBtn.addEventListener('click', () => {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    confirmPasswordInput.type = 'text';
+                    eyeIconObj.setAttribute('data-lucide', 'eye-off');
+                } else {
+                    passwordInput.type = 'password';
+                    confirmPasswordInput.type = 'password';
+                    eyeIconObj.setAttribute('data-lucide', 'eye');
+                }
+                lucide.createIcons();
+            });
+
+            // GSAP Sequence Animations
+            gsap.from('#hero-label', { duration: 0.5, y: -20, opacity: 0, ease: 'power3.out' });
+            gsap.from('#hero-headline', { duration: 0.6, y: 20, scale: 0.96, opacity: 0, delay: 0.1, ease: 'power3.out' });
+            gsap.from('#hero-desc', { duration: 0.5, y: 15, opacity: 0, delay: 0.25, ease: 'power3.out' });
+            gsap.from('.benefit-item', { duration: 0.4, y: 15, opacity: 0, stagger: 0.08, delay: 0.35, ease: 'power3.out' });
+            gsap.from('#auth-card', { duration: 0.65, y: 30, opacity: 0, delay: 0.45, ease: 'power3.out' });
+
+            // Password strength and rule checker UX
+            const bar1 = document.getElementById('bar-1');
+            const bar2 = document.getElementById('bar-2');
+            const bar3 = document.getElementById('bar-3');
+            const bar4 = document.getElementById('bar-4');
+            const strengthLabel = document.getElementById('strength-label');
+
+            const ruleLen = document.getElementById('rule-len');
+            const ruleUpper = document.getElementById('rule-upper');
+            const ruleLower = document.getElementById('rule-lower');
+            const ruleNum = document.getElementById('rule-num');
+
+            function updateRuleUI(ele, met) {
+                const icon = ele.querySelector('.rule-icon');
+                if (met) {
+                    ele.classList.add('text-tealAccent');
+                    ele.classList.remove('text-slate-400');
+                    icon.setAttribute('data-lucide', 'check-circle-2');
+                    icon.classList.add('text-tealAccent');
+                } else {
+                    ele.classList.remove('text-tealAccent');
+                    ele.classList.add('text-slate-400');
+                    icon.setAttribute('data-lucide', 'circle');
+                    icon.classList.remove('text-tealAccent');
+                }
+            }
+
+            passwordInput.addEventListener('input', () => {
+                const val = passwordInput.value;
+                
+                // Track matches
+                const hasLen = val.length >= 8;
+                const hasUpper = /[A-Z]/.test(val);
+                const hasLower = /[a-z]/.test(val);
+                const hasNum = /\d/.test(val);
+
+                updateRuleUI(ruleLen, hasLen);
+                updateRuleUI(ruleUpper, hasUpper);
+                updateRuleUI(ruleLower, hasLower);
+                updateRuleUI(ruleNum, hasNum);
+                
+                // Re-instantiate icons
+                lucide.createIcons();
+
+                // Compute strength rating: 0 - 4
+                let score = 0;
+                if (hasLen) score++;
+                if (hasUpper && hasLower) score++;
+                if (hasNum) score++;
+                if (val.length >= 12 && hasNum && hasUpper && hasLower) score++;
+
+                // Reset bars
+                bar1.className = "h-full w-1/4 transition-colors duration-300 " + (score >= 1 ? (score === 1 ? "bg-rose-400" : score === 2 ? "bg-amber-400" : "bg-tealAccent") : "bg-slate-300");
+                bar2.className = "h-full w-1/4 transition-colors duration-300 " + (score >= 2 ? (score === 2 ? "bg-amber-400" : "bg-tealAccent") : "bg-slate-300");
+                bar3.className = "h-full w-1/4 transition-colors duration-300 " + (score >= 3 ? "bg-tealAccent" : "bg-slate-300");
+                bar4.className = "h-full w-1/4 transition-colors duration-300 " + (score >= 4 ? "bg-tealAccent" : "bg-slate-300");
+
+                // Label update
+                if (val.length === 0) {
+                    strengthLabel.textContent = "Weak";
+                    strengthLabel.className = "text-slate-400 font-mono font-extrabold uppercase";
+                } else if (score <= 1) {
+                    strengthLabel.textContent = "Weak";
+                    strengthLabel.className = "text-rose-500 font-mono font-extrabold uppercase animate-pulse";
+                } else if (score === 2) {
+                    strengthLabel.textContent = "Moderate";
+                    strengthLabel.className = "text-amber-500 font-mono font-extrabold uppercase";
+                } else if (score === 3) {
+                    strengthLabel.textContent = "Strong";
+                    strengthLabel.className = "text-tealAccent font-mono font-extrabold uppercase";
+                } else {
+                    strengthLabel.textContent = "Secure 💎";
+                    strengthLabel.className = "text-tealAccent font-mono font-extrabold uppercase";
+                }
+            });
+
+            // Form Submit Interactivity
+            const form = document.getElementById('signup-form');
+            const errorAlert = document.getElementById('alert-error');
+            const errorMsg = document.getElementById('error-message');
+            const successAlert = document.getElementById('alert-success');
+            const btnSubmit = document.getElementById('btn-submit');
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errorAlert.classList.add('hidden');
+                successAlert.classList.add('hidden');
+
+                const fullName = document.getElementById('fullName').value;
+                const email = document.getElementById('email').value;
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+
+                // Client-side Match Check
+                if (password !== confirmPassword) {
+                    errorMsg.textContent = "Confirmation mismatch: Passwords do not match. Please verify both elements.";
+                    errorAlert.classList.remove('hidden');
+                    return;
+                }
+
+                // Password requirement validations
+                const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+                if (!passwordRegex.test(password)) {
+                    errorMsg.textContent = "Security Notice: Your password does not fulfill the required strength rules.";
+                    errorAlert.classList.remove('hidden');
+                    return;
+                }
+
+                // Loading UX State
+                btnSubmit.disabled = true;
+                btnText.textContent = "Creating Profile...";
+                btnSpinner.classList.remove('hidden');
+
+                try {
+                    const response = await fetch('/api/auth/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ fullName, email, password })
+                    });
+
+                    const rdata = await response.json();
+
+                    if (response.ok && rdata.success) {
+                        // Success State
+                        successAlert.classList.remove('hidden');
+                        
+                        // Save session details
+                        sessionStorage.setItem('authorizedUser', JSON.stringify(rdata.user));
+                        
+                        setTimeout(() => {
+                            window.location.href = '/onboarding';
+                        }, 1200);
+                    } else {
+                        // Failure State
+                        errorMsg.textContent = rdata.error || 'Server rejected registration due to constraints.';
+                        errorAlert.classList.remove('hidden');
+                        btnSubmit.disabled = false;
+                        btnText.textContent = "Create Account →";
+                        btnSpinner.classList.add('hidden');
+                    }
+                } catch (err) {
+                    errorMsg.textContent = 'Server connectivity error occurred. Account placement failed.';
+                    errorAlert.classList.remove('hidden');
+                    btnSubmit.disabled = false;
+                    btnText.textContent = "Create Account →";
+                    btnSpinner.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -8,5 +8,15 @@
     "pageViews": 10,
     "desktopViews": 10,
     "referralTraffic": 10
+  },
+  {
+    "_id": "mock_fc1wru43i",
+    "createdAt": "2026-07-01T08:50:06.183Z",
+    "updatedAt": "2026-07-01T08:50:27.718Z",
+    "toolId": "general",
+    "date": "2026-07-01",
+    "pageViews": 4,
+    "desktopViews": 4,
+    "referralTraffic": 4
   }
 ]

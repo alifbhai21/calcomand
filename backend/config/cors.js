@@ -33,8 +33,8 @@ function buildCorsOptions() {
       callback(new Error(`CORS: Origin '${requestOrigin}' is not allowed`));
     },
     credentials: true,
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'x-admin-secret'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'x-admin-secret'],
     optionsSuccessStatus: 200, // Some browsers (IE11) choke on 204
   };
 }

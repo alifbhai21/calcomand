@@ -1,0 +1,7 @@
+
+{
+"name": "CalcCommand",
+"description": "An SEO-focused financial calculation suite containing 30 free online financial calculators for loans, taxes, investments & mortgages with live interactive graphs.",
+"requestFramePermissions": [],
+"majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

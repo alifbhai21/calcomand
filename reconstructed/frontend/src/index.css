@@ -1,0 +1,447 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Oswald:wght@500;700;800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+--font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+--font-display: "Antonio", "Oswald", sans-serif;
+--font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom styles for professional financial app */
+:root {
+--font-sans: "Inter", system-ui, -apple-system, sans-serif;
+--font-mono: "JetBrains Mono", monospace;
+
+/* Slate & Blue Theme - Light Mode */
+--bg-app: #ffffff; /* pure white background */
+--bg-surface: #ffffff;
+--bg-surface-hover: #ffffff; 
+--border-color: #e5e7eb; /* gray-200 or slate-200 matching #E5E7EB */
+--border-focus: #14B8A6; /* Accent */
+--text-main: #0F172A; /* Primary text */
+--text-secondary: #64748B; /* Secondary text */
+--text-muted: #64748B; /* Secondary text */
+
+--accent-color: #14B8A6; /* Accent */
+--accent-light: #f0fdfa; 
+--accent-dark: #0F766E; /* Hover Accent */
+
+--danger-color: #ef4444; 
+--danger-light: #fef2f2; 
+--success-color: #14B8A6; 
+--success-light: #f0fdfa; 
+
+--shadow-sm: 0 4px 20px rgba(0,0,0,0.04);
+--shadow-md: 0 4px 20px rgba(0,0,0,0.04);
+--shadow-lg: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+html.dark {
+/* Slate & Blue Theme - Force White as requested */
+--bg-app: #ffffff; 
+--bg-surface: #ffffff;
+--bg-surface-hover: #ffffff; 
+--border-color: #e5e7eb; 
+--border-focus: #14B8A6; 
+--text-main: #0F172A; 
+--text-secondary: #64748B; 
+--text-muted: #64748B; 
+
+--accent-color: #14B8A6; 
+--accent-light: #f0fdfa; 
+--accent-dark: #0F766E; 
+
+--danger-color: #ef4444; 
+--danger-light: #fef2f2; 
+--success-color: #14B8A6; 
+--success-light: #f0fdfa; 
+
+--shadow-sm: 0 4px 20px rgba(0,0,0,0.04);
+--shadow-md: 0 4px 20px rgba(0,0,0,0.04);
+--shadow-lg: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+body {
+background-color: var(--bg-app);
+color: var(--text-main);
+font-family: var(--font-sans);
+transition: background-color 0.2s ease, color 0.2s ease;
+overflow-x: hidden;
+}
+
+/* Custom styled numeric fonts for perfect tabular layouts */
+.tabular-nums {
+font-family: var(--font-mono);
+font-variant-numeric: tabular-nums;
+font-feature-settings: "tnum";
+}
+
+/* Custom Scrollbar for Vercel minimalist vibe */
+::-webkit-scrollbar {
+width: 6px;
+height: 6px;
+}
+::-webkit-scrollbar-track {
+background: transparent;
+}
+::-webkit-scrollbar-thumb {
+background: var(--border-color);
+border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: var(--text-muted);
+}
+
+/* Base custom interactive element focus styles */
+input, select, textarea {
+outline: none;
+}
+
+/* Active transitions */
+.transition-all-custom {
+transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Neo Brutalist Search Input Styles */
+.neo-input-container {
+position: relative;
+width: 100%;
+max-width: 480px;
+margin: 0 auto;
+}
+
+.neo-input {
+width: 100%;
+height: 60px;
+padding: 12px 24px 12px 16px;
+font-size: 18px;
+font-family: "Courier New", monospace;
+color: #000;
+background-color: #fff;
+border: 4px solid #000;
+border-radius: 0;
+outline: none;
+transition: all 0.3s ease;
+box-shadow: 8px 8px 0 #000;
+}
+
+.neo-input::placeholder {
+color: #888;
+}
+
+.neo-input:hover {
+transform: translate(-4px, -4px);
+box-shadow: 12px 12px 0 #000;
+}
+
+.neo-input:focus {
+background-color: #010101;
+color: #fff;
+border-color: #d6d9dd;
+}
+
+.neo-input:focus::placeholder {
+color: #fff;
+}
+
+@keyframes shake {
+0% {
+transform: translateX(0);
+}
+25% {
+transform: translateX(-5px) rotate(-5deg);
+}
+50% {
+transform: translateX(5px) rotate(5deg);
+}
+75% {
+transform: translateX(-5px) rotate(-5deg);
+}
+100% {
+transform: translateX(0);
+}
+}
+
+.neo-input:focus {
+animation: shake 0.5s ease-in-out;
+}
+
+@keyframes glitch {
+0% {
+transform: none;
+opacity: 1;
+}
+7% {
+transform: skew(-0.5deg, -0.9deg);
+opacity: 0.75;
+}
+10% {
+transform: none;
+opacity: 1;
+}
+27% {
+transform: none;
+opacity: 1;
+}
+30% {
+transform: skew(0.8deg, -0.1deg);
+opacity: 0.75;
+}
+35% {
+transform: none;
+opacity: 1;
+}
+52% {
+transform: none;
+opacity: 1;
+}
+55% {
+transform: skew(-1deg, 0.2deg);
+opacity: 0.75;
+}
+58% {
+transform: none;
+opacity: 1;
+}
+72% {
+transform: none;
+opacity: 1;
+}
+75% {
+transform: skew(0.4deg, 1deg);
+opacity: 0.75;
+}
+80% {
+transform: none;
+opacity: 1;
+}
+100% {
+transform: none;
+opacity: 1;
+}
+}
+
+.neo-input:not(:placeholder-shown) {
+animation: glitch 1s linear infinite;
+font-weight: bold;
+letter-spacing: 1px;
+text-shadow: 0px 0px 0 #000;
+}
+
+.neo-input-container::after {
+content: "|";
+position: absolute;
+right: 18px;
+top: 50%;
+transform: translateY(-50%);
+color: #000;
+font-family: "Courier New", monospace;
+font-size: 20px;
+font-weight: bold;
+animation: blink-caret 0.7s step-end infinite;
+pointer-events: none;
+}
+
+@keyframes blink-caret {
+50% {
+opacity: 0;
+}
+}
+
+/* Change caret color when input is focused */
+.neo-input-container:focus-within::after {
+color: #fff;
+}
+
+/* Minimalist Navigation Menu/Tab Styles (Apple/Stripe/Vercel inspired) */
+.minimal-nav-tab {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+color: #64748b; /* Slate 500 */
+font-family: inherit;
+font-weight: 500;
+background: transparent;
+border: none;
+cursor: pointer;
+outline: none;
+transition: all 0.25s ease;
+border-radius: 8px;
+}
+
+.minimal-nav-tab:hover {
+color: #4338CA; /* Indigo hover color */
+background-color: rgba(99, 102, 241, 0.05); /* Soft premium background fade */
+transform: translateY(-0.5px);
+}
+
+.minimal-nav-tab.active {
+color: #6D28D9; /* Primary deep violet */
+font-weight: 700;
+background-color: rgba(109, 40, 217, 0.06); /* Sophisticated light violet backdrop tint */
+}
+
+/* Underline animated bar */
+.minimal-nav-tab::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 50%;
+width: 0;
+height: 2px;
+background-color: #6D28D9;
+transition: all 0.25s ease;
+transform: translateX(-50%);
+}
+
+.minimal-nav-tab:hover::after {
+width: 60%;
+background-color: #4338CA;
+}
+
+.minimal-nav-tab.active::after {
+width: 75%;
+background-color: #6D28D9;
+}
+
+/* Premium Calculator Card */
+.premium-calc-card {
+position: relative;
+background-color: #ffffff;
+border: 1px solid #E5E7EB; /* slate-200 / gray-200 matching #E5E7EB */
+border-radius: 20px;
+padding: 24px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+cursor: pointer;
+overflow: hidden;
+perspective: 1000px;
+transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
+border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+/* 1. Entire card lift and premium shadow update on hover */
+.premium-calc-card:hover {
+transform: translateY(-6px);
+border-color: #14B8A6; /* Accent color #14B8A6 */
+box-shadow: 0 12px 30px rgba(20, 184, 166, 0.08); /* Accent-tinted soft shadow */
+}
+
+/* 2. Soft background glow of accent colors on hover */
+.premium-calc-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.04) 0%, rgba(20, 184, 166, 0) 65%),
+radial-gradient(circle at bottom left, rgba(15, 118, 110, 0.03) 0%, rgba(15, 118, 110, 0) 55%);
+opacity: 0;
+transition: opacity 300ms ease;
+z-index: 0;
+pointer-events: none;
+}
+
+.premium-calc-card:hover::before {
+opacity: 1;
+}
+
+/* Ensure card content coordinates lie above gradient glows */
+.premium-calc-card > * {
+position: relative;
+z-index: 1;
+}
+
+/* 3. Icon Animation (Emoji Container) */
+.premium-calc-card .card-emoji-container {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-calc-card:hover .card-emoji-container {
+transform: scale(1.15) rotate(4deg);
+}
+
+/* 4. Title Animation using premium typography scaling and modern letter-spacing reveal */
+.premium-calc-card .card-title {
+font-size: 14px;
+font-weight: 800;
+color: #0F172A; /* Primary Text #0F172A */
+letter-spacing: -0.015em;
+transform-origin: left center;
+transition: transform 250ms cubic-bezier(0.16, 1, 0.1, 1),
+color 250ms cubic-bezier(0.16, 1, 0.1, 1),
+letter-spacing 250ms cubic-bezier(0.16, 1, 0.1, 1);
+}
+
+.premium-calc-card:hover .card-title {
+color: #14B8A6; /* Accent color */
+transform: scale(1.02) translate3d(2px, 0, 0);
+letter-spacing: 0.01em;
+}
+
+/* Accessibility: respects prefers-reduced-motion perfectly */
+@media (prefers-reduced-motion: reduce) {
+.premium-calc-card,
+.premium-calc-card:hover,
+.premium-calc-card .card-emoji-container,
+.premium-calc-card:hover .card-emoji-container,
+.premium-calc-card .card-title,
+.premium-calc-card:hover .card-title {
+transform: none !important;
+transition: none !important;
+letter-spacing: inherit !important;
+}
+}
+
+/* Elevated Section Container Style */
+.elevated-section-container {
+background: #FFFFFF !important;
+border: 1px solid rgba(15, 23, 42, 0.08) !important;
+border-radius: 24px !important;
+box-shadow:
+0 10px 30px rgba(0,0,0,0.04),
+0 2px 10px rgba(0,0,0,0.03) !important;
+padding: 48px !important; /* Desktop: 48px-64px */
+margin-bottom: 96px !important; /* 80px-120px */
+transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease !important;
+position: relative;
+overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+.elevated-section-container {
+padding: 64px !important;
+margin-bottom: 110px !important;
+}
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+.elevated-section-container {
+padding: 40px !important;
+margin-bottom: 90px !important;
+}
+}
+
+@media (max-width: 767px) {
+.elevated-section-container {
+padding: 24px !important;
+margin-bottom: 80px !important;
+}
+}
+
+.elevated-section-container:hover {
+transform: translateY(-4px) !important;
+box-shadow:
+0 20px 40px rgba(0,0,0,0.08),
+0 8px 20px rgba(0,0,0,0.06) !important;
+border-color: rgba(20, 184, 166, 0.3) !important;
+}

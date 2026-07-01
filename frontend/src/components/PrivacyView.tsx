@@ -103,7 +103,7 @@ export default function PrivacyView({ onBack }: PrivacyViewProps) {
             1. Introduction &amp; Overview
           </h2>
           <p>
-            Welcome to FinCalc Pro (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;). We operate the FinCalc Pro platform. We value your digital security and privacy above everything. This privacy documents outlines what exact data we capture, how it is referenced by third-party advertising vendors such as Google AdSense, cookie policies, and your legal administrative resource paths.
+            Welcome to CalcCommand (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;). We operate the CalcCommand platform. We value your digital security and privacy above everything. This privacy documents outlines what exact data we capture, how it is referenced by third-party advertising vendors such as Google AdSense, cookie policies, and your legal administrative resource paths.
           </p>
         </div>
 
@@ -113,7 +113,7 @@ export default function PrivacyView({ onBack }: PrivacyViewProps) {
             2. Information We Collect
           </h2>
           <p>
-            FinCalc Pro is structured to protect user identities:
+            CalcCommand is structured to protect user identities:
           </p>
           <ul className="list-disc pl-5 my-2 space-y-1">
             <li>
@@ -144,7 +144,7 @@ export default function PrivacyView({ onBack }: PrivacyViewProps) {
             4. Google AdSense &amp; Third-Party Vendors
           </h2>
           <p>
-            Google AdSense is integrated on FinCalc Pro to display tailored web banners:
+            Google AdSense is integrated on CalcCommand to display tailored web banners:
           </p>
           <ul className="list-disc pl-5 my-2 space-y-2">
             <li>
@@ -199,14 +199,14 @@ export default function PrivacyView({ onBack }: PrivacyViewProps) {
           <p>
             For privacy audits or compliance-related reviews, send direct queries to our Data Privacy Officer:
             <br />• <strong>Email:</strong> compliance@fincalc.pro
-            <br />• <strong>Legal Address:</strong> FinCalc Pro Compliance LLC, 84 Financial District Suite 400, Boston, MA 02110
+            <br />• <strong>Legal Address:</strong> CalcCommand Compliance LLC, 84 Financial District Suite 400, Boston, MA 02110
           </p>
         </div>
       </section>
 
       {/* Footer */}
       <footer className="mt-12 pt-8 border-t border-slate-100 italic text-slate-400 text-xs font-semibold flex items-center justify-between">
-        <span>© 2026 FinCalc Pro. Fully Certified.</span>
+        <span>© 2026 CalcCommand. Fully Certified.</span>
         <button
           onClick={onBack}
           className="px-5 py-2.5 border border-slate-200 hover:border-[#0D9488] bg-slate-50 rounded-xl text-slate-600 hover:text-[#0D9488] cursor-pointer font-bold text-xs font-sans transition-all duration-150"

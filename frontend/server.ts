@@ -62,10 +62,10 @@ app.post('/api/auth/login', async (req, res) => {
     
     const data = await response.json();
     
-    // Forward Set-Cookie headers
-    const setCookie = response.headers.get('set-cookie');
-    if (setCookie) {
-      res.setHeader('Set-Cookie', setCookie);
+    // Forward Set-Cookie headers — getSetCookie() returns each cookie as a separate array entry
+    const setCookies: string[] = (response.headers as any).getSetCookie?.() || [];
+    if (setCookies.length > 0) {
+      res.setHeader('Set-Cookie', setCookies);
     }
     
     res.status(response.status).json(data);
@@ -292,6 +292,29 @@ app.get('/api/analytics/tool/:toolId', async (req, res) => {
     res.status(500).json({ success: false, error: 'Failed to retrieve tool analytics' });
   }
 });
+
+// Admin API proxy routes
+app.get('/api/admin/stats', (req, res) => proxyToBackend(req, res, '/api/admin/stats'));
+app.get('/api/admin/users', (req, res) => proxyToBackend(req, res, '/api/admin/users'));
+app.get('/api/admin/users/:id', (req, res) => proxyToBackend(req, res, `/api/admin/users/${req.params.id}`));
+app.patch('/api/admin/users/:id/role', (req, res) => proxyToBackend(req, res, `/api/admin/users/${req.params.id}/role`));
+app.patch('/api/admin/users/:id/status', (req, res) => proxyToBackend(req, res, `/api/admin/users/${req.params.id}/status`));
+app.delete('/api/admin/users/:id', (req, res) => proxyToBackend(req, res, `/api/admin/users/${req.params.id}`));
+app.get('/api/admin/history', (req, res) => proxyToBackend(req, res, '/api/admin/history'));
+app.delete('/api/admin/history/:id', (req, res) => proxyToBackend(req, res, `/api/admin/history/${req.params.id}`));
+app.get('/api/admin/saved', (req, res) => proxyToBackend(req, res, '/api/admin/saved'));
+app.get('/api/admin/favorites', (req, res) => proxyToBackend(req, res, '/api/admin/favorites'));
+app.get('/api/admin/analytics', (req, res) => proxyToBackend(req, res, '/api/admin/analytics'));
+app.get('/api/admin/analytics/summary', (req, res) => proxyToBackend(req, res, '/api/admin/analytics/summary'));
+app.get('/api/admin/notifications', (req, res) => proxyToBackend(req, res, '/api/admin/notifications'));
+app.get('/api/admin/subscriptions', (req, res) => proxyToBackend(req, res, '/api/admin/subscriptions'));
+app.get('/api/admin/payments', (req, res) => proxyToBackend(req, res, '/api/admin/payments'));
+app.get('/api/admin/collections', (req, res) => proxyToBackend(req, res, '/api/admin/collections'));
+app.get('/api/admin/collections/:name', (req, res) => proxyToBackend(req, res, `/api/admin/collections/${req.params.name}`));
+app.get('/api/admin/search', (req, res) => proxyToBackend(req, res, '/api/admin/search'));
+app.get('/api/admin/charts/user-growth', (req, res) => proxyToBackend(req, res, '/api/admin/charts/user-growth'));
+app.get('/api/admin/charts/calculations', (req, res) => proxyToBackend(req, res, '/api/admin/charts/calculations'));
+app.get('/api/admin/charts/calculator-popularity', (req, res) => proxyToBackend(req, res, '/api/admin/charts/calculator-popularity'));
 
 // 10. API ADMIN QUICK ACTIONS - SITEMAP (POST /api/admin/sitemap)
 app.post('/api/admin/sitemap', (req, res) => {

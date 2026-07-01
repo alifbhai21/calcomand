@@ -21,13 +21,13 @@ export default function AboutView({ onBack, onNavigateToCalculator }: AboutViewP
       {/* Hero Badge & Header */}
       <header className="mb-10 text-center sm:text-left">
         <span className="text-[10px] font-black tracking-widest text-[#14B8A6] bg-[#14B8A6]/5 py-1.5 px-3 rounded-full uppercase border border-[#14B8A6]/10">
-          About FinCalc Pro
+          About CalcCommand
         </span>
         <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
           Helping People Make Smarter Financial Decisions
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-slate-600 font-medium">
-          FinCalc Pro is a premier, independent web-based financial modeling and calculation portal. We provide 30 mathematical engines spanning mortgages, consumer loans, retirement projection arrays, annual wage take-home yields, small business break-even analysis, and personal budgets. Totally free, optimized, and processed instantly.
+          CalcCommand is a premier, independent web-based financial modeling and calculation portal. We provide 30 mathematical engines spanning mortgages, consumer loans, retirement projection arrays, annual wage take-home yields, small business break-even analysis, and personal budgets. Totally free, optimized, and processed instantly.
         </p>
       </header>
 
@@ -70,7 +70,7 @@ export default function AboutView({ onBack, onNavigateToCalculator }: AboutViewP
           1. Our Mission: Promoting Universal Financial Literacy
         </h2>
         <p>
-          At FinCalc Pro, we believe that high-quality, actionable financial information should be accessible to everyone, not just institutional analysts or wealthy private clients. High-interest rates, complex compounding timelines, rising tax brackets, and multi-option loan schedules are highly complex variables. Without precision tools, everyday consumers make expensive borrowing errors.
+          At CalcCommand, we believe that high-quality, actionable financial information should be accessible to everyone, not just institutional analysts or wealthy private clients. High-interest rates, complex compounding timelines, rising tax brackets, and multi-option loan schedules are highly complex variables. Without precision tools, everyday consumers make expensive borrowing errors.
         </p>
         <p>
           Our mission is to bridge this knowledge gap. By supplying streamlined calculators paired with actionable, non-jargon explanatory content, we help people confidently budget their monthly mortgages, anticipate retirement nests, project student debt relief tracks, and calculate tax yields correctly.
@@ -136,7 +136,7 @@ export default function AboutView({ onBack, onNavigateToCalculator }: AboutViewP
           4. Our Commitment to Data Integrity & Non-Ad Bias
         </h2>
         <p>
-          Many standard calculators are sponsored secretly by financial institutions, intentionally rigging loan inputs to recommend specific high-interest refinancing deals. FinCalc Pro is completely independent. We do not sell financial products, we do not issue mortgages, and we do not benefit from representing any loan structure over another.
+          Many standard calculators are sponsored secretly by financial institutions, intentionally rigging loan inputs to recommend specific high-interest refinancing deals. CalcCommand is completely independent. We do not sell financial products, we do not issue mortgages, and we do not benefit from representing any loan structure over another.
         </p>
         <p>
           Our values center on serving pure, objective mathematical outputs. You can rely on us to deliver the cold, hard numbers so that you have total control when speaking to bank sales agents, real estate brokers, or investment advisors.
@@ -146,7 +146,7 @@ export default function AboutView({ onBack, onNavigateToCalculator }: AboutViewP
           5. General Educational Disclaimer
         </h2>
         <p className="bg-red-50/50 border border-red-100 rounded-xl p-4 text-xs font-semibold text-slate-600 leading-relaxed italic">
-          Disclaimer: All calculations, projections, timelines, and comparisons supplied by FinCalc Pro are provided strictly for educational and informational purposes. They represent mathematical estimations based on generic rates and standard national algorithms and do not constitute formal tax advice, investment counseling, legal backing, or qualified mortgage authorization. Interest rates, tax tables, regional municipality brackets, and global spot rates shift continuously. Real loan evaluations depend on individual credential criteria. Always consult a licensed Certified Public Accountant (CPA) or credentialed financial counselor before entering binding financial agreements.
+          Disclaimer: All calculations, projections, timelines, and comparisons supplied by CalcCommand are provided strictly for educational and informational purposes. They represent mathematical estimations based on generic rates and standard national algorithms and do not constitute formal tax advice, investment counseling, legal backing, or qualified mortgage authorization. Interest rates, tax tables, regional municipality brackets, and global spot rates shift continuously. Real loan evaluations depend on individual credential criteria. Always consult a licensed Certified Public Accountant (CPA) or credentialed financial counselor before entering binding financial agreements.
         </p>
       </section>
 
