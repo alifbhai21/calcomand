@@ -18,5 +18,55 @@
     "pageViews": 4,
     "desktopViews": 4,
     "referralTraffic": 4
+  },
+  {
+    "_id": "mock_lx8ziihuq",
+    "createdAt": "2026-07-02T06:27:45.911Z",
+    "updatedAt": "2026-07-02T09:39:55.796Z",
+    "toolId": "general",
+    "date": "2026-07-02",
+    "pageViews": 28,
+    "desktopViews": 28,
+    "referralTraffic": 28
+  },
+  {
+    "_id": "mock_8pwq89pwe",
+    "createdAt": "2026-07-02T09:26:32.128Z",
+    "updatedAt": "2026-07-02T09:26:32.128Z",
+    "toolId": "tip-calculator",
+    "date": "2026-07-02",
+    "calculations": 1,
+    "desktopViews": 1,
+    "referralTraffic": 1
+  },
+  {
+    "_id": "mock_ibtahl1aa",
+    "createdAt": "2026-07-02T09:26:40.120Z",
+    "updatedAt": "2026-07-02T09:26:40.120Z",
+    "toolId": "sales-tax-calculator",
+    "date": "2026-07-02",
+    "calculations": 1,
+    "desktopViews": 1,
+    "referralTraffic": 1
+  },
+  {
+    "_id": "mock_d0w7y6dgu",
+    "createdAt": "2026-07-02T09:26:54.969Z",
+    "updatedAt": "2026-07-02T09:26:54.969Z",
+    "toolId": "amortization-calculator",
+    "date": "2026-07-02",
+    "calculations": 1,
+    "desktopViews": 1,
+    "referralTraffic": 1
+  },
+  {
+    "_id": "mock_xea2xsc4h",
+    "createdAt": "2026-07-02T09:27:08.185Z",
+    "updatedAt": "2026-07-02T09:27:22.608Z",
+    "toolId": "credit-card-payoff-calculator",
+    "date": "2026-07-02",
+    "calculations": 4,
+    "desktopViews": 4,
+    "referralTraffic": 4
   }
 ]

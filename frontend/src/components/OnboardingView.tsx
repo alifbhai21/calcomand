@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Check, ArrowRight, Sparkles, Coins, Landmark, Calendar, ShieldCheck, Mail, User } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { SUPPORTED_CURRENCIES } from './Header';
 
 interface OnboardingViewProps {
@@ -13,250 +13,167 @@ export default function OnboardingView({ onBack, onComplete }: OnboardingViewPro
   const [selectedCurrency, setSelectedCurrency] = useState<string>('USD');
   const [focusAreas, setFocusAreas] = useState<string[]>([]);
   const [userGoal, setUserGoal] = useState<string>('retirement');
-  
-  // Retrieve authorized user name from sessionStorage if present
+
   const userSessionStr = sessionStorage.getItem('authorizedUser');
-  const user = userSessionStr ? JSON.parse(userSessionStr) : { fullName: 'Investee', email: 'investor@fincalc.pro' };
+  const user = userSessionStr ? JSON.parse(userSessionStr) : { fullName: 'User' };
 
   const handleToggleFocus = (area: string) => {
-    if (focusAreas.includes(area)) {
-      setFocusAreas(focusAreas.filter(a => a !== area));
-    } else {
-      setFocusAreas([...focusAreas, area]);
-    }
+    setFocusAreas(prev => prev.includes(area) ? prev.filter(a => a !== area) : [...prev, area]);
   };
 
   const handleNext = () => {
-    if (step < 3) {
-      setStep(step + 1);
-    } else {
-      onComplete(selectedCurrency);
-    }
+    if (step < 3) setStep(step + 1);
+    else onComplete(selectedCurrency);
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto py-8 select-none">
-      
-      {/* Progress Stepper Accent */}
-      <div className="flex items-center justify-between mb-10 max-w-md mx-auto">
-        <div className="flex items-center gap-2">
-          <div className={`h-8 w-8 rounded-full flex items-center justify-center font-extrabold text-xs font-mono border duration-300 ${
-            step >= 1 ? 'bg-[#14B8A6] border-[#14B8A6] text-white' : 'bg-white border-slate-200 text-slate-400'
-          }`}>
-            1
+    <div className="w-full select-none">
+      {/* Progress stepper */}
+      <div className="flex items-center justify-between mb-8 max-w-md mx-auto">
+        {[
+          { num: 1, label: 'PREF' },
+          { num: 2, label: 'FOCUS' },
+          { num: 3, label: 'FINAL' },
+        ].map((s, idx) => (
+          <div key={s.num} className="flex items-center gap-2">
+            {idx > 0 && <div className={`h-0.5 w-12 transition-all ${step >= s.num ? 'bg-[var(--accent)]' : 'bg-[var(--border)]'}`} />}
+            <div className={`w-8 h-8 flex items-center justify-center font-[var(--font-dseg)] text-xs border transition-all ${
+              step >= s.num ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--text-on-accent)]' : 'bg-[var(--input-bg)] border-[var(--border)] text-[var(--text-muted)]'
+            }`}>{s.num}</div>
+            <span className={`font-[var(--font-lcd)] text-[10px] uppercase tracking-wider ${step === s.num ? 'text-[var(--text)]' : 'text-[var(--text-muted)]'}`}>{s.label}</span>
           </div>
-          <span className={`text-xs font-bold font-mono tracking-wider transition-colors duration-300 ${step === 1 ? 'text-slate-800' : 'text-slate-400'}`}>PREF</span>
-        </div>
-        <div className={`h-0.5 w-16 transition-all duration-300 ${step >= 2 ? 'bg-[#14B8A6]' : 'bg-slate-100'}`} />
-        <div className="flex items-center gap-2">
-          <div className={`h-8 w-8 rounded-full flex items-center justify-center font-extrabold text-xs font-mono border duration-300 ${
-            step >= 2 ? 'bg-[#14B8A6] border-[#14B8A6] text-white' : 'bg-white border-slate-200 text-slate-400'
-          }`}>
-            2
-          </div>
-          <span className={`text-xs font-bold font-mono tracking-wider transition-colors duration-300 ${step === 2 ? 'text-slate-800' : 'text-slate-400'}`}>FOCUS</span>
-        </div>
-        <div className={`h-0.5 w-16 transition-all duration-300 ${step >= 3 ? 'bg-[#14B8A6]' : 'bg-slate-100'}`} />
-        <div className="flex items-center gap-2">
-          <div className={`h-8 w-8 rounded-full flex items-center justify-center font-extrabold text-xs font-mono border duration-300 ${
-            step >= 3 ? 'bg-[#14B8A6] border-[#14B8A6] text-white' : 'bg-white border-slate-200 text-slate-400'
-          }`}>
-            3
-          </div>
-          <span className={`text-xs font-bold font-mono tracking-wider transition-colors duration-300 ${step === 3 ? 'text-slate-800' : 'text-slate-400'}`}>FINALIZE</span>
-        </div>
+        ))}
       </div>
 
-      {/* Interactive Step Slider Panel Container */}
-      <div className="bg-white border border-slate-200/80 rounded-[28px] shadow-xl p-8 md:p-12 transition-all duration-300">
-        <AnimatePresence mode="wait">
-          {step === 1 && (
-            <motion.div
-              key="step1"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-6"
-            >
-              <div className="space-y-2">
-                <span className="text-[10px] font-extrabold text-[#14B8A6] bg-[#14B8A6]/10 border border-[#14B8A6]/20 px-3 py-1 rounded-full uppercase tracking-widest font-mono">
-                  STEP 01: Profile Preferences
-                </span>
-                <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-                  Welcome to CalcCommand, <span className="text-[#14B8A6] font-display">{user.fullName}</span>!
-                </h2>
-                <p className="text-xs text-slate-500 font-semibold max-w-lg leading-relaxed">
-                  Let's personalize your planning workspace. Selecting your primary default currency will customize your future mortgage, interest, and paycheck projections.
-                </p>
-              </div>
+      {/* Step panel */}
+      <div className="bg-[var(--surface)] border-2 border-[var(--border)] rounded-[var(--radius-shell)] shadow-[var(--shadow-shell)] overflow-hidden">
+        <div className="bg-[var(--surface-2)] border-b border-[var(--border)] px-4 py-2">
+          <span className="font-[var(--font-lcd)] text-[10px] text-[var(--text-muted)] uppercase">
+            STEP {String(step).padStart(2, '0')}: {step === 1 ? 'PROFILE PREFERENCES' : step === 2 ? 'FINANCIAL FOCUS' : 'CORE MILESTONE'}
+          </span>
+        </div>
 
-              <div className="border-t border-slate-100 pt-6 space-y-4">
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block font-mono">
-                  Select Base Currency Specification
-                </label>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                  {Object.entries(SUPPORTED_CURRENCIES).slice(0, 8).map(([code, data]) => (
-                    <button
-                      key={code}
-                      onClick={() => setSelectedCurrency(code)}
-                      className={`flex items-center justify-between p-3.5 rounded-xl border transition-all duration-200 select-none cursor-pointer ${
-                        selectedCurrency === code
-                          ? 'border-[#14B8A6] bg-[#14B8A6]/5 ring-1 ring-[#14B8A6]'
-                          : 'border-slate-100 bg-slate-50 hover:bg-slate-100/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="text-base">{data.flag}</span>
-                        <span className="text-xs font-extrabold text-slate-800">{code}</span>
+        <div className="p-6 md:p-8">
+          <AnimatePresence mode="wait">
+            {step === 1 && (
+              <motion.div key="step1" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3 }} className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-bold text-[var(--text)] mb-1">
+                    Welcome, <span className="text-[var(--accent)]">{user.fullName}</span>
+                  </h2>
+                  <p className="text-xs text-[var(--text-muted)]" style={{ fontFamily: 'var(--font-body)' }}>
+                    Select your primary default currency to customize projections.
+                  </p>
+                </div>
+                <div>
+                  <label className="font-[var(--font-lcd)] text-[10px] text-[var(--text-muted)] uppercase block mb-2">BASE CURRENCY</label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                    {Object.entries(SUPPORTED_CURRENCIES).slice(0, 8).map(([code, data]) => (
+                      <button key={code} onClick={() => setSelectedCurrency(code)}
+                        className={`flex items-center justify-between p-3 border transition-all cursor-pointer ${
+                          selectedCurrency === code
+                            ? 'border-[var(--accent)] bg-[var(--accent)]/10 shadow-[var(--ring-soft)]'
+                            : 'border-[var(--border)] bg-[var(--input-bg)] hover:border-[var(--border-strong)]'
+                        }`}>
+                        <div className="flex items-center gap-2">
+                          <span className="font-[var(--font-lcd)] text-xs text-[var(--text)]">{code}</span>
+                        </div>
+                        <span className="font-[var(--font-dseg)] text-[10px] text-[var(--text-muted)]">{data.symbol}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 2 && (
+              <motion.div key="step2" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3 }} className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-bold text-[var(--text)] mb-1">Financial Focus Areas</h2>
+                  <p className="text-xs text-[var(--text-muted)]" style={{ fontFamily: 'var(--font-body)' }}>
+                    Select your primary areas of interest. We'll prioritize tools in your dashboard.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    { key: 'mortgage', label: 'Mortgage & Home', desc: 'Amortization, payoff, refinancing.', icon: '🏦' },
+                    { key: 'investment', label: 'Wealth & Stocks', desc: 'Compound rates, ROI, growth.', icon: '📈' },
+                    { key: 'retirement', label: 'Retirement & Pension', desc: '401k, nest eggs, annuities.', icon: '🌴' },
+                    { key: 'tax', label: 'Tax & Compliance', desc: 'Bracket optimization, take-home.', icon: '📄' },
+                  ].map((item) => (
+                    <button key={item.key} onClick={() => handleToggleFocus(item.key)}
+                      className={`flex items-start gap-3 p-4 border text-left transition-all cursor-pointer ${
+                        focusAreas.includes(item.key)
+                          ? 'border-[var(--accent)] bg-[var(--accent)]/10 shadow-[var(--ring-soft)]'
+                          : 'border-[var(--border)] bg-[var(--input-bg)] hover:border-[var(--border-strong)]'
+                      }`}>
+                      <span className="text-lg">{item.icon}</span>
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-[var(--text)]">{item.label}</span>
+                          {focusAreas.includes(item.key) && <Check className="w-3 h-3 text-[var(--accent)]" />}
+                        </div>
+                        <p className="text-[11px] text-[var(--text-muted)] mt-0.5" style={{ fontFamily: 'var(--font-body)' }}>{item.desc}</p>
                       </div>
-                      <span className="text-[10px] font-bold text-slate-400 font-mono">{data.symbol}</span>
                     </button>
                   ))}
                 </div>
-              </div>
+              </motion.div>
+            )}
 
-              {/* Step info block */}
-              <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl flex items-start gap-3 mt-4 text-[11px] text-slate-500 font-semibold leading-relaxed">
-                <Coins className="w-4.5 h-4.5 text-[#14B8A6] shrink-0 mt-0.5" />
-                <span>By specifying {selectedCurrency} ({SUPPORTED_CURRENCIES[selectedCurrency]?.name}), the console modules will load formatting default placeholders matching this context. You may switch currency settings anytime in the global settings bar above.</span>
-              </div>
-            </motion.div>
-          )}
-
-          {step === 2 && (
-            <motion.div
-              key="step2"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-6"
-            >
-              <div className="space-y-2">
-                <span className="text-[10px] font-extrabold text-[#14B8A6] bg-[#14B8A6]/10 border border-[#14B8A6]/20 px-3 py-1 rounded-full uppercase tracking-widest font-mono">
-                  STEP 02: Financial Focus Areas
-                </span>
-                <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-                  What Are Your Focus Engines?
-                </h2>
-                <p className="text-xs text-slate-500 font-semibold max-w-lg leading-relaxed">
-                  Select your primary areas of calculator planning interests. We'll pre-load targeted indicators and prioritize tools in your dashboard.
-                </p>
-              </div>
-
-              <div className="border-t border-slate-100 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {[
-                  { key: 'mortgage', label: 'Mortgage & Home Assets', desc: 'Amortization rates, payoff periods, home refinancing.', icon: Landmark },
-                  { key: 'investment', label: 'Wealth Growth & Stocks', desc: 'Compound rates, dynamic ROI formulas, ETF growth.', icon: Sparkles },
-                  { key: 'retirement', label: 'Retirement & Pension', desc: '401k milestones, target nest eggs, annuities.', icon: Calendar },
-                  { key: 'tax', label: 'Tax & Compliance Strategy', desc: 'Bracket optimization, take-home conversions.', icon: ShieldCheck }
-                ].map((item) => {
-                  const IconComponent = item.icon;
-                  const isSelected = focusAreas.includes(item.key);
-                  return (
-                    <button
-                      key={item.key}
-                      onClick={() => handleToggleFocus(item.key)}
-                      className={`flex items-start gap-3.5 p-4 rounded-xl border text-left transition-all duration-200 select-none cursor-pointer ${
-                        isSelected
-                          ? 'border-[#14B8A6] bg-[#14B8A6]/5 ring-1 ring-[#14B8A6]'
-                          : 'border-slate-100 bg-slate-50 hover:bg-slate-100/50'
-                      }`}
-                    >
-                      <div className={`p-2 rounded-lg ${isSelected ? 'bg-[#14B8A6] text-white' : 'bg-slate-200/50 text-slate-500'}`}>
-                        <IconComponent className="w-4 h-4" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <div className="flex items-center gap-1.5">
-                          <h4 className="text-xs font-bold text-slate-800">{item.label}</h4>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-[#14B8A6] shrink-0" />}
+            {step === 3 && (
+              <motion.div key="step3" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3 }} className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-bold text-[var(--text)] mb-1">Core Milestone Goal</h2>
+                  <p className="text-xs text-[var(--text-muted)]" style={{ fontFamily: 'var(--font-body)' }}>
+                    Choose a financial milestone to track first.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  {[
+                    { key: 'retirement', title: 'Plan Safe Retirement', desc: 'Build a compounding strategy targeting 1M+ in net assets.', tag: 'Investment' },
+                    { key: 'loan', title: 'Eradicate Premium Debt', desc: 'Amortize loan balances and find faster refinancing.', tag: 'Loans' },
+                    { key: 'tax', title: 'Optimize Net Income', desc: 'Maximize monthly take-home salary cash flow.', tag: 'Taxes' },
+                  ].map((scen) => (
+                    <button key={scen.key} onClick={() => setUserGoal(scen.key)}
+                      className={`w-full flex items-center justify-between p-4 border text-left transition-all cursor-pointer ${
+                        userGoal === scen.key
+                          ? 'border-[var(--accent)] bg-[var(--accent)]/10 shadow-[var(--ring-soft)]'
+                          : 'border-[var(--border)] bg-[var(--input-bg)] hover:border-[var(--border-strong)]'
+                      }`}>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-[var(--font-lcd)] text-[9px] text-[var(--accent)] bg-[var(--accent)]/10 px-1.5 py-0.5 uppercase">{scen.tag}</span>
+                          <span className="text-xs font-bold text-[var(--text)]">{scen.title}</span>
                         </div>
-                        <p className="text-[11px] text-slate-500 font-semibold leading-relaxed">{item.desc}</p>
+                        <p className="text-[11px] text-[var(--text-muted)] mt-1" style={{ fontFamily: 'var(--font-body)' }}>{scen.desc}</p>
+                      </div>
+                      <div className={`w-5 h-5 border flex items-center justify-center shrink-0 ${
+                        userGoal === scen.key ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--border)]'
+                      }`}>
+                        {userGoal === scen.key && <Check className="w-3 h-3 text-[var(--text-on-accent)]" />}
                       </div>
                     </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-          {step === 3 && (
-            <motion.div
-              key="step3"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-6"
-            >
-              <div className="space-y-2">
-                <span className="text-[10px] font-extrabold text-[#14B8A6] bg-[#14B8A6]/10 border border-[#14B8A6]/20 px-3 py-1 rounded-full uppercase tracking-widest font-mono">
-                  STEP 03: Select Core Milestone Goal
-                </span>
-                <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-                  Design Your Financial Target
-                </h2>
-                <p className="text-xs text-slate-500 font-semibold max-w-lg leading-relaxed">
-                  Choose a core financial milestone scenario you'd like to calculate and track first inside your master control center.
-                </p>
-              </div>
-
-              <div className="border-t border-slate-100 pt-6 space-y-4">
-                {[
-                  { key: 'retirement', title: 'Plan Safe Retirement', desc: 'Build a compounding strategy targeting over 1 Million in net assets.', tag: 'Investment' },
-                  { key: 'loan', title: 'Eradicate Premium Debt', desc: 'Amortize loan balances and find faster refinancing schedules.', tag: 'Loans' },
-                  { key: 'tax', title: 'Optimize Net Income', desc: 'Configure maximum tax brackets to maximize monthly take-home salary cash flow.', tag: 'Taxes' }
-                ].map((scen) => (
-                  <button
-                    key={scen.key}
-                    onClick={() => setUserGoal(scen.key)}
-                    className={`w-full flex items-center justify-between p-4 rounded-xl border text-left transition-all duration-200 select-none cursor-pointer ${
-                      userGoal === scen.key
-                        ? 'border-[#14B8A6] bg-[#14B8A6]/5 ring-1 ring-[#14B8A6]'
-                        : 'border-slate-100 bg-slate-50 hover:bg-slate-100/50'
-                    }`}
-                  >
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span className="text-xs font-mono font-black text-[#14B8A6] bg-[#14B8A6]/10 px-2 py-0.5 rounded uppercase">{scen.tag}</span>
-                        <h4 className="text-xs font-bold text-slate-800">{scen.title}</h4>
-                      </div>
-                      <p className="text-[11px] text-slate-500 font-semibold mt-1 leading-normal">{scen.desc}</p>
-                    </div>
-                    <div className={`h-5 w-5 rounded-full border flex items-center justify-center shrink-0 ${
-                      userGoal === scen.key ? 'border-[#14B8A6] bg-[#14B8A6]' : 'border-slate-200 bg-white'
-                    }`}>
-                      {userGoal === scen.key && <Check className="w-3.5 h-3.5 text-white" />}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Stepper Buttons Panel */}
-        <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
-          <button
-            onClick={() => {
-              if (step > 1) {
-                setStep(step - 1);
-              } else {
-                onBack();
-              }
-            }}
-            className="text-xs font-bold text-slate-500 hover:text-slate-800 tracking-wider font-mono uppercase bg-slate-100 hover:bg-slate-200 px-5  py-3.5 rounded-xl cursor-pointer active:scale-95 duration-200"
-          >
-            &larr; {step === 1 ? 'Cancel' : 'Back'}
-          </button>
-          
-          <button
-            onClick={handleNext}
-            className="bg-[#14B8A6] hover:bg-tealHover text-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 rounded-xl shadow-md active:scale-95 transition-all select-none cursor-pointer font-mono inline-flex items-center gap-1.5"
-          >
-            <span>{step === 3 ? 'Unify Workspace &rarr;' : 'Continue &rarr;'}</span>
-          </button>
+          {/* Nav buttons */}
+          <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between">
+            <button onClick={() => step > 1 ? setStep(step - 1) : onBack()}
+              className="calc-key px-4 py-2 text-[10px] font-[var(--font-lcd)]">
+              ← {step === 1 ? 'CANCEL' : 'BACK'}
+            </button>
+            <button onClick={handleNext}
+              className="calc-key calc-key-accent px-6 py-2 text-[10px] font-[var(--font-lcd)]">
+              {step === 3 ? 'UNIFY WORKSPACE →' : 'CONTINUE →'}
+            </button>
+          </div>
         </div>
       </div>
     </div>

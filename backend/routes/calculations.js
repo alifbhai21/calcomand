@@ -43,7 +43,8 @@ router.post('/save', requireUser, async (req, res) => {
 router.get('/', requireUser, async (req, res) => {
   try {
     const calculations = await SavedCalculation.find({ userId: req.user._id })
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .lean();
 
     return res.status(200).json({
       success: true,

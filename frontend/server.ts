@@ -4,6 +4,14 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
 import { exec } from 'child_process';
+import dotenv from 'dotenv';
+import dns from 'dns';
+
+dotenv.config();
+
+if (typeof dns.setDefaultResultOrder === 'function') {
+  dns.setDefaultResultOrder('ipv4first');
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,7 +71,15 @@ app.post('/api/auth/login', async (req, res) => {
     const data = await response.json();
     
     // Forward Set-Cookie headers — getSetCookie() returns each cookie as a separate array entry
-    const setCookies: string[] = (response.headers as any).getSetCookie?.() || [];
+    // Fallback: use get('set-cookie') which returns a single comma-joined string (works in all Node versions)
+    let setCookies: string[] = [];
+    try {
+      setCookies = (response.headers as any).getSetCookie?.() || [];
+    } catch {}
+    if (setCookies.length === 0) {
+      const raw = response.headers.get('set-cookie');
+      if (raw) setCookies = raw.split(',').map((c: string) => c.trim());
+    }
     if (setCookies.length > 0) {
       res.setHeader('Set-Cookie', setCookies);
     }
@@ -74,6 +90,88 @@ app.post('/api/auth/login', async (req, res) => {
     res.status(500).json({ success: false, error: 'Failed to communicate with backend auth service' });
   }
 });
+
+// Proxy helper for forwarding authenticated requests to the backend API
+async function proxyToBackend(req: express.Request, res: express.Response, backendPath: string) {
+  const method = req.method;
+  const url = new URL(`${BACKEND_URL}${backendPath}`);
+
+  if (Object.keys(req.query).length > 0) {
+    for (const key in req.query) {
+      url.searchParams.append(key, String(req.query[key]));
+    }
+  }
+
+  const headers: Record<string, string> = {};
+  if (req.headers['content-type']) {
+    headers['Content-Type'] = req.headers['content-type'] as string;
+  }
+  if (req.headers.cookie) {
+    headers['Cookie'] = req.headers.cookie;
+  }
+  if (req.headers.authorization) {
+    headers['Authorization'] = req.headers.authorization;
+  }
+
+  try {
+    const response = await fetch(url.toString(), {
+      method,
+      headers,
+      ...(method !== 'GET' && method !== 'HEAD' && { body: JSON.stringify(req.body) })
+    });
+
+    const setCookieRaw = response.headers.get('set-cookie');
+    if (setCookieRaw) {
+      // Split comma-joined Set-Cookie into individual headers
+      const cookies = setCookieRaw.split(',').map((c: string) => c.trim()).filter(Boolean);
+      res.setHeader('Set-Cookie', cookies);
+    }
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (err: any) {
+    console.error(`Proxy error for ${method} ${backendPath}:`, err.message || err);
+    res.status(500).json({ success: false, error: 'Failed to communicate with backend service' });
+  }
+}
+
+// SECURE USER ENDPOINTS
+app.get('/api/auth/me', (req, res) => proxyToBackend(req, res, '/api/auth/me'));
+app.post('/api/auth/refresh', (req, res) => proxyToBackend(req, res, '/api/auth/refresh'));
+app.post('/api/auth/logout', (req, res) => proxyToBackend(req, res, '/api/auth/logout'));
+app.get('/api/user/dashboard-overview', (req, res) => proxyToBackend(req, res, '/api/user/dashboard-overview'));
+app.get('/api/user/profile', (req, res) => proxyToBackend(req, res, '/api/user/profile'));
+app.put('/api/user/profile', (req, res) => proxyToBackend(req, res, '/api/user/profile'));
+app.get('/api/history', (req, res) => proxyToBackend(req, res, '/api/history'));
+app.post('/api/history/save', (req, res) => proxyToBackend(req, res, '/api/history/save'));
+app.delete('/api/history/:id', (req, res) => proxyToBackend(req, res, `/api/history/${req.params.id}`));
+app.get('/api/favorites', (req, res) => proxyToBackend(req, res, '/api/favorites'));
+app.post('/api/favorites', (req, res) => proxyToBackend(req, res, '/api/favorites'));
+app.delete('/api/favorites/:id', (req, res) => proxyToBackend(req, res, `/api/favorites/${req.params.id}`));
+app.get('/api/calculations', (req, res) => proxyToBackend(req, res, '/api/calculations'));
+app.post('/api/calculations/save', (req, res) => proxyToBackend(req, res, '/api/calculations/save'));
+app.delete('/api/calculations/:id', (req, res) => proxyToBackend(req, res, `/api/calculations/${req.params.id}`));
+app.get('/api/settings', (req, res) => proxyToBackend(req, res, '/api/settings'));
+app.put('/api/settings', (req, res) => proxyToBackend(req, res, '/api/settings'));
+app.put('/api/settings/account', (req, res) => proxyToBackend(req, res, '/api/settings/account'));
+app.put('/api/settings/appearance', (req, res) => proxyToBackend(req, res, '/api/settings/appearance'));
+app.put('/api/settings/calculator-prefs', (req, res) => proxyToBackend(req, res, '/api/settings/calculator-prefs'));
+app.put('/api/settings/notifications', (req, res) => proxyToBackend(req, res, '/api/settings/notifications'));
+app.put('/api/settings/privacy', (req, res) => proxyToBackend(req, res, '/api/settings/privacy'));
+app.put('/api/settings/security', (req, res) => proxyToBackend(req, res, '/api/settings/security'));
+app.put('/api/settings/security/password', (req, res) => proxyToBackend(req, res, '/api/settings/security/password'));
+app.put('/api/settings/security/2fa', (req, res) => proxyToBackend(req, res, '/api/settings/security/2fa'));
+app.get('/api/settings/security/sessions', (req, res) => proxyToBackend(req, res, '/api/settings/security/sessions'));
+app.post('/api/settings/security/logout-all', (req, res) => proxyToBackend(req, res, '/api/settings/security/logout-all'));
+app.post('/api/settings/api-key/regenerate', (req, res) => proxyToBackend(req, res, '/api/settings/api-key/regenerate'));
+app.put('/api/settings/api', (req, res) => proxyToBackend(req, res, '/api/settings/api'));
+app.put('/api/settings/backup', (req, res) => proxyToBackend(req, res, '/api/settings/backup'));
+app.post('/api/settings/backup/export', (req, res) => proxyToBackend(req, res, '/api/settings/backup/export'));
+app.post('/api/settings/danger/delete-history', (req, res) => proxyToBackend(req, res, '/api/settings/danger/delete-history'));
+app.post('/api/settings/danger/remove-favorites', (req, res) => proxyToBackend(req, res, '/api/settings/danger/remove-favorites'));
+app.post('/api/settings/danger/reset-settings', (req, res) => proxyToBackend(req, res, '/api/settings/danger/reset-settings'));
+app.post('/api/settings/danger/delete-account', (req, res) => proxyToBackend(req, res, '/api/settings/danger/delete-account'));
+app.get('/api/settings/subscription', (req, res) => proxyToBackend(req, res, '/api/settings/subscription'));
 
 // 2. SUMMARY STATS (GET /api/analytics/summary)
 app.get('/api/analytics/summary', async (req, res) => {
@@ -220,25 +318,39 @@ app.post('/api/contact', async (req, res) => {
 // 7. LIST ALL DETAILED TOOLS PERFORMANCE (GET /api/tools)
 app.get('/api/tools', async (req, res) => {
   try {
-    const response = await fetch(`${BACKEND_URL}/api/admin/tools`, {
-      headers: {
-        'x-admin-secret': 'Asif@4568'
-      }
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      return res.status(response.status).json(data);
+    const [toolsRes, statsRes] = await Promise.all([
+      fetch(`${BACKEND_URL}/api/admin/tools`, {
+        headers: { 'x-admin-secret': 'Asif@4568' }
+      }),
+      fetch(`${BACKEND_URL}/api/admin/analytics/summary`, {
+        headers: { 'x-admin-secret': 'Asif@4568' }
+      })
+    ]);
+
+    const toolsData = await toolsRes.json();
+    if (!toolsRes.ok) {
+      return res.status(toolsRes.status).json(toolsData);
     }
-    const tools = data.tools || [];
+
+    const tools = toolsData.tools || [];
+    const statsData = statsRes.ok ? await statsRes.json() : {};
+    const byTool: Record<string, { views: number; calcs: number }> = {};
+    if (statsData.data?.byTool) {
+      for (const entry of statsData.data.byTool) {
+        byTool[entry._id] = { views: entry.count, calcs: 0 };
+      }
+    }
+
     const mapped = tools.map((t: any) => {
-      const views = Math.floor(Math.random() * 400) + 100;
-      const calculations = Math.floor(views * 0.3);
+      const stats = byTool[t.toolId] || { views: 0, calcs: 0 };
+      const views = stats.views;
+      const calculations = stats.calcs;
       return {
         id: t.toolId,
         name: t.name,
         views,
         calculations,
-        conversionRate: `${((calculations / views) * 100).toFixed(1)}%`
+        conversionRate: views > 0 ? `${((calculations / views) * 100).toFixed(1)}%` : '0.0%'
       };
     });
     res.json(mapped);
@@ -311,6 +423,7 @@ app.get('/api/admin/subscriptions', (req, res) => proxyToBackend(req, res, '/api
 app.get('/api/admin/payments', (req, res) => proxyToBackend(req, res, '/api/admin/payments'));
 app.get('/api/admin/collections', (req, res) => proxyToBackend(req, res, '/api/admin/collections'));
 app.get('/api/admin/collections/:name', (req, res) => proxyToBackend(req, res, `/api/admin/collections/${req.params.name}`));
+app.patch('/api/admin/contacts/:id/status', (req, res) => proxyToBackend(req, res, `/api/admin/contacts/${req.params.id}/status`));
 app.get('/api/admin/search', (req, res) => proxyToBackend(req, res, '/api/admin/search'));
 app.get('/api/admin/charts/user-growth', (req, res) => proxyToBackend(req, res, '/api/admin/charts/user-growth'));
 app.get('/api/admin/charts/calculations', (req, res) => proxyToBackend(req, res, '/api/admin/charts/calculations'));

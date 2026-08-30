@@ -29,7 +29,15 @@ router.get('/stats', async (req, res) => {
   try {
     const now = new Date();
     const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const yesterdayStart = new Date(todayStart.getTime() - 86400000);
+    const yesterdayEnd = new Date(todayStart.getTime() - 1);
+    const weekAgo = new Date(now.getTime() - 7 * 86400000);
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const prevMonthEnd = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59, 999);
+
+    const firstUser = await User.findOne().sort({ createdAt: 1 }).lean();
+    const daysSinceFirst = firstUser ? Math.max(1, Math.floor((now.getTime() - new Date(firstUser.createdAt).getTime()) / 86400000)) : 1;
 
     const [
       totalUsers,
@@ -47,11 +55,16 @@ router.get('/stats', async (req, res) => {
       usersThisMonth,
       calcsToday,
       calcsThisMonth,
+      calcsYesterday,
+      calcsLast7Days,
       premiumUsers,
       activeSubscriptions,
       failedLogins,
       topCalc,
+      leastCalc,
       mostActiveUser,
+      prevMonthCalcs,
+      favCategories,
     ] = await Promise.all([
       User.countDocuments(),
       CalculationHistory.countDocuments(),
@@ -66,20 +79,33 @@ router.get('/stats', async (req, res) => {
       Analytics.countDocuments(),
       User.countDocuments({ lastLogin: { $gte: todayStart } }),
       User.countDocuments({ lastLogin: { $gte: monthStart } }),
-      CalculationHistory.countDocuments({ createdAt: { $gte: todayStart } }),
-      CalculationHistory.countDocuments({ createdAt: { $gte: monthStart } }),
+      CalculationHistory.countDocuments({ timestamp: { $gte: todayStart } }),
+      CalculationHistory.countDocuments({ timestamp: { $gte: monthStart } }),
+      CalculationHistory.countDocuments({ timestamp: { $gte: yesterdayStart, $lte: yesterdayEnd } }),
+      CalculationHistory.countDocuments({ timestamp: { $gte: weekAgo } }),
       User.countDocuments({ role: { $in: ['premium', 'admin', 'super admin'] } }),
       Subscription.countDocuments({ status: 'active' }),
       0,
       CalculationHistory.aggregate([
-        { $group: { _id: '$calculatorType', count: { $sum: 1 } } },
+        { $group: { _id: '$toolName', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
+        { $limit: 1 },
+      ]),
+      CalculationHistory.aggregate([
+        { $group: { _id: '$toolName', count: { $sum: 1 } } },
+        { $sort: { count: 1 } },
         { $limit: 1 },
       ]),
       CalculationHistory.aggregate([
         { $group: { _id: '$userId', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: 1 },
+      ]),
+      CalculationHistory.countDocuments({ timestamp: { $gte: prevMonthStart, $lte: prevMonthEnd } }),
+      CalculationHistory.aggregate([
+        { $group: { _id: '$toolName', count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 10 },
       ]),
     ]);
 
@@ -97,6 +123,9 @@ router.get('/stats', async (req, res) => {
         totalCalculations,
         calculationsToday: calcsToday,
         calculationsThisMonth: calcsThisMonth,
+        calculationsYesterday: calcsYesterday,
+        calculationsLast7Days: calcsLast7Days,
+        averageCalculationsPerDay: Math.round(totalCalculations / daysSinceFirst),
         totalSavedCalculations: totalSaved,
         totalFavorites,
         totalHistoryRecords: totalHistory,
@@ -104,8 +133,13 @@ router.get('/stats', async (req, res) => {
         failedLogins,
         mostUsedCalculator: topCalc[0]?._id || null,
         mostUsedCalculatorCount: topCalc[0]?.count || 0,
+        leastUsedCalculator: leastCalc[0]?._id || null,
+        leastUsedCalculatorCount: leastCalc[0]?.count || 0,
+        fastestGrowingCalculator: null,
         mostActiveUser: mostActiveUser[0]?._id || null,
         mostActiveUserCount: mostActiveUser[0]?.count || 0,
+        previousMonthCalculations: prevMonthCalcs,
+        favoriteToolCategories: favCategories,
         serverStatus: 'operational',
         apiStatus: 'operational',
         dbStatus: dbState[mongoose.connection.readyState] || 'unknown',
@@ -263,14 +297,13 @@ router.get('/history', async (req, res) => {
     const filter = {};
     if (search) {
       filter.$or = [
-        { calculatorType: { $regex: search, $options: 'i' } },
         { toolName: { $regex: search, $options: 'i' } },
       ];
     }
 
     const [records, total] = await Promise.all([
       CalculationHistory.find(filter)
-        .sort({ createdAt: -1 })
+        .sort({ timestamp: -1 })
         .skip(skip)
         .limit(limit)
         .populate('userId', 'firstName lastName email')
@@ -627,8 +660,8 @@ router.get('/charts/calculations', async (req, res) => {
     startDate.setDate(startDate.getDate() - days);
 
     const data = await CalculationHistory.aggregate([
-      { $match: { createdAt: { $gte: startDate } } },
-      { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } }, count: { $sum: 1 } } },
+      { $match: { timestamp: { $gte: startDate } } },
+      { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp' } }, count: { $sum: 1 } } },
       { $sort: { _id: 1 } },
     ]);
 
@@ -641,7 +674,7 @@ router.get('/charts/calculations', async (req, res) => {
 router.get('/charts/calculator-popularity', async (req, res) => {
   try {
     const data = await CalculationHistory.aggregate([
-      { $group: { _id: '$calculatorType', count: { $sum: 1 } } },
+      { $group: { _id: '$toolName', count: { $sum: 1 } } },
       { $sort: { count: -1 } },
       { $limit: 15 },
     ]);

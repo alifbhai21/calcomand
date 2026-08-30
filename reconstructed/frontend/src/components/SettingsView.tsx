@@ -160,7 +160,7 @@ function ConfirmModal({ title, message, confirmText, onConfirm, onCancel, danger
   );
 }
 
-function Skeleton({ className }: { className?: string }) {
+function Skeleton({ className }: { className?: string; key?: string | number | null }) {
   return <div className={`animate-pulse bg-slate-100 rounded-xl ${className || ''}`} />;
 }
 

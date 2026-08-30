@@ -23,6 +23,7 @@ import {
   Share2,
   PlusCircle,
   History,
+  Heart,
 } from 'lucide-react';
 
 interface RecentCalc {

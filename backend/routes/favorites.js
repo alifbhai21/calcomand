@@ -61,7 +61,8 @@ router.post('/', requireUser, async (req, res) => {
 router.get('/', requireUser, async (req, res) => {
   try {
     const favorites = await Favorite.find({ userId: req.user._id })
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .lean();
 
     return res.status(200).json({
       success: true,

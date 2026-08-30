@@ -331,7 +331,7 @@
                         }, 1200);
                     } else {
                         // Failure UX State
-                        errorMsg.textContent = rdata.error || 'Authentication credential validation failed. Try again.';
+                        errorMsg.textContent = (typeof rdata.error === 'object' ? rdata.error?.message : rdata.error) || rdata.message || 'Authentication credential validation failed. Try again.';
                         errorAlert.classList.remove('hidden');
                         btnSubmit.disabled = false;
                         btnText.textContent = "Sign In →";

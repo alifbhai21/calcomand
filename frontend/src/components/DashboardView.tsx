@@ -187,12 +187,12 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-slate-50 border border-slate-100 p-8 rounded-3xl">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-extrabold text-[#14B8A6] bg-[#14B8A6]/10 px-3 py-1 rounded-full uppercase tracking-wider font-mono">
+            <span className="text-[10px] font-extrabold text-[#2563EB] bg-[#2563EB]/10 px-3 py-1 rounded-full uppercase tracking-wider font-mono">
               ★ Active Premium Account
             </span>
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            {getGreetingMessage()}, <span className="text-[#14B8A6] font-display">{user.fullName}</span>!
+            {getGreetingMessage()}, <span className="text-[#2563EB] font-display">{user.fullName}</span>!
           </h1>
           <p className="text-xs text-slate-500 font-semibold max-w-xl">
             Welcome to your master workspace. Here you can archive saved compound interest estimates, amortization schedules, and launch certified mathematical planning tools.
@@ -215,19 +215,19 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
         <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow transition-all relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform text-[#14B8A6]">
+          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform text-[#2563EB]">
             <Award className="w-20 h-20" />
           </div>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-mono">Profile Audit Index</p>
           <div className="flex items-baseline gap-2 mt-2">
             <span className="text-3xl font-black text-slate-800 tracking-tight">95%</span>
-            <span className="text-xs font-bold text-[#14B8A6]">• Secure</span>
+            <span className="text-xs font-bold text-[#2563EB]">• Secure</span>
           </div>
           <p className="text-[10px] text-slate-400 mt-2 font-medium">Optimal credential configurations active.</p>
         </div>
 
         <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow transition-all relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform text-[#14B8A6]">
+          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform text-[#2563EB]">
             <Calculator className="w-20 h-20" />
           </div>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-mono font-mono">Calculations Saved</p>
@@ -239,7 +239,7 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
         </div>
 
         <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow transition-all relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform text-[#14B8A6]">
+          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform text-[#2563EB]">
             <Coins className="w-20 h-20" />
           </div>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-mono font-mono">Global Focus Rate</p>
@@ -251,7 +251,7 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
         </div>
 
         <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow transition-all relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform text-[#14B8A6]">
+          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform text-[#2563EB]">
             <Zap className="w-20 h-20" />
           </div>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-mono">Launch Status</p>
@@ -272,7 +272,7 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-[#14B8A6]" />
+                <TrendingUp className="w-5 h-5 text-[#2563EB]" />
                 <span>Simulation Saved Calculations Archive</span>
               </h2>
               <p className="text-[11px] text-slate-400 font-medium">Delete or customize simulations stored globally for this session.</p>
@@ -280,7 +280,7 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
             
             <button
               onClick={() => setIsAddingSim(!isAddingSim)}
-              className="px-4 py-2.5 bg-[#14B8A6] hover:bg-tealHover text-white text-xs font-bold uppercase tracking-wider font-mono rounded-xl cursor-pointer duration-200 inline-flex items-center gap-1.5 self-start"
+              className="px-4 py-2.5 bg-[#2563EB] hover:bg-accentBlueHover text-white text-xs font-bold uppercase tracking-wider font-mono rounded-xl cursor-pointer duration-200 inline-flex items-center gap-1.5 self-start"
             >
               <PlusCircle className="w-4 h-4" />
               <span>{isAddingSim ? 'Close Panel' : 'Save New Simulation'}</span>
@@ -365,7 +365,7 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
                 <div className="flex justify-end pt-2">
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-[#14B8A6] hover:bg-tealHover text-white text-[11px] font-bold uppercase tracking-wider font-mono rounded-lg cursor-pointer duration-150"
+                    className="px-4 py-2 bg-[#2563EB] hover:bg-accentBlueHover text-white text-[11px] font-bold uppercase tracking-wider font-mono rounded-lg cursor-pointer duration-150"
                   >
                     Calculate and Save Record &rarr;
                   </button>
@@ -400,7 +400,7 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
                       <td className="p-4 text-center text-xs text-slate-500 font-semibold font-mono">
                         {sim.rate} @ {sim.term}
                       </td>
-                      <td className="p-4 text-right text-xs font-extrabold text-[#14B8A6] font-mono">
+                      <td className="p-4 text-right text-xs font-extrabold text-[#2563EB] font-mono">
                         {sim.result}
                       </td>
                       <td className="p-4 text-center">
@@ -428,7 +428,7 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
 
           {/* Goal Indicator Accent */}
           <div className="bg-emerald-50/30 border border-emerald-100/50 p-4 rounded-xl flex items-start gap-3 mt-4 text-[11px] text-emerald-800 font-semibold leading-relaxed">
-            <Check className="w-4.5 h-4.5 text-[#14B8A6] shrink-0 mt-0.5" />
+            <Check className="w-4.5 h-4.5 text-[#2563EB] shrink-0 mt-0.5" />
             <span>Success: Your simulations are securely backed up. Launching any calculator below will auto-populate with archived metrics values to continue modeling compounding curves directly.</span>
           </div>
         </div>
@@ -454,13 +454,13 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
                 <button
                   key={shortcut.id}
                   onClick={() => onSelectCalculator(shortcut.id)}
-                  className="w-full flex items-center justify-between p-3 border border-slate-100 bg-slate-50 hover:bg-slate-100/50 hover:border-[#14B8A6]/30 rounded-xl text-left duration-200 select-none cursor-pointer text-slate-800 group"
+                  className="w-full flex items-center justify-between p-3 border border-slate-100 bg-slate-50 hover:bg-slate-100/50 hover:border-[#2563EB]/30 rounded-xl text-left duration-200 select-none cursor-pointer text-slate-800 group"
                 >
                   <div>
-                    <h4 className="text-xs font-bold group-hover:text-[#14B8A6] transition-colors">{shortcut.label}</h4>
+                    <h4 className="text-xs font-bold group-hover:text-[#2563EB] transition-colors">{shortcut.label}</h4>
                     <p className="text-[10px] text-slate-400 font-semibold mt-0.5">{shortcut.desc}</p>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#14B8A6] group-hover:translate-x-1 duration-200 shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#2563EB] group-hover:translate-x-1 duration-200 shrink-0" />
                 </button>
               ))}
             </div>
@@ -468,21 +468,21 @@ export default function DashboardView({ onLogout, onSelectCalculator }: Dashboar
 
           {/* Goal tracker card */}
           <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-[24px] p-6 text-white relative overflow-hidden shadow-sm">
-            <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#14B8A6]/10 rounded-full filter blur-xl"></div>
+            <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#2563EB]/10 rounded-full filter blur-xl"></div>
             
-            <p className="text-[9px] font-black tracking-widest text-[#14B8A6] uppercase font-mono">FINANCIAL MILESTONE TARGET</p>
+            <p className="text-[9px] font-black tracking-widest text-[#2563EB] uppercase font-mono">FINANCIAL MILESTONE TARGET</p>
             <h4 className="text-base font-extrabold tracking-tight mt-1.5">Retirement Index Portfolio</h4>
             
             <div className="mt-4 space-y-2">
               <div className="flex justify-between items-center text-[10px] font-mono text-slate-400">
                 <span>ESTIMATED SUM</span>
-                <span className="text-[#14B8A6] font-bold">84% PACED</span>
+                <span className="text-[#2563EB] font-bold">84% PACED</span>
               </div>
               <div className="text-xl font-black text-white font-mono tracking-tight">{currencySymbol}1,061,962</div>
               
               {/* Progress bar */}
               <div className="h-1 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-teal-400 to-[#14B8A6] rounded-full" style={{ width: '84%' }}></div>
+                <div className="h-full bg-gradient-to-r from-teal-400 to-[#2563EB] rounded-full" style={{ width: '84%' }}></div>
               </div>
 
               <p className="text-[9px] text-slate-400 leading-normal pt-1 font-semibold">Modeling compound projections at 8.5% annual rate with $250 contribution intervals.</p>

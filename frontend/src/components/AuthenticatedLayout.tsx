@@ -1,144 +1,159 @@
 import { useState, useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  LayoutDashboard,
-  Calculator,
-  History,
-  Save,
-  Heart,
-  User,
-  Settings,
-  HelpCircle,
-  LogOut,
-  Search,
-  Bell,
+  Bell, Calculator as CalculatorIcon, History, LayoutDashboard,
+  LayoutGrid, LogOut, Search, Settings, SlidersHorizontal, Star, User as UserIcon,
+  CircleHelp,
 } from 'lucide-react';
 
 const NAV_MAIN = [
-  { id: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: '/dashboard/calculators', label: 'Calculators', icon: Calculator },
-  { id: '/dashboard/history', label: 'History', icon: History },
-  { id: '/dashboard/favorites', label: 'Favorites', icon: Heart },
-  { id: '/dashboard/profile', label: 'Profile', icon: User },
+  { id: '/dashboard', label: 'DASHBOARD', icon: LayoutDashboard },
+  { id: '/dashboard/calculators', label: 'CALCULATORS', icon: LayoutGrid },
+  { id: '/dashboard/history', label: 'HISTORY', icon: History },
+  { id: '/dashboard/favorites', label: 'FAVORITES', icon: Star },
+  { id: '/dashboard/profile', label: 'PROFILE', icon: UserIcon },
 ];
 
 const NAV_BOTTOM = [
-  { id: '/dashboard/settings', label: 'Settings', icon: Settings },
-  { id: '/dashboard/help', label: 'Help Center', icon: HelpCircle },
+  { id: '/dashboard/settings', label: 'SETUP', icon: Settings },
+  { id: '/dashboard/help', label: 'HELP', icon: CircleHelp },
 ];
 
 export default function AuthenticatedLayout({ onLogout }: { onLogout: () => void }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [user, setUser] = useState<{ fullName: string; email: string }>({ fullName: 'User', email: '' });
+  const [user, setUser] = useState<{ fullName: string; email: string; profilePhoto?: string } | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    const loggedUserStr = sessionStorage.getItem('authorizedUser');
-    if (loggedUserStr) {
-      try {
-        const u = JSON.parse(loggedUserStr);
-        const name = u.fullName || `${u.firstName || ''} ${u.lastName || ''}`.trim() || 'User';
-        setUser({ fullName: name, email: u.email || '' });
-      } catch (e) {
-        console.error('Session parsing error:', e);
-      }
-    }
-  }, []);
+    const checkUser = () => {
+      const uStr = sessionStorage.getItem('authorizedUser');
+      if (uStr) { try { setUser(JSON.parse(uStr)); } catch { setUser(null); } }
+      else setUser(null);
+    };
+    checkUser();
+    window.addEventListener('storage', checkUser);
+    window.addEventListener('user-avatar-updated', checkUser);
+    return () => {
+      window.removeEventListener('storage', checkUser);
+      window.removeEventListener('user-avatar-updated', checkUser);
+    };
+  }, [location.pathname]);
 
-  const isActive = (path: string) => {
-    if (path === '/dashboard') {
-      return location.pathname === '/dashboard';
-    }
-    return location.pathname.startsWith(path);
-  };
+  const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + '/');
+
+  const userInitials = user?.fullName ? user.fullName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) : '??';
 
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#0f172a] font-sans overflow-hidden">
-      {/* Fixed Sidebar */}
-      <aside className="fixed left-0 top-0 h-full w-[280px] bg-[#ffffff] shadow-sm flex flex-col py-6 px-4 z-50">
-        <div className="mb-8 px-2 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-[#14b8a6] flex items-center justify-center text-white">
-            <Calculator className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-semibold text-[#14b8a6] leading-none">CalcCommand</h1>
-            <p className="text-sm text-[#64748b] opacity-70">Premium Financial Tools</p>
+    <div className="min-h-screen bg-[var(--bg)] flex">
+      {/* Sidebar — Vertical Key Column */}
+      <aside className="w-[220px] bg-[var(--surface)] border-r border-[var(--border)] flex flex-col fixed left-0 top-0 bottom-0 z-40">
+        {/* Logo */}
+        <div className="px-4 py-4 border-b border-[var(--border)]">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--text-on-accent)] font-bold text-xs shadow-[var(--ring-soft)]">⏻</div>
+            <div>
+              <span className="font-[var(--font-sans)] text-sm font-bold text-[var(--text)] block leading-tight">CalcCommand</span>
+              <span className="font-[var(--font-lcd)] text-[8px] text-[var(--text-muted)] uppercase">Dashboard</span>
+            </div>
           </div>
         </div>
 
-        <nav className="flex-grow space-y-1">
-          {NAV_MAIN.map(link => (
-            <a
-              key={link.id}
-              onClick={() => navigate(link.id)}
-              className={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors duration-200 cursor-pointer ${
-                isActive(link.id)
-                  ? 'text-[#14b8a6] font-bold border-l-4 border-[#14b8a6] bg-[#f0fdfa]/30'
-                  : 'text-[#64748b] hover:text-[#14b8a6] hover:bg-[#f1f5f9]'
+        {/* Main nav keys */}
+        <nav className="flex-1 px-3 py-4 space-y-1">
+          {NAV_MAIN.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => navigate(item.id)}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 text-left transition-all cursor-pointer ${
+                isActive(item.id)
+                  ? 'bg-[var(--input-bg)] border border-[var(--accent)] text-[var(--accent)] shadow-[var(--ring-soft)]'
+                  : 'border border-transparent text-[var(--text-muted)] hover:bg-[var(--input-bg)] hover:text-[var(--text)] hover:border-[var(--border)]'
               }`}
             >
-              <link.icon className="w-5 h-5" />
-              <span className="text-sm font-medium">{link.label}</span>
-            </a>
+              <span className="w-5 text-center"><item.icon className="mx-auto h-3.5 w-3.5" size={14} strokeWidth={1.75} aria-hidden="true" /></span>
+              <span className="font-[var(--font-lcd)] text-[10px] uppercase tracking-wider">{item.label}</span>
+            </button>
           ))}
-          <div className="pt-4 mt-4 border-t border-[#e5e7eb]/30">
-            {NAV_BOTTOM.map(link => (
-              <a
-                key={link.id}
-                onClick={() => navigate(link.id)}
-                className={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors duration-200 cursor-pointer ${
-                  isActive(link.id)
-                    ? 'text-[#14b8a6] font-bold border-l-4 border-[#14b8a6] bg-[#f0fdfa]/30'
-                    : 'text-[#64748b] hover:text-[#14b8a6] hover:bg-[#f1f5f9]'
-                }`}
-              >
-                <link.icon className="w-5 h-5" />
-                <span className="text-sm font-medium">{link.label}</span>
-              </a>
-            ))}
-          </div>
         </nav>
 
-        <div className="mt-auto pt-6">
-          <button onClick={onLogout} className="w-full flex items-center justify-between px-3 py-3 rounded-lg text-[#ef4444] hover:bg-[#fef2f2]/20 transition-colors cursor-pointer">
-            <span className="text-sm font-bold">Logout</span>
-            <LogOut className="w-5 h-5" />
+        {/* Divider */}
+        <div className="mx-3 border-t border-[var(--border)]" />
+
+        {/* Bottom nav keys */}
+        <div className="px-3 py-3 space-y-1">
+          {NAV_BOTTOM.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => navigate(item.id)}
+              className={`w-full flex items-center gap-3 px-3 py-2 text-left transition-all cursor-pointer ${
+                isActive(item.id)
+                  ? 'bg-[var(--input-bg)] border border-[var(--accent)] text-[var(--accent)]'
+                  : 'border border-transparent text-[var(--text-muted)] hover:bg-[var(--input-bg)] hover:text-[var(--text)] hover:border-[var(--border)]'
+              }`}
+            >
+              <span className="w-5 text-center"><item.icon className="mx-auto h-3.5 w-3.5" size={14} strokeWidth={1.75} aria-hidden="true" /></span>
+              <span className="font-[var(--font-lcd)] text-[10px] uppercase tracking-wider">{item.label}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Logout key */}
+        <div className="px-3 pb-4">
+          <button
+            onClick={onLogout}
+            className="w-full flex items-center gap-3 px-3 py-2 border border-[var(--danger)]/30 text-[var(--danger)] hover:bg-[var(--danger)]/10 transition-all cursor-pointer"
+          >
+            <span className="text-sm w-5 text-center">⏻</span>
+            <span className="font-[var(--font-lcd)] text-[10px] uppercase tracking-wider">EXIT</span>
           </button>
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main className="ml-[280px] w-[calc(100%-280px)] h-screen overflow-y-auto">
-        {/* Top Bar */}
-        <header className="sticky top-0 h-16 bg-[#ffffff] border-b border-[#e5e7eb] flex items-center justify-between px-8 z-40">
-          <div className="flex-1 max-w-xl">
-            <div className="relative group">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748b] w-5 h-5 group-focus-within:text-[#14b8a6]" />
-              <input className="w-full h-10 pl-11 pr-4 bg-[#f1f5f9] border-none rounded-full text-sm focus:ring-2 focus:ring-[#14b8a6]/25 outline-none transition-all" placeholder="Search calculators, history, or settings..." type="text" />
+      {/* Main content area */}
+      <div className="flex-1 ml-[220px] flex flex-col min-h-screen">
+        {/* Top bar */}
+        <header className="sticky top-0 z-30 bg-[var(--surface-2)] border-b border-[var(--border)] px-6 py-3 flex items-center justify-between" style={{ height: 52 }}>
+          <div className="flex items-center gap-3 flex-1">
+            <div className="relative">
+              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-xs">⌕</span>
+              <input
+                type="text"
+                placeholder="SEARCH..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-[var(--input-bg)] border border-[var(--border)] text-[var(--text)] text-xs font-[var(--font-lcd)] pl-7 pr-3 py-1.5 w-64 outline-none focus:border-[var(--accent)] transition-colors placeholder:text-[var(--text-muted)]"
+              />
             </div>
           </div>
-          <div className="flex items-center gap-6">
-            <button className="relative text-[#64748b] hover:text-[#14b8a6] transition-colors">
-              <Bell className="w-5 h-5" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#ef4444] rounded-full" />
-            </button>
-            <div className="flex items-center gap-3 pl-6 border-l border-[#e5e7eb]/30">
-              <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold text-[#0f172a]">{user.fullName}</p>
-                <p className="text-xs text-[#64748b] opacity-70">Premium Member</p>
-              </div>
-              <div className="w-10 h-10 rounded-full bg-[#ccfbf1] flex items-center justify-center overflow-hidden border-2 border-[#14b8a6]">
-                <span className="text-sm font-bold text-[#14b8a6]">{user.fullName.charAt(0).toUpperCase()}</span>
+
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <span className="text-[var(--text-muted)] text-sm">🔔</span>
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[var(--danger)] rounded-full" />
+            </div>
+
+            <div className="flex items-center gap-2">
+              {user?.profilePhoto ? (
+                <img src={user.profilePhoto} alt="" className="w-7 h-7 rounded-lg object-cover border border-[var(--border)]" />
+              ) : (
+                <div className="w-7 h-7 rounded-lg bg-[var(--accent)]/20 border border-[var(--accent)] flex items-center justify-center">
+                  <span className="font-[var(--font-lcd)] text-[10px] text-[var(--accent)]">{userInitials}</span>
+                </div>
+              )}
+              <div className="hidden sm:block">
+                <span className="text-xs font-medium text-[var(--text)] block leading-tight">{user?.fullName || 'User'}</span>
+                <span className="font-[var(--font-lcd)] text-[8px] text-[var(--text-muted)] uppercase">USER</span>
               </div>
             </div>
           </div>
         </header>
 
-        {/* Page Content */}
-        <div className="p-8 max-w-[1440px] mx-auto">
+        {/* Page content */}
+        <main className="flex-1 p-6">
           <Outlet />
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

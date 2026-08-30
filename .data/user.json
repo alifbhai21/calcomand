@@ -67,5 +67,116 @@
     "updatedAt": "2026-06-14T16:55:00.583Z",
     "_id": "6a2eddb10536c8c78fe2c5ed",
     "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmVkZGIxMDUzNmM4Yzc4ZmUyYzVlZCIsImlhdCI6MTc4MTQ1NjMwNSwiZXhwIjoxNzgyMDYxMTA1fQ.72PxwYeVMbREMDw_2rE7wqF4CXWtBnhcqoRjKiST9O8"
+  },
+  {
+    "_id": "mock_wwmlsg1nn",
+    "createdAt": "2026-07-02T09:18:05.231Z",
+    "updatedAt": "2026-07-02T09:18:05.231Z",
+    "email": "testauth@example.com",
+    "password": "$2b$10$rlyIcSy2AQNXIzCVu/7Q/OweerqlFzwY6Civry6se55ylsU5ok.tS",
+    "firstName": "Test",
+    "lastName": "User"
+  },
+  {
+    "email": "testauth@example.com",
+    "password": "$2b$10$rlyIcSy2AQNXIzCVu/7Q/OweerqlFzwY6Civry6se55ylsU5ok.tS",
+    "role": "user",
+    "firstName": "Test",
+    "lastName": "User",
+    "isVerified": false,
+    "createdAt": "2026-07-02T09:18:05.231Z",
+    "updatedAt": "2026-07-02T09:18:05.231Z",
+    "_id": "6a462cd79762b7751ad56210",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYyY2Q3OTc2MmI3NzUxYWQ1NjIxMCIsImlhdCI6MTc4Mjk4Mzg5NSwiZXhwIjoxNzgzNTg4Njk1fQ.ffp-JGmnrBFg-7TwhP1_SMEFngHWKtYosK3zHi9PdM0"
+  },
+  {
+    "email": "testauth@example.com",
+    "password": "$2b$10$rlyIcSy2AQNXIzCVu/7Q/OweerqlFzwY6Civry6se55ylsU5ok.tS",
+    "role": "user",
+    "firstName": "Test",
+    "lastName": "User",
+    "isVerified": false,
+    "createdAt": "2026-07-02T09:18:05.231Z",
+    "updatedAt": "2026-07-02T09:18:05.231Z",
+    "_id": "6a462ce59762b7751ad56211",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYyY2U1OTc2MmI3NzUxYWQ1NjIxMSIsImlhdCI6MTc4Mjk4MzkwOSwiZXhwIjoxNzgzNTg4NzA5fQ.CtSZBoPDWKF7h89jZDMVySXd815rWjphd-56-q8dQVw"
+  },
+  {
+    "email": "testauth@example.com",
+    "password": "$2b$10$rlyIcSy2AQNXIzCVu/7Q/OweerqlFzwY6Civry6se55ylsU5ok.tS",
+    "role": "user",
+    "firstName": "Test",
+    "lastName": "User",
+    "isVerified": false,
+    "createdAt": "2026-07-02T09:18:05.231Z",
+    "updatedAt": "2026-07-02T09:18:05.231Z",
+    "_id": "6a462cf49762b7751ad56212",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYyY2Y0OTc2MmI3NzUxYWQ1NjIxMiIsImlhdCI6MTc4Mjk4MzkyNSwiZXhwIjoxNzgzNTg4NzI1fQ.XTDKXGEWYQ7DZ8zbQmA5mIcxCBU1z1hlMvjXElBervQ"
+  },
+  {
+    "_id": "mock_t3x15quzs",
+    "createdAt": "2026-07-02T09:21:46.243Z",
+    "updatedAt": "2026-07-02T09:21:46.243Z",
+    "email": "flowtest2@example.com",
+    "password": "$2b$10$0pA45teDtEeAJsbRHXlbSugPYbMhofZkhfE6SCfIe5jrbUwIXcER2",
+    "firstName": "Flow",
+    "lastName": "Tester"
+  },
+  {
+    "email": "flowtest2@example.com",
+    "password": "$2b$10$0pA45teDtEeAJsbRHXlbSugPYbMhofZkhfE6SCfIe5jrbUwIXcER2",
+    "role": "user",
+    "firstName": "Flow",
+    "lastName": "Tester",
+    "isVerified": false,
+    "createdAt": "2026-07-02T09:21:46.243Z",
+    "updatedAt": "2026-07-02T09:21:46.452Z",
+    "_id": "6a462daa9762b7751ad56214",
+    "refreshToken": null
+  },
+  {
+    "_id": "mock_b59fd0tg6",
+    "createdAt": "2026-07-02T09:26:00.801Z",
+    "updatedAt": "2026-07-02T09:26:00.801Z",
+    "email": "abbasuddin2124@gmail.com",
+    "password": "$2b$10$gPW3ZUm315cbTCdnAHFS4.JIp0hyGoQwGRAp6IcnXki4VaQVxZFtO",
+    "firstName": "asiful",
+    "lastName": "islam alif"
+  },
+  {
+    "email": "abbasuddin2124@gmail.com",
+    "password": "$2b$10$gPW3ZUm315cbTCdnAHFS4.JIp0hyGoQwGRAp6IcnXki4VaQVxZFtO",
+    "role": "user",
+    "firstName": "asiful",
+    "lastName": "islam alif",
+    "isVerified": false,
+    "createdAt": "2026-07-02T09:26:00.801Z",
+    "updatedAt": "2026-07-02T09:42:13.585Z",
+    "_id": "6a462eba9762b7751ad56221",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYyZWJhOTc2MmI3NzUxYWQ1NjIyMSIsImlhdCI6MTc4Mjk4NTMzMywiZXhwIjoxNzgzNTkwMTMzfQ.WYLrOXDG0G56HPkVcBm8tgkjjIaZzuzxN52kNLevGNA"
+  },
+  {
+    "email": "flowtest2@example.com",
+    "password": "$2b$10$0pA45teDtEeAJsbRHXlbSugPYbMhofZkhfE6SCfIe5jrbUwIXcER2",
+    "role": "user",
+    "firstName": "Flow",
+    "lastName": "Tester",
+    "isVerified": false,
+    "createdAt": "2026-07-02T09:21:46.243Z",
+    "updatedAt": "2026-07-02T09:21:46.243Z",
+    "_id": "6a4631453908dbcb3f89fd3f",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYzMTQ1MzkwOGRiY2IzZjg5ZmQzZiIsImlhdCI6MTc4Mjk4NTAyOSwiZXhwIjoxNzgzNTg5ODI5fQ.4r1R3LFr8ybrgj0CMmEBYMr1cu6KdEUC6HpC-IhGXvE"
+  },
+  {
+    "email": "flowtest2@example.com",
+    "password": "$2b$10$0pA45teDtEeAJsbRHXlbSugPYbMhofZkhfE6SCfIe5jrbUwIXcER2",
+    "role": "user",
+    "firstName": "Flow",
+    "lastName": "Tester",
+    "isVerified": false,
+    "createdAt": "2026-07-02T09:21:46.243Z",
+    "updatedAt": "2026-07-02T09:21:46.243Z",
+    "_id": "6a46315b3908dbcb3f89fd41",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYzMTViMzkwOGRiY2IzZjg5ZmQ0MSIsImlhdCI6MTc4Mjk4NTA1MSwiZXhwIjoxNzgzNTg5ODUxfQ.D6FZ8kq-NEuuMtszjiKksejye2zCuWsY3_PnV28KtbI"
   }
 ]

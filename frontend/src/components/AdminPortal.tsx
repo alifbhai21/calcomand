@@ -179,6 +179,9 @@ function Toast({ message, onClose }: { message: string; onClose: () => void }) {
 
 function DashboardPage() {
   const { data, loading, error, refetch } = useFetch<any>('/api/admin/stats');
+  const { data: growthData } = useFetch<any>('/api/admin/charts/user-growth?days=30');
+  const { data: calcChartData } = useFetch<any>('/api/admin/charts/calculations?days=30');
+  const { data: popData } = useFetch<any>('/api/admin/charts/calculator-popularity');
   if (loading) return <Skeleton lines={6} />;
   if (error) return <div className="text-red-500 text-xs p-4">{error} <button onClick={refetch} className="underline">Retry</button></div>;
   const s = data?.data || {};
@@ -198,12 +201,16 @@ function DashboardPage() {
         <StatCard label="Premium Users" value={s.premiumUsers} icon={Star} color="amber" />
         <StatCard label="Total Calculations" value={s.totalCalculations} icon={Calculator} color="purple" />
         <StatCard label="Calcs Today" value={s.calculationsToday} icon={Zap} color="green" />
-        <StatCard label="Calcs This Month" value={s.calculationsThisMonth} icon={BarChart3} color="teal" />
+        <StatCard label="Calcs Yesterday" value={s.calculationsYesterday || 0} icon={Clock} color="blue" />
+        <StatCard label="Calcs Last 7 Days" value={s.calculationsLast7Days || 0} icon={BarChart3} color="teal" />
+        <StatCard label="This Month" value={s.calculationsThisMonth} icon={TrendingUp} color="teal" />
+        <StatCard label="Previous Month" value={s.previousMonthCalculations || 0} icon={History} color="purple" />
+        <StatCard label="Avg Calcs/Day" value={s.averageCalculationsPerDay || 0} icon={Activity} color="blue" />
         <StatCard label="Total Favorites" value={s.totalFavorites} icon={Star} color="amber" />
         <StatCard label="Saved Calculations" value={s.totalSavedCalculations} icon={Save} color="blue" />
         <StatCard label="Total History" value={s.totalHistoryRecords} icon={History} color="purple" />
-        <StatCard label="Most Used Calc" value={s.mostUsedCalculator?.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || '—'} icon={Calculator} color="teal" />
-        <StatCard label="DB Status" value={s.dbStatus} icon={Database} color="green" />
+        <StatCard label="Most Used" value={s.mostUsedCalculator?.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || '—'} icon={Calculator} color="teal" />
+        <StatCard label="Least Used" value={s.leastUsedCalculator?.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || '—'} icon={Calculator} color="red" />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
@@ -223,6 +230,19 @@ function DashboardPage() {
             <div className="flex justify-between text-xs"><span className="text-slate-500">New Today</span><span className="font-bold">{s.newRegistrationsToday || 0}</span></div>
           </div>
         </div>
+        {s.favoriteToolCategories?.length > 0 && (
+          <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+            <h3 className="text-xs font-black text-slate-400 uppercase mb-3">Top Tool Categories</h3>
+            <div className="space-y-1 max-h-32 overflow-y-auto">
+              {s.favoriteToolCategories.slice(0, 5).map((t: any) => (
+                <div key={t._id} className="flex items-center justify-between text-xs">
+                  <span className="text-slate-600">{t._id}</span>
+                  <span className="font-mono text-slate-500">{t.count}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
           <h3 className="text-xs font-black text-slate-400 uppercase mb-3">Quick Info</h3>
           <div className="space-y-2">
@@ -231,6 +251,56 @@ function DashboardPage() {
             <div className="flex justify-between text-xs"><span className="text-slate-500">Total Leads</span><span className="font-bold">{s.totalLeads || 0}</span></div>
           </div>
         </div>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {growthData?.data?.length > 0 && (
+          <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+            <h3 className="text-xs font-black text-slate-400 uppercase mb-3">User Growth (30d)</h3>
+            <div className="space-y-1 max-h-48 overflow-y-auto">
+              {growthData.data.slice(-14).map((d: any) => (
+                <div key={d._id} className="flex items-center justify-between text-xs">
+                  <span className="text-slate-500">{new Date(d._id).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
+                  <div className="flex items-center gap-2 flex-1 ml-2">
+                    <div className="h-2 rounded-full bg-teal-400" style={{ width: `${Math.min(100, (d.count / Math.max(...growthData.data.map((x: any) => x.count))) * 100)}%` }} />
+                    <span className="font-mono text-slate-600 w-6 text-right">{d.count}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {calcChartData?.data?.length > 0 && (
+          <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+            <h3 className="text-xs font-black text-slate-400 uppercase mb-3">Calculations (30d)</h3>
+            <div className="space-y-1 max-h-48 overflow-y-auto">
+              {calcChartData.data.slice(-14).map((d: any) => (
+                <div key={d._id} className="flex items-center justify-between text-xs">
+                  <span className="text-slate-500">{new Date(d._id).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
+                  <div className="flex items-center gap-2 flex-1 ml-2">
+                    <div className="h-2 rounded-full bg-purple-400" style={{ width: `${Math.min(100, (d.count / Math.max(...calcChartData.data.map((x: any) => x.count))) * 100)}%` }} />
+                    <span className="font-mono text-slate-600 w-6 text-right">{d.count}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {popData?.data?.length > 0 && (
+          <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+            <h3 className="text-xs font-black text-slate-400 uppercase mb-3">Popular Calculators</h3>
+            <div className="space-y-1 max-h-48 overflow-y-auto">
+              {popData.data.map((d: any) => (
+                <div key={d._id} className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-slate-700">{d._id}</span>
+                  <div className="flex items-center gap-2 flex-1 ml-2">
+                    <div className="h-2 rounded-full bg-amber-400" style={{ width: `${Math.min(100, (d.count / Math.max(...popData.data.map((x: any) => x.count))) * 100)}%` }} />
+                    <span className="font-mono text-slate-600 w-6 text-right">{d.count}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -241,9 +311,18 @@ function UsersPage() {
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [selected, setSelected] = useState<any>(null);
+  const [userDetail, setUserDetail] = useState<any>(null);
   const [toast, setToast] = useState('');
   const qs = `?page=${page}&limit=20${search ? `&search=${search}` : ''}${roleFilter ? `&role=${roleFilter}` : ''}`;
   const { data, loading, refetch } = useFetch<any>(`/api/admin/users${qs}`, [page, search, roleFilter]);
+
+  useEffect(() => {
+    if (!selected) { setUserDetail(null); return; }
+    fetch(`/api/admin/users/${selected._id}`, { headers: adminHeaders() })
+      .then(r => r.json())
+      .then(d => { if (d.success) setUserDetail(d.user); })
+      .catch(() => {});
+  }, [selected]);
 
   const updateRole = async (id: string, role: string) => {
     await fetch(`/api/admin/users/${id}/role`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', ...adminHeaders() }, body: JSON.stringify({ role }) });
@@ -306,6 +385,8 @@ function UsersPage() {
               <div><span className="text-slate-400 block">Verified</span><span className="font-bold">{selected.isVerified ? 'Yes' : 'No'}</span></div>
               <div><span className="text-slate-400 block">Calculations</span><span className="font-bold">{selected.totalCalculations}</span></div>
               <div><span className="text-slate-400 block">Favorites</span><span className="font-bold">{selected.favorites}</span></div>
+              <div><span className="text-slate-400 block">Saved Calcs</span><span className="font-bold">{userDetail?.savedCalculations ?? '—'}</span></div>
+              <div><span className="text-slate-400 block">History Entries</span><span className="font-bold">{userDetail?.historyCount ?? '—'}</span></div>
             </div>
             <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
               <button onClick={() => updateRole(selected._id, selected.role === 'admin' ? 'user' : 'admin')} className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold cursor-pointer">
@@ -350,9 +431,9 @@ function HistoryPage() {
         <>
           <DataTable
             columns={[
-              { key: 'calculatorType', label: 'Calculator', render: (v) => <span className="font-bold text-slate-800">{(v || '—').split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}</span> },
+              { key: 'toolName', label: 'Calculator', render: (v) => <span className="font-bold text-slate-800">{(v || '—').split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}</span> },
               { key: 'userId', label: 'User', render: (_, r) => <span className="text-slate-500">{r.userId?.email || '—'}</span> },
-              { key: 'createdAt', label: 'Date', render: (v) => new Date(v).toLocaleString() },
+              { key: 'timestamp', label: 'Date', render: (v) => new Date(v).toLocaleString() },
               { key: '_id', label: 'ID', render: (v) => <button onClick={(e) => { e.stopPropagation(); navigator.clipboard.writeText(v); setToast('ID copied'); }} className="text-slate-400 hover:text-teal-500 font-mono text-[10px] cursor-pointer">{v?.slice(-8)}</button> },
             ]}
             data={records}
@@ -478,8 +559,9 @@ function AnalyticsPage() {
 
 function SubscriptionsPage() {
   const [page, setPage] = useState(1);
+  const [payPage, setPayPage] = useState(1);
   const { data: subsData, loading } = useFetch<any>(`/api/admin/subscriptions?page=${page}&limit=20`, [page]);
-  const { data: paysData } = useFetch<any>('/api/admin/payments');
+  const { data: paysData } = useFetch<any>(`/api/admin/payments?page=${payPage}&limit=20`, [payPage]);
   const subs = subsData?.records || [];
   const pays = paysData?.records || [];
   return (
@@ -517,6 +599,7 @@ function SubscriptionsPage() {
           ]}
           data={pays}
         />
+        <Pagination page={payPage} pages={paysData?.pages || 1} onChange={setPayPage} />
       </div>
     </div>
   );
@@ -693,7 +776,7 @@ function SearchPage() {
                 <div className="space-y-2">
                   {items.map((item: any) => (
                     <div key={item._id} className="text-xs p-2 bg-slate-50 rounded-lg font-mono">
-                      {item.email || item.title || item.toolId || item.calculatorType || JSON.stringify(item).slice(0, 100)}
+                      {item.email || item.title || item.toolId || item.toolName || JSON.stringify(item).slice(0, 100)}
                     </div>
                   ))}
                 </div>
@@ -734,23 +817,23 @@ export default function AdminPortal({ token, onLogout }: AdminPortalProps) {
   const groups = [...new Set(NAV_ITEMS.map(n => n.group))];
 
   return (
-    <div className="flex h-screen bg-slate-50">
+    <div className="flex h-screen bg-[var(--bg)]">
       {/* Sidebar */}
-      <aside className={`${collapsed ? 'w-16' : 'w-64'} bg-white border-r border-slate-200 flex flex-col transition-all duration-300 shrink-0`}>
-        <div className={`p-4 border-b border-slate-100 flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}>
-          <div className="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center text-white shrink-0">
+      <aside className={`${collapsed ? 'w-16' : 'w-64'} bg-[var(--surface)] border-r border-[var(--border)] flex flex-col transition-all duration-300 shrink-0`}>
+        <div className={`p-4 border-b border-[var(--border)] flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}>
+          <div className="w-8 h-8 bg-[var(--accent)] flex items-center justify-center text-[var(--text-on-accent)] shrink-0">
             <Shield className="w-4 h-4" />
           </div>
-          {!collapsed && <span className="text-sm font-black text-slate-900">Admin Panel</span>}
+          {!collapsed && <span className="font-[var(--font-lcd)] text-xs text-[var(--text)] uppercase">ADMIN PANEL</span>}
         </div>
         <nav className="flex-1 overflow-y-auto p-2 space-y-1">
           {groups.map(group => (
             <div key={group}>
-              {!collapsed && <div className="text-[9px] font-black text-slate-300 uppercase tracking-widest px-3 pt-4 pb-1">{group}</div>}
+              {!collapsed && <div className="font-[var(--font-lcd)] text-[8px] text-[var(--text-muted)] uppercase tracking-widest px-3 pt-4 pb-1">{group}</div>}
               {NAV_ITEMS.filter(n => n.group === group).map(item => (
                 <button key={item.id} onClick={() => setPage(item.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                    page === item.id ? 'bg-teal-50 text-teal-700' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+                  className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-[var(--font-lcd)] transition cursor-pointer ${
+                    page === item.id ? 'bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]' : 'text-[var(--text-muted)] hover:bg-[var(--input-bg)] hover:text-[var(--text)]'
                   } ${collapsed ? 'justify-center' : ''}`}>
                   <item.icon className="w-4 h-4 shrink-0" />
                   {!collapsed && <span>{item.label}</span>}
@@ -759,13 +842,13 @@ export default function AdminPortal({ token, onLogout }: AdminPortalProps) {
             </div>
           ))}
         </nav>
-        <div className="p-2 border-t border-slate-100">
-          <button onClick={() => setCollapsed(!collapsed)} className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs text-slate-400 hover:bg-slate-50 cursor-pointer">
-            {collapsed ? <ChevronRight className="w-4 h-4" /> : <><ChevronLeft className="w-4 h-4" /> <span>Collapse</span></>}
+        <div className="p-2 border-t border-[var(--border)]">
+          <button onClick={() => setCollapsed(!collapsed)} className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs text-[var(--text-muted)] hover:bg-[var(--input-bg)] cursor-pointer">
+            {collapsed ? <ChevronRight className="w-4 h-4" /> : <><ChevronLeft className="w-4 h-4" /> <span className="font-[var(--font-lcd)]">COLLAPSE</span></>}
           </button>
           {!collapsed && (
-            <button onClick={onLogout} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-red-500 hover:bg-red-50 cursor-pointer mt-1">
-              <LogOut className="w-4 h-4" /> <span className="font-bold">Logout</span>
+            <button onClick={onLogout} className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[var(--danger)] hover:bg-[var(--danger)]/10 cursor-pointer mt-1">
+              <LogOut className="w-4 h-4" /> <span className="font-[var(--font-lcd)]">LOGOUT</span>
             </button>
           )}
         </div>
@@ -773,17 +856,17 @@ export default function AdminPortal({ token, onLogout }: AdminPortalProps) {
 
       {/* Main Content */}
       <main className="flex-1 overflow-y-auto">
-        <header className="sticky top-0 bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between z-10">
+        <header className="sticky top-0 bg-[var(--surface-2)] border-b border-[var(--border)] px-6 py-3 flex items-center justify-between z-10">
           <div className="flex items-center gap-3">
-            <h1 className="text-sm font-black text-slate-900 uppercase tracking-wide">{page.replace(/-/g, ' ')}</h1>
+            <h1 className="font-[var(--font-lcd)] text-xs text-[var(--text)] uppercase tracking-wider">{page.replace(/-/g, ' ')}</h1>
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={() => setPage('search')} className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer">
-              <Search className="w-3.5 h-3.5" /> Search
+            <button onClick={() => setPage('search')} className="calc-key px-3 py-1.5 text-[10px] font-[var(--font-lcd)] flex items-center gap-1 cursor-pointer">
+              <Search className="w-3 h-3" /> SEARCH
             </button>
           </div>
         </header>
-        <div className="p-6">
+        <div className="p-6 text-[var(--text)]">
           {pages[page]}
         </div>
       </main>

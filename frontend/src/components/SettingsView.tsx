@@ -102,7 +102,7 @@ interface SettingsData {
 const DEFAULT_SETTINGS: SettingsData = {
   account: { fullName: '', username: '', phone: '', country: '', timezone: 'UTC', language: 'en', profilePhoto: '' },
   security: { twoFactorEnabled: false, lastPasswordChange: null },
-  appearance: { theme: 'light', accentColor: '#14B8A6', fontSize: 14, compactMode: false, sidebarPosition: 'left' },
+  appearance: { theme: 'light', accentColor: '#2563EB', fontSize: 14, compactMode: false, sidebarPosition: 'left' },
   calculatorPrefs: { defaultCurrency: 'USD', numberFormat: 'us', decimalPlaces: 2, interestType: 'compound', autoSave: true, restoreSession: true },
   notifications: { emailNotifs: true, pushNotifs: true, weeklySummary: false, monthlyReport: false, marketingEmails: false, securityAlerts: true },
   privacy: { profileVisibility: 'private', cookiePrefs: 'all', dataCollection: true },
@@ -115,16 +115,16 @@ const TIMEZONES = ['UTC','America/New_York','America/Chicago','America/Denver','
 const LANGUAGES = [{ code: 'en', name: 'English' }, { code: 'es', name: 'Spanish' }, { code: 'fr', name: 'French' }, { code: 'de', name: 'German' }, { code: 'pt', name: 'Portuguese' }, { code: 'ja', name: 'Japanese' }, { code: 'zh', name: 'Chinese' }, { code: 'hi', name: 'Hindi' }, { code: 'ar', name: 'Arabic' }];
 const CURRENCIES = ['USD','EUR','GBP','JPY','INR','CAD','AUD','CHF','CNY','BRL','SGD','SEK','NOK','DKK','NZD','KRW','MXN','ZAR','PLN','TRY','AED','SAR','THB','IDR','MYR'];
 
-const ACCENT_COLORS = ['#14B8A6','#6366F1','#EC4899','#F59E0B','#EF4444','#8B5CF6','#10B981','#3B82F6','#F97316','#0EA5E9'];
+const ACCENT_COLORS = ['#2563EB','#6366F1','#EC4899','#F59E0B','#EF4444','#2563EB','#10B981','#3B82F6','#F97316','#0EA5E9'];
 
 function Toast({ message, type, onClose }: { message: string; type: 'success' | 'error'; onClose: () => void }) {
   useEffect(() => { const t = setTimeout(onClose, 3500); return () => clearTimeout(t); }, [onClose]);
   return (
     <motion.div initial={{ opacity: 0, y: -20, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -20, scale: 0.95 }}
-      className={`fixed top-6 right-6 z-[100] flex items-center gap-3 px-5 py-3 rounded-xl shadow-lg border ${type === 'success' ? 'bg-white border-emerald-200 text-emerald-700' : 'bg-white border-red-200 text-red-700'}`}>
+      className={`fixed top-6 right-6 z-[100] flex items-center gap-3 px-5 py-3 shadow-lg border ${type === 'success' ? 'bg-[var(--surface)] border-[var(--accent)] text-[var(--accent)]' : 'bg-[var(--surface)] border-[var(--danger)] text-[var(--danger)]'}`}>
       {type === 'success' ? <CheckCircle className="w-5 h-5 shrink-0" /> : <XCircle className="w-5 h-5 shrink-0" />}
-      <span className="text-sm font-semibold">{message}</span>
-      <button onClick={onClose} className="ml-2 text-slate-400 hover:text-slate-600 cursor-pointer"><X className="w-4 h-4" /></button>
+      <span className="text-sm font-[var(--font-lcd)]">{message}</span>
+      <button onClick={onClose} className="ml-2 text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"><X className="w-4 h-4" /></button>
     </motion.div>
   );
 }
@@ -135,24 +135,24 @@ function ConfirmModal({ title, message, confirmText, onConfirm, onCancel, danger
   const [input, setInput] = useState('');
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[90] bg-black/40 flex items-center justify-center p-4" onClick={onCancel}>
+      className="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center p-4" onClick={onCancel}>
       <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-full max-w-md p-6" onClick={e => e.stopPropagation()}>
+        className="bg-[var(--surface)] border border-[var(--border)] shadow-2xl w-full max-w-md p-6" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-3 mb-4">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${danger ? 'bg-red-50' : 'bg-amber-50'}`}>
-            <AlertTriangle className={`w-5 h-5 ${danger ? 'text-red-500' : 'text-amber-500'}`} />
+          <div className={`w-10 h-10 flex items-center justify-center ${danger ? 'text-[var(--danger)]' : 'text-[var(--warning)]'}`}>
+            <AlertTriangle className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+          <h3 className="text-lg font-bold text-[var(--text)]">{title}</h3>
         </div>
-        <p className="text-sm text-slate-600 mb-4">{message}</p>
+        <p className="text-sm text-[var(--text-muted)] mb-4">{message}</p>
         <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder={`Type ${confirmText} to confirm`}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none mb-4" />
+          className="w-full px-4 py-2.5 bg-[var(--input-bg)] border border-[var(--border)] text-[var(--text)] text-sm font-[var(--font-lcd)] focus:border-[var(--danger)] outline-none mb-4" />
         <div className="flex justify-end gap-3">
-          <button onClick={onCancel} className="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer">Cancel</button>
+          <button onClick={onCancel} className="calc-key px-4 py-2 text-sm font-[var(--font-lcd)]">CANCEL</button>
           <button onClick={() => { if (input === confirmText) onConfirm(); }}
             disabled={input !== confirmText}
-            className={`px-4 py-2 text-sm font-semibold rounded-xl transition-all cursor-pointer ${input === confirmText ? (danger ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-[#14b8a6] text-white hover:bg-[#0f766e]') : 'bg-slate-100 text-slate-400 cursor-not-allowed'}`}>
-            Confirm
+            className={`calc-key px-4 py-2 text-sm font-[var(--font-lcd)] ${input === confirmText ? (danger ? 'bg-[var(--danger)] text-white' : 'calc-key-accent') : 'opacity-40 cursor-not-allowed'}`}>
+            CONFIRM
           </button>
         </div>
       </motion.div>
@@ -161,13 +161,14 @@ function ConfirmModal({ title, message, confirmText, onConfirm, onCancel, danger
 }
 
 function Skeleton({ className }: React.PropsWithChildren<{ className?: string }>) {
-  return <div className={`animate-pulse bg-slate-100 rounded-xl ${className || ''}`} />;
+  return <div className={`animate-pulse bg-[var(--input-bg)] ${className || ''}`} />;
 }
 
 function ToggleSwitch({ enabled, onChange }: { enabled: boolean; onChange: (v: boolean) => void }) {
   return (
-    <button onClick={() => onChange(!enabled)} className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${enabled ? 'bg-[#14b8a6]' : 'bg-slate-200'}`}>
-      <span className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-sm ring-0 transition-transform duration-200 ${enabled ? 'translate-x-5' : 'translate-x-0'}`} />
+    <button onClick={() => onChange(!enabled)} className={`flex gap-1`}>
+      <span className={`px-3 py-1 text-[10px] font-[var(--font-lcd)] cursor-pointer transition-all ${enabled ? 'bg-[var(--text)] text-[var(--surface)]' : 'bg-[var(--input-bg)] text-[var(--text-muted)] border border-[var(--border)]'}`}>ON</span>
+      <span className={`px-3 py-1 text-[10px] font-[var(--font-lcd)] cursor-pointer transition-all ${!enabled ? 'bg-[var(--text)] text-[var(--surface)]' : 'bg-[var(--input-bg)] text-[var(--text-muted)] border border-[var(--border)]'}`}>OFF</span>
     </button>
   );
 }
@@ -177,39 +178,36 @@ function SectionCard({ icon: Icon, title, subtitle, children, defaultOpen }: {
 }) {
   const [open, setOpen] = useState(defaultOpen ?? false);
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-2xl border border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] overflow-hidden">
+    <div className="bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
       <button onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-4 px-6 py-5 text-left hover:bg-slate-50/50 transition-colors cursor-pointer">
-        <div className="w-10 h-10 rounded-xl bg-[#14b8a6]/10 flex items-center justify-center shrink-0">
-          <Icon className="w-5 h-5 text-[#14b8a6]" />
+        className="w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-[var(--input-bg)] transition-colors cursor-pointer">
+        <div className="w-9 h-9 bg-[var(--accent)]/10 flex items-center justify-center shrink-0">
+          <Icon className="w-4 h-4 text-[var(--accent)]" />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="text-[15px] font-bold text-slate-900">{title}</h3>
-          <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+          <h3 className="text-sm font-bold text-[var(--text)]">{title}</h3>
+          <p className="text-[11px] text-[var(--text-muted)] mt-0.5">{subtitle}</p>
         </div>
-        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
-          <ChevronDown className="w-5 h-5 text-slate-400" />
-        </motion.div>
+        <span className="text-[var(--text-muted)] text-lg">{open ? '−' : '+'}</span>
       </button>
       <AnimatePresence>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden">
-            <div className="px-6 pb-6 pt-1 border-t border-slate-50">{children}</div>
+            transition={{ duration: 0.2 }} className="overflow-hidden">
+            <div className="px-5 pb-5 pt-1 border-t border-[var(--border)]">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
 
 function FieldRow({ label, description, children }: { label: string; description?: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 py-3.5 border-b border-slate-50 last:border-b-0">
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 py-3 border-b border-[var(--border)] last:border-b-0">
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-slate-800">{label}</p>
-        {description && <p className="text-xs text-slate-400 mt-0.5">{description}</p>}
+        <p className="text-sm font-semibold text-[var(--text)]">{label}</p>
+        {description && <p className="text-[11px] text-[var(--text-muted)] mt-0.5">{description}</p>}
       </div>
       <div className="shrink-0">{children}</div>
     </div>
@@ -218,13 +216,13 @@ function FieldRow({ label, description, children }: { label: string; description
 
 function TextInput({ value, onChange, placeholder, type, disabled }: { value: string; onChange: (v: string) => void; placeholder?: string; type?: string; disabled?: boolean }) {
   return <input type={type || 'text'} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} disabled={disabled}
-    className="w-full sm:w-64 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-[#14b8a6] focus:ring-2 focus:ring-[#14b8a6]/10 outline-none transition-all bg-white disabled:opacity-50" />;
+    className="w-full sm:w-64 px-3 py-2 bg-[var(--input-bg)] border border-[var(--border)] text-[var(--text)] text-sm font-[var(--font-lcd)] focus:border-[var(--accent)] outline-none disabled:opacity-50" />;
 }
 
 function SelectInput({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
   return (
     <select value={value} onChange={e => onChange(e.target.value)}
-      className="w-full sm:w-64 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-[#14b8a6] focus:ring-2 focus:ring-[#14b8a6]/10 outline-none transition-all bg-white cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:20px] bg-[right_8px_center] bg-no-repeat pr-10">
+      className="w-full sm:w-64 px-3 py-2 bg-[var(--input-bg)] border border-[var(--border)] text-[var(--text)] text-sm font-[var(--font-lcd)] focus:border-[var(--accent)] outline-none cursor-pointer">
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   );
@@ -285,7 +283,7 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
 
         if (!authed) {
           sessionStorage.removeItem('authorizedUser');
-          window.location.href = '/auth/login.html';
+          window.location.href = '/login';
           return;
         }
 
@@ -351,7 +349,7 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
       });
       if (res.status === 401) {
         sessionStorage.removeItem('authorizedUser');
-        window.location.href = '/auth/login.html';
+        window.location.href = '/login';
         return;
       }
       const result = await parseJsonResponse(res);
@@ -362,6 +360,19 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
         setOriginal(JSON.parse(JSON.stringify(s)));
       } else {
         setOriginal(JSON.parse(JSON.stringify({ ...settings, [section]: data })));
+      }
+      // Sync account fields to sessionStorage for Header/AuthenticatedLayout
+      if (section === 'account') {
+        try {
+          const userStr = sessionStorage.getItem('authorizedUser');
+          if (userStr) {
+            const userObj = JSON.parse(userStr);
+            if (data.fullName !== undefined) userObj.fullName = data.fullName;
+            if (data.profilePhoto !== undefined) userObj.profilePhoto = data.profilePhoto;
+            sessionStorage.setItem('authorizedUser', JSON.stringify(userObj));
+            window.dispatchEvent(new Event('user-avatar-updated'));
+          }
+        } catch {}
       }
       showToast('Settings saved successfully.', 'success');
     } catch (err: any) {
@@ -385,7 +396,7 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
       });
       if (res.status === 401) {
         sessionStorage.removeItem('authorizedUser');
-        window.location.href = '/auth/login.html';
+        window.location.href = '/login';
         return;
       }
       const result = await parseJsonResponse(res);
@@ -400,6 +411,17 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
       } else {
         setOriginal(JSON.parse(JSON.stringify(settings)));
       }
+      // Sync account fields to sessionStorage
+      try {
+        const userStr = sessionStorage.getItem('authorizedUser');
+        if (userStr) {
+          const userObj = JSON.parse(userStr);
+          if (settings.account?.fullName) userObj.fullName = settings.account.fullName;
+          if (settings.account?.profilePhoto) userObj.profilePhoto = settings.account.profilePhoto;
+          sessionStorage.setItem('authorizedUser', JSON.stringify(userObj));
+          window.dispatchEvent(new Event('user-avatar-updated'));
+        }
+      } catch {}
       showToast('All settings saved.', 'success');
     } catch (err: any) {
       showToast(err.message || 'Failed to save.', 'error');
@@ -450,7 +472,7 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
       });
       if (res.status === 401) {
         sessionStorage.removeItem('authorizedUser');
-        window.location.href = '/auth/login.html';
+        window.location.href = '/login';
         return;
       }
       const result = await parseJsonResponse(res);
@@ -460,6 +482,17 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
         setSettings(s);
         setOriginal(JSON.parse(JSON.stringify(s)));
       }
+      // Sync profilePhoto to sessionStorage so Header and other components see it immediately
+      try {
+        const userStr = sessionStorage.getItem('authorizedUser');
+        if (userStr) {
+          const userObj = JSON.parse(userStr);
+          userObj.profilePhoto = base64;
+          sessionStorage.setItem('authorizedUser', JSON.stringify(userObj));
+        }
+      } catch {}
+      // Dispatch custom event to notify all components to re-read avatar
+      window.dispatchEvent(new Event('user-avatar-updated'));
       showToast('Profile photo updated.', 'success');
     } catch (err: any) {
       showToast(err.message || 'Failed to upload photo.', 'error');
@@ -482,7 +515,7 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
       });
       if (res.status === 401) {
         sessionStorage.removeItem('authorizedUser');
-        window.location.href = '/auth/login.html';
+        window.location.href = '/login';
         return;
       }
       const result = await parseJsonResponse(res);
@@ -502,7 +535,7 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
       const res = await authFetch('/api/settings/api-key/regenerate', { method: 'POST' });
       if (res.status === 401) {
         sessionStorage.removeItem('authorizedUser');
-        window.location.href = '/auth/login.html';
+        window.location.href = '/login';
         return;
       }
       const result = await parseJsonResponse(res);
@@ -620,12 +653,10 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
 
       {/* Header */}
       <div className="flex items-center gap-3">
-        <button onClick={onBack} className="w-10 h-10 rounded-xl bg-slate-50 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer">
-          <ArrowLeft className="w-5 h-5 text-slate-600" />
-        </button>
+        <button onClick={onBack} className="calc-key px-2 py-1.5 text-xs">←</button>
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Settings</h1>
-          <p className="text-sm text-slate-500">Manage your account preferences and configuration</p>
+          <h1 className="font-[var(--font-lcd)] text-sm text-[var(--text)] uppercase tracking-wider">SETTINGS</h1>
+          <p className="text-[11px] text-[var(--text-muted)]">Manage account preferences and configuration</p>
         </div>
       </div>
 
@@ -635,16 +666,16 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
           {/* Profile Photo */}
           <FieldRow label="Profile Photo" description="JPG or PNG, max 2MB">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-[#ccfbf1] flex items-center justify-center overflow-hidden border-2 border-[#14b8a6]">
+              <div className="w-12 h-12 bg-[var(--accent)]/20 flex items-center justify-center overflow-hidden border border-[var(--accent)]">
                 {settings.account.profilePhoto ? (
                   <img src={settings.account.profilePhoto} alt="Profile" className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-lg font-bold text-[#14b8a6]">{(settings.account.fullName || 'U').charAt(0).toUpperCase()}</span>
+                  <span className="text-lg font-bold text-[var(--accent)]">{(settings.account.fullName || 'U').charAt(0).toUpperCase()}</span>
                 )}
               </div>
               <input ref={photoRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} />
-              <button onClick={() => photoRef.current?.click()} className="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-[#14b8a6] bg-[#14b8a6]/5 hover:bg-[#14b8a6]/10 rounded-xl transition-colors cursor-pointer">
-                <Camera className="w-4 h-4" /> Upload Photo
+              <button onClick={() => photoRef.current?.click()} className="calc-key px-3 py-1.5 text-[10px] font-[var(--font-lcd)]">
+                <Camera className="w-3 h-3 mr-1 inline" /> UPLOAD
               </button>
             </div>
           </FieldRow>
@@ -1101,19 +1132,19 @@ export default function SettingsView({ onBack }: { onBack: () => void }) {
       <AnimatePresence>
         {hasChanges && (
           <motion.div initial={{ y: 100, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 100, opacity: 0 }}
-            className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 bg-white/90 backdrop-blur-xl border-t border-slate-100 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+            className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3 bg-[var(--surface-2)] border-t border-[var(--border)]">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span className="text-sm font-semibold text-slate-700">You have unsaved changes</span>
+              <div className="w-2 h-2 bg-[var(--warning)] animate-pulse" />
+              <span className="text-xs font-[var(--font-lcd)] text-[var(--text)] uppercase">UNSAVED CHANGES</span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <button onClick={() => { setSettings(JSON.parse(JSON.stringify(original))); }}
-                className="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer">
-                Discard
+                className="calc-key px-3 py-1.5 text-[10px] font-[var(--font-lcd)]">
+                DISCARD
               </button>
               <button onClick={saveAll} disabled={savingAll}
-                className="flex items-center gap-2 px-5 py-2.5 bg-[#14b8a6] hover:bg-[#0f766e] text-white text-sm font-semibold rounded-xl transition-all cursor-pointer disabled:opacity-50 shadow-sm">
-                <Save className="w-4 h-4" /> {savingAll ? 'Saving...' : 'Save All Changes'}
+                className="calc-key calc-key-accent px-4 py-1.5 text-[10px] font-[var(--font-lcd)] disabled:opacity-40">
+                <Save className="w-3 h-3 mr-1 inline" /> {savingAll ? 'SAVING...' : 'SAVE ALL'}
               </button>
             </div>
           </motion.div>

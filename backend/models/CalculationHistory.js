@@ -28,4 +28,7 @@ const CalculationHistorySchema = new mongoose.Schema({
   }
 });
 
+CalculationHistorySchema.index({ userId: 1, timestamp: -1 });
+CalculationHistorySchema.index({ userId: 1, toolName: 1 });
+
 module.exports = mongoose.model('CalculationHistory', CalculationHistorySchema);

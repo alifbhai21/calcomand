@@ -20,5 +20,6 @@ const FavoriteSchema = new mongoose.Schema({
 
 // Ensure a user can only favorite a tool once
 FavoriteSchema.index({ userId: 1, toolId: 1 }, { unique: true });
+FavoriteSchema.index({ userId: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Favorite', FavoriteSchema);

@@ -698,9 +698,19 @@ export default function AdminDashboardView({ token, onLogout }: AdminDashboardPr
 
               <div className="flex gap-2">
                 <button
-                  onClick={() => {
-                    // Update matching locally in state as shortcut
-                    setContacts(prev => prev.map(c => c.id === selectedMessage.id ? { ...c, status: 'Closed' } : c));
+                  onClick={async () => {
+                    try {
+                      const res = await fetch(`/api/admin/contacts/${selectedMessage.id}/status`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ status: 'closed' })
+                      });
+                      if (res.ok) {
+                        setContacts(prev => prev.map(c => c.id === selectedMessage.id ? { ...c, status: 'Closed' } : c));
+                      }
+                    } catch {
+                      setContacts(prev => prev.map(c => c.id === selectedMessage.id ? { ...c, status: 'Closed' } : c));
+                    }
                     setSelectedMessage(null);
                   }}
                   className="flex-1 py-2.5 bg-[#0D9488] hover:bg-[#0b7c72] text-white text-xs font-bold uppercase rounded-xl transition cursor-pointer text-center"

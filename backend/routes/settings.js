@@ -117,6 +117,21 @@ router.put('/security/password', requireUser, async (req, res) => {
   }
 });
 
+// PUT /api/settings/security — generic security settings update (used by frontend saveSection)
+router.put('/security', requireUser, async (req, res) => {
+  try {
+    const { twoFactorEnabled } = req.body;
+    let settings = await UserSettings.findOne({ userId: req.user._id });
+    if (!settings) settings = await UserSettings.create({ userId: req.user._id });
+    if (twoFactorEnabled !== undefined) settings.security.twoFactorEnabled = !!twoFactorEnabled;
+    await settings.save();
+    return res.status(200).json({ success: true, message: 'Security settings updated.', settings });
+  } catch (err) {
+    console.error('Update security error:', err);
+    return res.status(500).json({ success: false, error: { code: 'INTERNAL_ERROR', message: 'Failed to update security settings.' } });
+  }
+});
+
 // PUT /api/settings/security/2fa — toggle 2FA
 router.put('/security/2fa', requireUser, async (req, res) => {
   try {
@@ -125,7 +140,7 @@ router.put('/security/2fa', requireUser, async (req, res) => {
     if (!settings) settings = await UserSettings.create({ userId: req.user._id });
     settings.security.twoFactorEnabled = !!enabled;
     await settings.save();
-    return res.status(200).json({ success: true, message: `Two-factor authentication ${enabled ? 'enabled' : 'disabled'}.`, twoFactorEnabled: settings.security.twoFactorEnabled });
+    return res.status(200).json({ success: true, message: `Two-factor authentication ${enabled ? 'enabled' : 'disabled'}.`, settings });
   } catch (err) {
     console.error('Toggle 2FA error:', err);
     return res.status(500).json({ success: false, error: { code: 'INTERNAL_ERROR', message: 'Failed to update 2FA setting.' } });
@@ -287,7 +302,7 @@ router.post('/backup/export', requireUser, async (req, res) => {
   try {
     const userId = req.user._id;
     const settings = await UserSettings.findOne({ userId }) || {};
-    const history = await CalculationHistory.find({ userId }).sort({ createdAt: -1 }).limit(500);
+    const history = await CalculationHistory.find({ userId }).sort({ timestamp: -1 }).limit(500);
     const favorites = await Favorite.find({ userId });
     const subscription = await Subscription.findOne({ userId });
 
@@ -295,7 +310,7 @@ router.post('/backup/export', requireUser, async (req, res) => {
       exportedAt: new Date().toISOString(),
       user: { email: req.user.email, firstName: req.user.firstName, lastName: req.user.lastName },
       settings: settings.toObject ? settings.toObject() : {},
-      calculationHistory: history.map(h => ({ toolName: h.toolName, inputs: h.inputs, outputs: h.outputs, createdAt: h.createdAt })),
+      calculationHistory: history.map(h => ({ toolName: h.toolName, inputs: h.inputs, outputs: h.outputs, createdAt: h.timestamp })),
       favorites: favorites.map(f => f.toObject ? f.toObject() : f),
       subscription: subscription ? subscription.toObject() : null
     };
@@ -358,17 +373,9 @@ router.post('/danger/reset-settings', requireUser, async (req, res) => {
 // POST /api/settings/danger/delete-account
 router.post('/danger/delete-account', requireUser, async (req, res) => {
   try {
-    const { confirm, password } = req.body;
+    const { confirm } = req.body;
     if (confirm !== 'DELETE_MY_ACCOUNT') {
       return res.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'Type DELETE_MY_ACCOUNT to confirm.' } });
-    }
-    if (!password) {
-      return res.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'Password is required to delete your account.' } });
-    }
-    const user = await User.findById(req.user._id);
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      return res.status(401).json({ success: false, error: { code: 'UNAUTHORIZED', message: 'Incorrect password.' } });
     }
     await CalculationHistory.deleteMany({ userId: req.user._id });
     await Favorite.deleteMany({ userId: req.user._id });

@@ -57,7 +57,7 @@ router.post('/register', authLimiter, async (req, res) => {
     return res.status(201).json({
       success: true,
       message: 'User registered successfully.',
-      user: { id: user._id, email: user.email, role: user.role }
+      user: { id: user._id, email: user.email, role: user.role, firstName: user.firstName, lastName: user.lastName }
     });
   } catch (err) {
     console.error('Registration error:', err);
@@ -117,7 +117,8 @@ router.post('/login', authLimiter, async (req, res) => {
       { expiresIn: '7d' }
     );
 
-    // Save refresh token to user model
+    // Update last login timestamp and save refresh token
+    user.lastLogin = new Date();
     user.refreshToken = refreshToken;
     await user.save();
 
@@ -264,10 +265,23 @@ router.post('/refresh', async (req, res) => {
 
 // GET /api/auth/me
 router.get('/me', requireUser, async (req, res) => {
-  return res.status(200).json({
-    success: true,
-    user: req.user
-  });
+  try {
+    const UserSettings = require('../models/UserSettings');
+    const settings = await UserSettings.findOne({ userId: req.user._id }).select('account.profilePhoto account.fullName');
+    return res.status(200).json({
+      success: true,
+      user: {
+        ...req.user.toObject(),
+        profilePhoto: settings?.account?.profilePhoto || '',
+        fullName: settings?.account?.fullName || `${req.user.firstName || ''} ${req.user.lastName || ''}`.trim()
+      }
+    });
+  } catch (err) {
+    return res.status(200).json({
+      success: true,
+      user: req.user
+    });
+  }
 });
 
 module.exports = router;

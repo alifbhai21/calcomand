@@ -1,0 +1,279 @@
+Comparing files D:\CALCCOMMAND\FRONTEND\SRC\COMPONENTS\Header.tsx and D:\CALCCOMMAND\RECONSTRUCTED\FRONTEND\SRC\COMPONENTS\HEADER.TSX
+***** D:\CALCCOMMAND\FRONTEND\SRC\COMPONENTS\Header.tsx
+    1:  import { useState, useEffect } from 'react';
+    2:  import { Sun, Moon, Search, DollarSign, ArrowLeftRight, HelpCircle, Menu } from 'lucide-react';
+***** D:\CALCCOMMAND\RECONSTRUCTED\FRONTEND\SRC\COMPONENTS\HEADER.TSX
+    1:  
+    2:  import { useState, useEffect } from 'react';
+    3:  import { Sun, Moon, Search, DollarSign, ArrowLeftRight, HelpCircle, Menu } from 'lucide-react';
+*****
+
+***** D:\CALCCOMMAND\FRONTEND\SRC\COMPONENTS\Header.tsx
+    4:  interface HeaderProps {
+    5:    darkMode: boolean;
+    6:    toggleDarkMode: () => void;
+    7:    currency: string;
+    8:    setCurrency: (c: string) => void;
+    9:    searchQuery: string;
+   10:    setSearchQuery: (query: string) => void;
+   11:    activeCalculatorId: string | null;
+   12:    setActiveCalculatorId: (id: string | null) => void;
+   13:    scrollToSection: (sectionId: string) => void;
+   14:    currentPage: string;
+   15:    onNavigate: (page: 'home' | 'about' | 'privacy' | 'contact' | 'admin-login' | 'dashboard' | 'dashboard-calculators' | 'dashbo
+   16:  ard-calculator' | 'dashboard-history' | 'dashboard-profile' | 'onboarding') => void;
+   17:    onLogout: () => void;
+   18:  }
+***** D:\CALCCOMMAND\RECONSTRUCTED\FRONTEND\SRC\COMPONENTS\HEADER.TSX
+    5:  interface HeaderProps {
+    6:  darkMode: boolean;
+    7:  toggleDarkMode: () => void;
+    8:  currency: string;
+    9:  setCurrency: (c: string) => void;
+   10:  searchQuery: string;
+   11:  setSearchQuery: (query: string) => void;
+   12:  activeCalculatorId: string | null;
+   13:  setActiveCalculatorId: (id: string | null) => void;
+   14:  scrollToSection: (sectionId: string) => void;
+   15:  currentPage: string;
+   16:  onNavigate: (page: 'home' | 'about' | 'privacy' | 'contact' | 'admin-login' | 'dashboard' | 'dashboard-calculators' | 'dashboar
+   17:  d-calculator' | 'dashboard-history' | 'dashboard-profile' | 'onboarding') => void;
+   18:  onLogout: () => void;
+   19:  }
+*****
+
+***** D:\CALCCOMMAND\FRONTEND\SRC\COMPONENTS\Header.tsx
+   20:  export const SUPPORTED_CURRENCIES: Record<string, { symbol: string; name: string; flag: string }> = {
+   21:    USD: { symbol: '$', name: 'US Dollar', flag: 'ð??ºð??¸' },
+   22:    EUR: { symbol: 'â?¬', name: 'Euro', flag: 'ð??ªð??º' },
+   23:    GBP: { symbol: 'Â£', name: 'British Pound', flag: 'ð??¬ð??§' },
+   24:    JPY: { symbol: 'Â¥', name: 'Japanese Yen', flag: 'ð??¯ð??µ' },
+   25:    INR: { symbol: 'â?¹', name: 'Indian Rupee', flag: 'ð??®ð??³' },
+   26:    CAD: { symbol: 'C$', name: 'Canadian Dollar', flag: 'ð??¨ð??¦' },
+   27:    AUD: { symbol: 'A$', name: 'Australian Dollar', flag: 'ð??¦ð??º' },
+   28:    CHF: { symbol: 'Fr', name: 'Swiss Franc', flag: 'ð??¨ð??­' },
+   29:    CNY: { symbol: 'Â¥', name: 'Chinese Yuan', flag: 'ð??¨ð??³' },
+   30:    BRL: { symbol: 'R$', name: 'Brazilian Real', flag: 'ð??§ð??·' },
+   31:    SGD: { symbol: 'S$', name: 'Singapore Dollar', flag: 'ð??¸ð??¬' },
+   32:  };
+***** D:\CALCCOMMAND\RECONSTRUCTED\FRONTEND\SRC\COMPONENTS\HEADER.TSX
+   21:  export const SUPPORTED_CURRENCIES: Record<string, { symbol: string; name: string; flag: string }> = {
+   22:  USD: { symbol: '$', name: 'US Dollar', flag: 'ð??ºð??¸' },
+   23:  EUR: { symbol: 'â?¬', name: 'Euro', flag: 'ð??ªð??º' },
+   24:  GBP: { symbol: 'Â£', name: 'British Pound', flag: 'ð??¬ð??§' },
+   25:  JPY: { symbol: 'Â¥', name: 'Japanese Yen', flag: 'ð??¯ð??µ' },
+   26:  INR: { symbol: 'â?¹', name: 'Indian Rupee', flag: 'ð??®ð??³' },
+   27:  CAD: { symbol: 'C$', name: 'Canadian Dollar', flag: 'ð??¨ð??¦' },
+   28:  AUD: { symbol: 'A$', name: 'Australian Dollar', flag: 'ð??¦ð??º' },
+   29:  CHF: { symbol: 'Fr', name: 'Swiss Franc', flag: 'ð??¨ð??­' },
+   30:  CNY: { symbol: 'Â¥', name: 'Chinese Yuan', flag: 'ð??¨ð??³' },
+   31:  BRL: { symbol: 'R$', name: 'Brazilian Real', flag: 'ð??§ð??·' },
+   32:  SGD: { symbol: 'S$', name: 'Singapore Dollar', flag: 'ð??¸ð??¬' },
+   33:  };
+*****
+
+Resync Failed.  Files are too different.
+***** D:\CALCCOMMAND\FRONTEND\SRC\COMPONENTS\Header.tsx
+   34:  export default function Header({
+   35:    darkMode,
+   36:    toggleDarkMode,
+   37:    currency,
+   38:    setCurrency,
+   39:    searchQuery,
+   40:    setSearchQuery,
+   41:    activeCalculatorId,
+   42:    setActiveCalculatorId,
+   43:    scrollToSection,
+   44:    currentPage,
+   45:    onNavigate,
+   46:  }: HeaderProps) {
+   47:    const [user, setUser] = useState<{ fullName: string; email: string } | null>(null);
+   48:  
+   49:    useEffect(() => {
+   50:      const checkUser = () => {
+   51:        const uStr = sessionStorage.getItem('authorizedUser');
+   52:        if (uStr) {
+   53:          try {
+   54:            setUser(JSON.parse(uStr));
+   55:          } catch (e) {
+   56:            setUser(null);
+   57:          }
+   58:        } else {
+   59:          setUser(null);
+   60:        }
+   61:      };
+   62:      checkUser();
+   63:      
+   64:      window.addEventListener('storage', checkUser);
+   65:      return () => window.removeEventListener('storage', checkUser);
+   66:    }, [currentPage]);
+   67:  
+   68:    return (
+   69:      <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-white/80 backdrop-blur-md">
+   70:        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8">
+   71:          {/* Left Side: Logo */}
+   72:          <div 
+   73:            onClick={() => { onNavigate('home'); setActiveCalculatorId(null); setSearchQuery(''); }}
+   74:            className="flex cursor-pointer items-center space-x-2.5 transition active:scale-95"
+   75:            id="nav-logo-container"
+   76:          >
+   77:            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#14B8A6] text-white shadow-sm font-extrabold 
+   78:  select-none">
+   79:              F
+   80:            </div>
+   81:            <div>
+   82:              <span className="font-sans text-lg font-bold tracking-tight text-slate-900">
+   83:                FinCalc<span className="text-[#14B8A6]">.Pro</span>
+   84:              </span>
+   85:            </div>
+   86:          </div>
+   87:  
+   88:          {/* Center: Sleek Modern Navigation Links */}
+   89:          <nav className="hidden md:flex items-center space-x-8 text-[14px] font-semibold text-slate-600">
+   90:            <button 
+   91:              onClick={() => { onNavigate('home'); setActiveCalculatorId(null); setSearchQuery(''); }}
+   92:              className={`hover:text-[#14B8A6] transition-colors cursor-pointer select-none py-1 relative ${
+   93:                currentPage === 'home' && !activeCalculatorId ? 'text-[#14B8A6]' : ''
+   94:              }`}
+   95:            >
+   96:              Home
+   97:            </button>
+   98:            <button 
+   99:              onClick={() => { onNavigate('home'); setActiveCalculatorId(null); setSearchQuery(''); scrollToSection('calculators-
+  100:  catalog-section'); }}
+  101:              className="hover:text-[#14B8A6] transition-colors cursor-pointer select-none py-1 relative"
+  102:            >
+  103:              Calculators
+  104:            </button>
+  105:            <button 
+  106:              onClick={() => onNavigate('about')}
+  107:              className={`hover:text-[#14B8A6] transition-colors cursor-pointer select-none py-1 relative ${
+  108:                currentPage === 'about' ? 'text-[#14B8A6]' : ''
+  109:              }`}
+  110:            >
+  111:              About
+  112:            </button>
+  113:            <button 
+  114:              onClick={() => onNavigate('contact')}
+  115:              className={`hover:text-[#14B8A6] transition-colors cursor-pointer select-none py-1 relative ${
+  116:                currentPage === 'contact' ? 'text-[#14B8A6]' : ''
+  117:              }`}
+  118:            >
+  119:              Contact
+  120:            </button>
+  121:          </nav>
+  122:  
+  123:          {/* Right Side: Global Settings & Auth Action Buttons */}
+  124:          <div className="flex items-center space-x-3.5">
+  125:            {/* Currency Dropdown Selector */}
+  126:            <div className="relative flex items-center bg-slate-50 border border-slate-100 rounded-full px-2.5 py-1">
+  127:              <span className="text-xs text-slate-400 font-bold mr-1.5 hidden lg:inline">CURRENCY:</span>
+  128:              <select
+  129:                value={currency}
+  130:                onChange={(e) => setCurrency(e.target.value)}
+  131:                className="cursor-pointer bg-transparent text-xs font-bold text-slate-700 outline-none select-none"
+  132:              >
+  133:                {Object.entries(SUPPORTED_CURRENCIES).map(([code, data]) => (
+***** D:\CALCCOMMAND\RECONSTRUCTED\FRONTEND\SRC\COMPONENTS\HEADER.TSX
+   35:  export default function Header({
+   36:  darkMode,
+   37:  toggleDarkMode,
+   38:  currency,
+   39:  setCurrency,
+   40:  searchQuery,
+   41:  setSearchQuery,
+   42:  activeCalculatorId,
+   43:  setActiveCalculatorId,
+   44:  scrollToSection,
+   45:  currentPage,
+   46:  onNavigate,
+   47:  onLogout,
+   48:  }: HeaderProps) {
+   49:  const [user, setUser] = useState<{ fullName: string; email: string } | null>(null);
+   50:  
+   51:  useEffect(() => {
+   52:  const checkUser = () => {
+   53:  const uStr = sessionStorage.getItem('authorizedUser');
+   54:  if (uStr) {
+   55:  try {
+   56:  setUser(JSON.parse(uStr));
+   57:  } catch (e) {
+   58:  setUser(null);
+   59:  }
+   60:  } else {
+   61:  setUser(null);
+   62:  }
+   63:  };
+   64:  checkUser();
+   65:  
+   66:  window.addEventListener('storage', checkUser);
+   67:  return () => window.removeEventListener('storage', checkUser);
+   68:  }, [currentPage]);
+   69:  
+   70:  return (
+   71:  <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-white/80 backdrop-blur-md">
+   72:  <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8">
+   73:  {/* Left Side: Logo */}
+   74:  <div 
+   75:  onClick={() => {
+   76:  if (user) {
+   77:  onNavigate('dashboard');
+   78:  } else {
+   79:  onNavigate('home');
+   80:  }
+   81:  setActiveCalculatorId(null);
+   82:  setSearchQuery('');
+   83:  }}
+   84:  className="flex cursor-pointer items-center space-x-2.5 transition active:scale-95"
+   85:  id="nav-logo-container"
+   86:  >
+   87:  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#14B8A6] text-white shadow-sm font-extrabold select-non
+   88:  e">
+   89:  F
+   90:  </div>
+   91:  <div>
+   92:  <span className="font-sans text-lg font-bold tracking-tight text-slate-900">
+   93:  FinCalc<span className="text-[#14B8A6]">.Pro</span>
+   94:  </span>
+   95:  </div>
+   96:  </div>
+   97:  
+   98:  {/* Center: Sleek Modern Navigation Links */}
+   99:  <nav className="hidden md:flex items-center space-x-8 text-[14px] font-semibold text-slate-600">
+  100:  <button 
+  101:  onClick={() => {
+  102:  if (user) {
+  103:  onNavigate('dashboard');
+  104:  } else {
+  105:  onNavigate('home');
+  106:  }
+  107:  setActiveCalculatorId(null);
+  108:  setSearchQuery('');
+  109:  }}
+  110:  className={`hover:text-[#14B8A6] transition-colors cursor-pointer select-none py-1 relative ${
+  111:  (currentPage === 'home' || currentPage === 'dashboard') && !activeCalculatorId ? 'text-[#14B8A6]' : ''
+  112:  }`}
+  113:  >
+  114:  Home
+  115:  </button>
+  116:  <button 
+  117:  onClick={() => {
+  118:  if (user) {
+  119:  onNavigate('dashboard-calculators');
+  120:  } else {
+  121:  onNavigate('home');
+  122:  setActiveCalculatorId(null);
+  123:  setSearchQuery('');
+  124:  scrollToSection('calculators-catalog-section');
+  125:  }
+  126:  }}
+  127:  className={`hover:text-[#14B8A6] transition-colors cursor-pointer select-none py-1 relative ${
+  128:  currentPage === 'dashboard-calculators' ? 'text-[#14B8A6]' : ''
+  129:  }`}
+  130:  >
+  131:  Calculators
+  132:  </button>
+  133:  <button 
+  134:  onClick={() => onNavigate('about')}
+*****
+

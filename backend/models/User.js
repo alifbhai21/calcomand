@@ -34,6 +34,9 @@ const UserSchema = new mongoose.Schema({
   otp: String,
   otpExpiry: Date,
   refreshToken: String,
+  lastLogin: {
+    type: Date
+  },
   createdAt: {
     type: Date,
     default: Date.now

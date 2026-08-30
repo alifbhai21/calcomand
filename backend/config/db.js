@@ -58,9 +58,15 @@ async function resolveSrvUri(originalUri) {
   }
 
   // Merge the original query params with TXT options (original takes priority)
-  const mergedOptions = queryString
+  let mergedOptions = queryString
     ? `${queryString}${extraOptions ? `&${extraOptions.slice(1).replace(/^&/, '')}` : ''}`
     : extraOptions;
+
+  // Atlas requires TLS — mongodb+srv implies it, but mongodb:// does not.
+  // Ensure ssl=true is always present in the resolved URI.
+  if (!/[?&]ssl=true/i.test(mergedOptions)) {
+    mergedOptions += (mergedOptions ? '&' : '?') + 'ssl=true';
+  }
 
   const directUri = `mongodb://${credentials}${hosts}${dbPath}${mergedOptions}`;
   console.log(`  ║  📦 Resolved mongodb+srv:// → direct connection`);

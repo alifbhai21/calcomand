@@ -493,7 +493,7 @@
                         }, 1200);
                     } else {
                         // Failure State
-                        errorMsg.textContent = rdata.error || 'Server rejected registration due to constraints.';
+                        errorMsg.textContent = (typeof rdata.error === 'object' ? rdata.error?.message : rdata.error) || rdata.message || 'Server rejected registration due to constraints.';
                         errorAlert.classList.remove('hidden');
                         btnSubmit.disabled = false;
                         btnText.textContent = "Create Account →";

@@ -60,7 +60,7 @@ export const KineticHeroH1: React.FC<KineticHeroH1Props> = ({ primaryText, accen
           {primaryText}
         </span>
         <br />
-        <span ref={accentPartRef} className="inline-block text-[#14B8A6] drop-shadow-[0_0_24px_rgba(20,184,166,0.15)] transform-gpu origin-top">
+        <span ref={accentPartRef} className="inline-block text-[#2563EB] drop-shadow-[0_0_24px_rgba(20,184,166,0.15)] transform-gpu origin-top">
           {accentText}
         </span>
       </h1>
@@ -106,7 +106,7 @@ export const SequentialLinesReveal: React.FC<SequentialLinesProps> = ({ lines })
     <div ref={containerRef} className="space-y-4">
       {lines.map((line, idx) => (
         <div key={idx} className="seq-reveal-line flex items-center gap-3">
-          <div className="h-2 w-2 rounded-full bg-[#14B8A6]" />
+          <div className="h-2 w-2 rounded-full bg-[#2563EB]" />
           <span className="font-mono text-sm uppercase tracking-wider text-slate-550 text-slate-500 font-[500]">
             {line}
           </span>
@@ -158,7 +158,7 @@ export const RotatingTypography: React.FC<RotatingTypographyProps> = ({ items })
 
   return (
     <div className="h-[40px] overflow-hidden flex items-center">
-      <div ref={textRef} className="text-lg md:text-xl font-mono text-[#0F766E] font-bold tracking-wide uppercase">
+      <div ref={textRef} className="text-lg md:text-xl font-mono text-[#1E40AF] font-bold tracking-wide uppercase">
         ⚡ {items[index]}
       </div>
     </div>
@@ -212,7 +212,7 @@ export const ScrollRevealSection: React.FC<ScrollRevealSectionProps> = ({
 
   return (
     <div ref={containerRef} className="flex flex-col space-y-4 max-w-4xl relative">
-      <span ref={labelRef} className="text-xs uppercase font-bold tracking-[0.2em] text-[#14B8A6] inline-block relative z-10">
+      <span ref={labelRef} className="text-xs uppercase font-bold tracking-[0.2em] text-[#2563EB] inline-block relative z-10">
         {label}
       </span>
       <div className="relative font-display text-[clamp(2.5rem,5vw,5rem)] font-[700] text-[#0F172A] leading-[1] uppercase tracking-tight">
@@ -273,7 +273,7 @@ export const AnimatedStatNumber: React.FC<AnimatedStatNumberProps> = ({ finalVal
   }, [finalValue]);
 
   return (
-    <div ref={containerRef} className="font-display text-[clamp(3.5rem,7vw,6.5rem)] font-[800] text-[#14B8A6] select-none leading-none tracking-tight">
+    <div ref={containerRef} className="font-display text-[clamp(3.5rem,7vw,6.5rem)] font-[800] text-[#2563EB] select-none leading-none tracking-tight">
       {displayValue}
     </div>
   );
@@ -339,11 +339,11 @@ export const CTASectionAnimated: React.FC<CTASectionAnimatedProps> = ({
   return (
     <div ref={containerRef} className="max-w-4xl mx-auto bg-white border border-[#E5E7EB] text-[#0F172A] rounded-[2.5rem] p-8 md:p-16 relative overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] select-none">
       {/* Decorative Blur Backgrounds */}
-      <div className="absolute -right-10 -top-10 w-48 h-48 bg-[#14B8A6]/5 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute -left-10 -bottom-10 w-48 h-48 bg-[#14B8A6]/5 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -right-10 -top-10 w-48 h-48 bg-[#2563EB]/5 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -left-10 -bottom-10 w-48 h-48 bg-[#2563EB]/5 rounded-full blur-2xl pointer-events-none" />
       
       <div className="relative z-10 text-center flex flex-col items-center">
-        <span ref={labelRef} className="text-xs font-bold text-[#14B8A6] tracking-[0.2em] uppercase block mb-4">
+        <span ref={labelRef} className="text-xs font-bold text-[#2563EB] tracking-[0.2em] uppercase block mb-4">
           {label}
         </span>
         
@@ -359,7 +359,7 @@ export const CTASectionAnimated: React.FC<CTASectionAnimatedProps> = ({
         <div ref={btnGroupRef} className="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-md">
           <button
             onClick={onButtonClick}
-            className="w-full bg-[#14B8A6] hover:bg-[#0F766E] border border-transparent text-white font-extrabold text-xs uppercase tracking-widest px-8 py-4 rounded-xl select-none cursor-pointer duration-300 shadow-md transform active:scale-95 transition-all"
+            className="w-full bg-[#2563EB] hover:bg-[#1E40AF] border border-transparent text-white font-extrabold text-xs uppercase tracking-widest px-8 py-4 rounded-xl select-none cursor-pointer duration-300 shadow-md transform active:scale-95 transition-all"
           >
             {buttonText} &rarr;
           </button>
